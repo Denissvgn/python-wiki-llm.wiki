@@ -5,7 +5,7 @@
 Install from PyPI:
 
 ```bash
-pip install llm-wiki-cli
+pip install agent-wiki-cli
 ```
 
 Install from a local checkout:
@@ -17,14 +17,16 @@ pip install -e .
 Uninstall the Python package with:
 
 ```bash
-pip uninstall llm-wiki-cli
+pip uninstall agent-wiki-cli
 ```
 
-The console command installed by the package is:
+The distribution installs the existing console command:
 
 ```bash
 llm-wiki --version
 ```
+
+The Python import package remains `llm_wiki_cli`; only the PyPI distribution name is `agent-wiki-cli`.
 
 ## Python Version
 

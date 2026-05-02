@@ -4,12 +4,13 @@ This page documents the release-related workflows visible in the repository.
 
 ## Version Source
 
-The current package version is declared in `pyproject.toml`.
+The current distribution package name and version are declared in `pyproject.toml`.
 
-At the time this wiki source was created, the metadata version is:
+At the time this wiki source was updated, the release metadata is:
 
 ```text
-0.3.28
+name = agent-wiki-cli
+version = 0.3.28
 ```
 
 ## Manual Version Bump
@@ -44,7 +45,7 @@ The changelog follows Keep a Changelog and Semantic Versioning.
 ## Build Locally
 
 ```bash
-pip install build
+python -m pip install --no-cache-dir build
 python -m build
 ```
 
@@ -59,6 +60,7 @@ Current behavior:
 - Publishing is manual through `workflow_dispatch`.
 - Tag publishing is present but commented out.
 - The workflow uses PyPI trusted publishing through OIDC.
+- PyPI trusted publisher project name: `agent-wiki-cli`.
 - The publishing job builds with Python 3.12 and uses `pypa/gh-action-pypi-publish`.
 
 ## Before Publishing
@@ -82,7 +84,7 @@ Review:
 Confirm the package can be installed:
 
 ```bash
-pip install llm-wiki-cli
+pip install agent-wiki-cli
 llm-wiki --version
 ```
 

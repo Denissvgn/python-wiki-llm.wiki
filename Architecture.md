@@ -1,6 +1,6 @@
 # Architecture
 
-This page describes the implementation structure of `llm-wiki-cli` for maintainers.
+This page describes the implementation structure of `agent-wiki-cli` for maintainers.
 
 ## Package Layout
 

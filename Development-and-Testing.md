@@ -1,6 +1,6 @@
 # Development and Testing
 
-This page is for maintainers working on `llm-wiki-cli`.
+This page is for maintainers working on `agent-wiki-cli`.
 
 ## Local Setup
 
@@ -33,7 +33,7 @@ python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
 ## Build Package
 
 ```bash
-pip install build
+python -m pip install --no-cache-dir build
 python -m build
 ```
 

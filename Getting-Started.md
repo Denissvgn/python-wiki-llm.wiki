@@ -5,7 +5,7 @@ This guide gets a project from no wiki to a generated, linted LLM Wiki.
 ## 1. Install the CLI
 
 ```bash
-pip install llm-wiki-cli
+pip install agent-wiki-cli
 ```
 
 From a source checkout:

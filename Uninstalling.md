@@ -54,5 +54,5 @@ The uninstall command removes project integration artifacts. It does not uninsta
 Remove the Python package separately:
 
 ```bash
-pip uninstall llm-wiki-cli
+pip uninstall agent-wiki-cli
 ```

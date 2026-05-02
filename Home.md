@@ -2,7 +2,7 @@
 
 LLM Wiki CLI helps coding agents maintain a structured, repo-local architecture wiki from source code. It extracts project structure, writes Markdown pages for modules, entities, workflows, and infrastructure, and gives agents strict rules for keeping those pages current after code changes.
 
-The package is published as `llm-wiki-cli`, and the console command is `llm-wiki`.
+The package is published as `agent-wiki-cli`, and the console command is `llm-wiki`.
 
 > Warning: background auto-sync can invoke external coding-agent CLIs without human confirmation. Only enable headless automation in repositories and execution environments you trust.
 
@@ -28,7 +28,7 @@ The package is published as `llm-wiki-cli`, and the console command is `llm-wiki
 ### New project setup
 
 ```bash
-pip install llm-wiki-cli
+pip install agent-wiki-cli
 llm-wiki init --agent copilot
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
@@ -61,8 +61,9 @@ After each commit, the post-commit hook starts a background sync process.
 ## Project Facts
 
 - Repository: `https://github.com/Denissvgn/python-wiki-llm`
-- Package: `llm-wiki-cli`
-- Command: `llm-wiki`
+- Distribution package: `agent-wiki-cli`
+- Import package: `llm_wiki_cli`
+- Console command: `llm-wiki`
 - License: MIT
 - Current source metadata version: `0.3.28`
 - Python support in CI: Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows
