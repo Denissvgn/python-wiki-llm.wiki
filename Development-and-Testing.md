@@ -1,0 +1,91 @@
+# Development and Testing
+
+This page is for maintainers working on `llm-wiki-cli`.
+
+## Local Setup
+
+```bash
+git clone https://github.com/Denissvgn/python-wiki-llm.git
+cd python-wiki-llm
+python -m venv .venv
+. .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+On Windows PowerShell, activate the environment with:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+## Run Tests
+
+```bash
+python -m pytest tests/ -v
+```
+
+With coverage:
+
+```bash
+python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
+```
+
+## Build Package
+
+```bash
+pip install build
+python -m build
+```
+
+## CI Matrix
+
+GitHub Actions runs tests and package build checks on:
+
+- Ubuntu latest.
+- macOS latest.
+- Windows latest.
+- Python 3.9.
+- Python 3.12.
+- Python 3.13.
+
+The CI workflow installs the project with:
+
+```bash
+pip install -e ".[dev]"
+```
+
+Then runs:
+
+```bash
+python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
+```
+
+## Test Coverage Areas
+
+The test suite covers:
+
+- Package metadata and community health files.
+- Init/bootstrap/sync/lint flows.
+- Hook installation and prompt generation.
+- Trigger-agent behavior, lock, and circuit breaker paths.
+- Migration, upgrade, status, release, bump, and uninstall.
+- Python, TypeScript, Go, Rust, Docker, and Compose extraction.
+- Collision-aware naming and path validation.
+
+## Development Constraints
+
+Keep changes conservative:
+
+- Prefer existing command-module patterns.
+- Keep generated wiki naming collision-aware.
+- Preserve user-written content outside managed schema blocks.
+- Avoid adding runtime dependencies unless the benefit is clear.
+- Keep path validation and gitignore filtering consistent across extractors.
+
+## Contribution Stance
+
+The repository currently does not maintain a formal contribution process. There is no `CONTRIBUTING.md` or pull request template.
+
+The code is MIT licensed, so users may fork, adapt, and run their own version under the license terms. Public issues remain useful for reproducible bugs and project discussion.
+
+Security vulnerabilities should not be reported in public issues. See [[Security Model|Security-Model]].

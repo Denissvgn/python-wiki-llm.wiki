@@ -1,1 +1,84 @@
-Welcome to the python-wiki-llm wiki!
+# LLM Wiki CLI
+
+LLM Wiki CLI helps coding agents maintain a structured, repo-local architecture wiki from source code. It extracts project structure, writes Markdown pages for modules, entities, workflows, and infrastructure, and gives agents strict rules for keeping those pages current after code changes.
+
+The package is published as `llm-wiki-cli`, and the console command is `llm-wiki`.
+
+> Warning: background auto-sync can invoke external coding-agent CLIs without human confirmation. Only enable headless automation in repositories and execution environments you trust.
+
+## What It Does
+
+- Creates a local project wiki, usually at `docs/llm_wiki/`.
+- Extracts structure from Python, TypeScript/TSX, Go, Rust, Dockerfiles, and Compose files.
+- Generates entity, module, workflow, and infrastructure pages.
+- Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `.agents.md`.
+- Supports both headless CLI agents and IDE agents that need a ready-to-paste sync prompt.
+- Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
+
+## Start Here
+
+- [[Getting Started|Getting-Started]]
+- [[Installation and Requirements|Installation-and-Requirements]]
+- [[Core Concepts|Core-Concepts]]
+- [[Command Reference|Command-Reference]]
+- [[Security Model|Security-Model]]
+
+## Common Workflows
+
+### New project setup
+
+```bash
+pip install llm-wiki-cli
+llm-wiki init --agent copilot
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+```
+
+### Existing codebase bootstrap
+
+```bash
+llm-wiki init --agent claude
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --depth full
+llm-wiki install-hook
+```
+
+### IDE agent sync
+
+```bash
+llm-wiki generate-prompt --print
+```
+
+Paste the generated prompt into Copilot, Cursor, or another IDE agent.
+
+### Headless CLI sync
+
+```bash
+llm-wiki install-hook --agent claude
+```
+
+After each commit, the post-commit hook starts a background sync process.
+
+## Project Facts
+
+- Repository: `https://github.com/Denissvgn/python-wiki-llm`
+- Package: `llm-wiki-cli`
+- Command: `llm-wiki`
+- License: MIT
+- Current source metadata version: `0.3.28`
+- Python support in CI: Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows
+- Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
+
+## More Pages
+
+- [[Agent Support|Agent-Support]]
+- [[Bootstrapping a Wiki|Bootstrapping-a-Wiki]]
+- [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
+- [[Multi-Language Extraction|Multi-Language-Extraction]]
+- [[Docker and Compose Documentation|Docker-and-Compose-Documentation]]
+- [[Linting and Troubleshooting|Linting-and-Troubleshooting]]
+- [[Migration and Upgrades|Migration-and-Upgrades]]
+- [[Uninstalling|Uninstalling]]
+- [[FAQ|FAQ]]
+- [[Architecture|Architecture]]
+- [[Development and Testing|Development-and-Testing]]
+- [[Release and Publishing|Release-and-Publishing]]

@@ -1,0 +1,76 @@
+# Security Model
+
+LLM Wiki CLI runs locally in developer repositories and intentionally integrates with source files, Git hooks, generated prompts, and external coding-agent CLIs.
+
+Do not enable automation in untrusted repositories.
+
+## Highest-Risk Areas
+
+The security policy identifies these high-risk areas:
+
+- Headless agent execution from post-commit hooks.
+- Prompt files generated from git diffs and source inventory.
+- Path handling for `--src-dir`, `--wiki-dir`, and generated page links.
+- Subprocess execution for TypeScript, Go, and Rust extractors.
+- Preservation and migration of existing wiki content.
+
+## Headless Agent Execution
+
+CLI agents can run in the background after a commit. For example, the Claude path uses a command shape like:
+
+```bash
+claude -p --dangerously-skip-permissions
+```
+
+That means the agent can act without human confirmation. Review your agent configuration and local permissions before using headless sync.
+
+## IDE Prompt Mode Is Safer
+
+For sensitive projects, prefer IDE prompt mode:
+
+```bash
+llm-wiki init --agent copilot
+llm-wiki install-hook
+```
+
+The hook generates `.git/llm-wiki-prompt.txt`, and a human chooses when to paste it into the agent.
+
+## Generated Local Artifacts
+
+Generated prompt and runtime files may contain code, diffs, or operational details.
+
+Do not commit or share:
+
+- `.git/llm-wiki-prompt.txt`
+- `.git/llm-wiki-sync.log`
+- `.git/llm-wiki-breaker.json`
+- `.git/llm-wiki-*.txt`
+- `.git/llm-wiki-*.log`
+
+The project attempts to ignore local artifacts, but users remain responsible for reviewing commits.
+
+## Path Boundaries
+
+The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root.
+
+This reduces accidental writes outside the repository, but it is not a sandbox for arbitrary untrusted code.
+
+## Subprocess Extractors
+
+TypeScript, Go, and Rust support uses bundled subprocess extractors and external toolchains.
+
+Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
+
+## Reporting Vulnerabilities
+
+Do not report vulnerabilities in public issues.
+
+Use GitHub private vulnerability reporting if enabled for the repository. Otherwise, contact the maintainer listed in `pyproject.toml` and include `SECURITY` in the subject.
+
+Include:
+
+- Affected version or commit.
+- Operating system and Python version.
+- Minimal reproduction or proof of concept.
+- Impact and required attacker position.
+- Relevant logs or generated files with secrets removed.
