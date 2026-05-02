@@ -4,6 +4,7 @@
 
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
 ```
 
 It exits `0` when the wiki is healthy and `1` when issues are found.
@@ -20,8 +21,23 @@ It exits `0` when the wiki is healthy and `1` when issues are found.
 - Broken workflow links.
 - Undocumented Docker and Compose files.
 - Stale infrastructure pages.
+- Plugin lint rule issues.
+- Team policy and convention issues.
+- Strict-mode structure and manifest freshness.
 
 Archived legacy pages under `legacy/` are ignored by lint.
+
+## CI Reports
+
+Use `ci-check` when CI needs a strict report artifact:
+
+```bash
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
+llm-wiki ci-check --format json
+```
+
+See [[CI Checks and Metrics|CI-Checks-and-Metrics]].
 
 ## Common Issues
 

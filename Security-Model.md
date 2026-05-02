@@ -12,6 +12,8 @@ The security policy identifies these high-risk areas:
 - Prompt files generated from git diffs and source inventory.
 - Path handling for `--src-dir`, `--wiki-dir`, and generated page links.
 - Subprocess execution for TypeScript, Go, and Rust extractors.
+- Local plugin entry points and lint rules.
+- Local MCP HTTP exposure.
 - Preservation and migration of existing wiki content.
 
 ## Headless Agent Execution
@@ -49,6 +51,11 @@ Do not commit or share:
 
 The project attempts to ignore local artifacts, but users remain responsible for reviewing commits.
 
+Metrics and CI reports are also local runtime artifacts:
+
+- `.git/llm-wiki-metrics.jsonl`
+- `.git/llm-wiki-ci-report.md`
+
 ## Path Boundaries
 
 The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root.
@@ -60,6 +67,18 @@ This reduces accidental writes outside the repository, but it is not a sandbox f
 TypeScript, Go, and Rust support uses bundled subprocess extractors and external toolchains.
 
 Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
+
+## Plugins
+
+Plugins are project-local code. Install plugins only from trusted paths in the
+repository. Manifest validation prevents path escapes and duplicate extractor
+languages, but plugin entry points still execute Python code.
+
+## MCP Server
+
+The MCP server is read-only, but it can expose source inventory, wiki content,
+lint results, and context payloads. HTTP mode should stay bound to loopback
+unless the surrounding network and client origins are trusted.
 
 ## Reporting Vulnerabilities
 

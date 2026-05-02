@@ -12,6 +12,12 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
+Install MCP test dependencies when working on the server integration:
+
+```bash
+pip install -e ".[dev,mcp]"
+```
+
 On Windows PowerShell, activate the environment with:
 
 ```powershell
@@ -69,6 +75,7 @@ The test suite covers:
 - Hook installation and prompt generation.
 - Trigger-agent behavior, lock, and circuit breaker paths.
 - Migration, upgrade, status, release, bump, and uninstall.
+- MCP server, context protocol, plugins, team policy, metrics, static review, and Obsidian export.
 - Python, TypeScript, Go, Rust, Docker, and Compose extraction.
 - Collision-aware naming and path validation.
 

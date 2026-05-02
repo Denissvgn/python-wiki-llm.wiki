@@ -34,10 +34,17 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 | `extract_cmd.py` | Build source and infrastructure inventories. |
 | `sync_cmd.py` | Incrementally update generated wiki pages. |
 | `lint_cmd.py` | Validate wiki consistency. |
+| `ci_check_cmd.py` | Run strict validation and write CI reports. |
 | `hook_cmd.py` | Install post-commit hooks. |
 | `trigger_cmd.py` | Run headless agent sync. |
 | `generate_prompt_cmd.py` | Build IDE-agent sync prompts. |
 | `context_cmd.py` | Produce token-budgeted source context. |
+| `mcp_cmd.py` | Start the read-only MCP server. |
+| `plugins_cmd.py` / `install_cmd.py` | Manage local plugin installs. |
+| `team_cmd.py` | Manage shared team policy and generated-wiki conflict resolution. |
+| `obsidian_cmd.py` | Export and check Obsidian mirror vaults. |
+| `metrics_cmd.py` | Render local metrics summaries. |
+| `review_cmd.py` | Run static wiki-aware review reports. |
 | `migrate_cmd.py` | Reconcile legacy generated pages. |
 | `upgrade_cmd.py` | Refresh managed schema, hook, and dir artifacts. |
 | `uninstall_cmd.py` | Remove integration artifacts safely. |
@@ -55,6 +62,12 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `circuit_breaker.py`: headless sync failure breaker.
 - `paths.py`: source path normalization and shell quoting.
 - `packages.py`: Python package discovery and inventory stamping.
+- `plugins.py`: local plugin validation, installation, discovery, and template rendering.
+- `team.py`: shared team policy, convention checks, and generated-wiki conflict resolution.
+- `metrics.py`: local metrics events and summaries.
+- `mcp_server.py`: MCP resource and tool wiring.
+- `obsidian.py`: Obsidian mirror export and validation.
+- `secure_file.py`: owner-private prompt/report file writing where supported.
 - `versioning.py`: version file detection, reading, writing, and bumping.
 
 ## Configuration
@@ -78,7 +91,8 @@ Extractors are registered by language:
 - Go: `llm_wiki_cli.extractors.go_extractor:GoExtractor`
 - Rust: `llm_wiki_cli.extractors.rust_extractor:RustExtractor`
 
-`extract_cmd.get_inventory_result()` loads extractors and aggregates their results.
+`extract_cmd.get_inventory_result()` loads built-in and installed plugin
+extractors and aggregates their results.
 
 ## Generated Wiki Pipeline
 
@@ -112,3 +126,9 @@ Incremental sync:
 - IDE-agent hook: runs `llm-wiki generate-prompt`.
 
 `trigger-agent` protects execution with a lock, circuit breaker, diff size guard, prompt size guard, and timeout.
+
+## Extension Points
+
+Local plugins can register extractor, prompt-template, lint-rule, and skill
+components. Team policy can require installed plugin rules or skills, and strict
+validation includes those requirements.

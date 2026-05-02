@@ -1,0 +1,40 @@
+# Obsidian Integration
+
+The Obsidian integration exports an Obsidian-friendly mirror of the canonical
+LLM Wiki. The canonical source of truth remains `docs/llm_wiki/`.
+
+## Export a Mirror
+
+```bash
+llm-wiki obsidian export --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project
+```
+
+The mirror adds frontmatter, wikilinks, related links, and sidecar human notes.
+Use `--dry-run` to preview writes:
+
+```bash
+llm-wiki obsidian export --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project --dry-run
+```
+
+## Check a Mirror
+
+```bash
+llm-wiki obsidian check --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project
+```
+
+The check reports missing pages and broken wikilinks.
+
+## Companion Plugin
+
+Install the bundled Obsidian plugin into a vault:
+
+```bash
+llm-wiki obsidian install-plugin --vault-dir ~/Vaults/project
+```
+
+The source plugin lives in `integrations/obsidian/llm-wiki`.
+
+## Related Pages
+
+- [[Command Reference|Command-Reference]]
+- [[Core Concepts|Core-Concepts]]

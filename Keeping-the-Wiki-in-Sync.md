@@ -42,6 +42,8 @@ Generate a prompt manually:
 
 ```bash
 llm-wiki generate-prompt --print
+llm-wiki generate-prompt --change-type feature
+llm-wiki generate-prompt --template compact
 ```
 
 ## CLI Agent Auto-Sync
@@ -76,6 +78,18 @@ Example:
 llm-wiki trigger-agent --agent claude --timeout 600 --max-diff-lines 2000
 ```
 
+## Strict Validation Hook
+
+Teams that want stale wiki coverage to block commits can add an opt-in
+pre-commit validation hook:
+
+```bash
+llm-wiki install-hook --enable-validation
+```
+
+This runs `llm-wiki lint --strict` before commit. Use it only after the wiki is
+already healthy.
+
 ## Avoiding Recursive Bot Commits
 
 The hook checks `LLM_WIKI_AUTO_COMMIT`. Bot commits created with that environment variable set do not trigger another wiki sync.
@@ -89,6 +103,7 @@ LLM_WIKI_AUTO_COMMIT=1 git commit -m "docs(wiki): auto-update [bot]"
 A sync is complete when:
 
 - `llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .` exits `0`.
+- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki` exits `0` when strict validation is required.
 - Only pages affected by the code change are modified.
 - `log.md` has a concise entry.
 - Generated prompt files and logs remain uncommitted.

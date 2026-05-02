@@ -73,9 +73,23 @@ Validate wiki health.
 
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
 ```
 
 Returns exit code `1` when issues are found, so it can be used in CI.
+
+## `ci-check`
+
+Run strict validation and write a CI report.
+
+```bash
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --format json --report .git/llm-wiki-ci-report.md
+llm-wiki ci-check --format markdown
+```
+
+`ci-check` records a local metrics event and exits nonzero on validation
+failure.
 
 ## `install-hook`
 
@@ -86,6 +100,7 @@ llm-wiki install-hook
 llm-wiki install-hook --agent aider
 llm-wiki install-hook --wiki-dir .wiki
 llm-wiki install-hook --force
+llm-wiki install-hook --enable-validation
 ```
 
 For CLI agents, the hook starts headless sync. For IDE agents, it generates `.git/llm-wiki-prompt.txt`.
@@ -114,6 +129,8 @@ llm-wiki generate-prompt
 llm-wiki generate-prompt --print
 llm-wiki generate-prompt --output my-sync-prompt.txt
 llm-wiki generate-prompt --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki generate-prompt --change-type feature
+llm-wiki generate-prompt --template compact
 ```
 
 ## `context`
@@ -125,6 +142,79 @@ llm-wiki context --budget 8000 --src-dir . --format json
 llm-wiki context --budget 8000 --src-dir . --format markdown
 llm-wiki context --budget 8000 --focus changed
 llm-wiki context --budget 8000 --focus all
+llm-wiki context --request request.json --src-dir .
+cat request.json | llm-wiki context --request - --src-dir .
+```
+
+Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
+`format`, and optional `filters`.
+
+## `mcp`
+
+Run a local MCP server exposing read-only wiki tools and resources.
+
+```bash
+llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki mcp --transport http --host 127.0.0.1 --port 8765
+```
+
+See [[MCP Server|MCP-Server]].
+
+## `install` and `plugins`
+
+Install and manage local plugins.
+
+```bash
+llm-wiki install ./vendor/my-plugin --yes
+llm-wiki install ./vendor/my-plugin --dry-run
+llm-wiki plugins list
+llm-wiki plugins validate ./vendor/my-plugin
+llm-wiki plugins remove my-plugin
+```
+
+See [[Plugins and Skills|Plugins-and-Skills]].
+
+## `team`
+
+Manage shared team policy and generated-wiki conflict resolution.
+
+```bash
+llm-wiki team init --wiki-dir docs/llm_wiki
+llm-wiki team check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki team resolve-conflicts --wiki-dir docs/llm_wiki
+llm-wiki team resolve-conflicts --write --wiki-dir docs/llm_wiki
+```
+
+See [[Team Workflows|Team-Workflows]].
+
+## `obsidian`
+
+Export and check an Obsidian-friendly mirror of the canonical wiki.
+
+```bash
+llm-wiki obsidian export --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project
+llm-wiki obsidian check --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project
+llm-wiki obsidian install-plugin --vault-dir ~/Vaults/project
+```
+
+See [[Obsidian Integration|Obsidian-Integration]].
+
+## `metrics`
+
+Show local quality and automation metrics.
+
+```bash
+llm-wiki metrics --last 30d
+llm-wiki metrics --format json
+```
+
+## `review`
+
+Run a static wiki-aware review of proposed code changes.
+
+```bash
+llm-wiki review --base main --head HEAD
+llm-wiki review --patch change.patch --format json
 ```
 
 ## `migrate`

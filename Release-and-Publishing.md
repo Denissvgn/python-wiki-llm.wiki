@@ -10,7 +10,7 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 0.3.28
+version = 0.3.38
 ```
 
 ## Manual Version Bump

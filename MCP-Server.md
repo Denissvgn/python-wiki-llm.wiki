@@ -1,0 +1,45 @@
+# MCP Server
+
+`llm-wiki mcp` runs a local, read-only MCP server for agents and editor tools
+that need structured access to the wiki and source inventory.
+
+Install the optional dependency first:
+
+```bash
+pip install "agent-wiki-cli[mcp]"
+```
+
+## Start the Server
+
+Use stdio for agent launchers that manage the process:
+
+```bash
+llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
+```
+
+Use local HTTP for clients that connect to a running endpoint:
+
+```bash
+llm-wiki mcp --transport http --host 127.0.0.1 --port 8765 --path /mcp
+```
+
+HTTP mode is intended for local loopback use. Add `--allowed-origin` only for
+trusted local clients.
+
+## Exposed Capabilities
+
+The MCP server exposes read-only tools and resources for:
+
+- wiki search;
+- entity and module page fetches;
+- token-budgeted context payloads;
+- lint summaries;
+- status information.
+
+It does not edit wiki files or run headless agent automation.
+
+## Related Pages
+
+- [[Wiki as Context Protocol|Wiki-as-Context-Protocol]]
+- [[Command Reference|Command-Reference]]
+- [[Security Model|Security-Model]]

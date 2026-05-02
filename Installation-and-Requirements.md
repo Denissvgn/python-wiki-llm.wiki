@@ -11,7 +11,13 @@ pip install agent-wiki-cli
 Install from a local checkout:
 
 ```bash
-pip install -e .
+pip install -e ".[dev]"
+```
+
+Install with MCP server support:
+
+```bash
+pip install "agent-wiki-cli[mcp]"
 ```
 
 Uninstall the Python package with:
@@ -38,6 +44,13 @@ The core Python extractor uses the Python standard library. The package has no h
 
 For Python versions older than 3.11, `tomli` is used for TOML parsing.
 
+The optional MCP server uses the official Python MCP SDK and requires Python
+3.10 or newer:
+
+```bash
+pip install "agent-wiki-cli[mcp]"
+```
+
 ## Optional Language Toolchains
 
 Optional package extras are declared for language groups, but non-Python extraction depends on external toolchains:
@@ -48,6 +61,7 @@ Optional package extras are declared for language groups, but non-Python extract
 | TypeScript/TSX | Node.js and npm | Bundled npm dependencies install on first use. |
 | Go | Go toolchain | The bundled extractor runs with `go`. |
 | Rust | Cargo/Rust toolchain | The bundled extractor builds on first use. |
+| MCP server | Python MCP SDK | Installed with `agent-wiki-cli[mcp]`. |
 
 If a required toolchain is missing, extraction for that language will fail or be skipped depending on command context. For a complete bootstrap, install the toolchains used by the target repository before running `llm-wiki bootstrap`.
 
@@ -59,6 +73,8 @@ Several workflows assume the target project is a Git repository:
 - `trigger-agent` reads `git diff HEAD~1..HEAD`.
 - `generate-prompt` builds prompts around the last commit.
 - `extract --changed` uses Git to find changed files.
+- `metrics` stores local event data under `.git/llm-wiki-metrics.jsonl`.
+- `ci-check` writes reports under `.git/llm-wiki-ci-report.md` by default.
 
 `init` can still create files outside a Git repository, but local agent config normally lives in `.git/.llm-wiki-agent`.
 

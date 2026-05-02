@@ -13,7 +13,7 @@ From a source checkout:
 ```bash
 git clone https://github.com/Denissvgn/python-wiki-llm.git
 cd python-wiki-llm
-pip install -e .
+pip install -e ".[dev]"
 ```
 
 ## 2. Initialize Agent Rules
@@ -81,9 +81,31 @@ llm-wiki install-hook
 
 Then review wiki diffs manually for a few commits before enabling a headless CLI agent.
 
+## Optional Team and CI Setup
+
+After the generated wiki is stable, teams can add shared policy and strict CI
+validation:
+
+```bash
+llm-wiki team init --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki install-hook --enable-validation
+```
+
+Use the MCP server when an agent or editor integration needs read-only wiki
+context:
+
+```bash
+pip install "agent-wiki-cli[mcp]"
+llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
+```
+
 ## Next Pages
 
 - [[Installation and Requirements|Installation-and-Requirements]]
 - [[Agent Support|Agent-Support]]
 - [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
+- [[MCP Server|MCP-Server]]
+- [[Team Workflows|Team-Workflows]]
+- [[CI Checks and Metrics|CI-Checks-and-Metrics]]
 - [[Security Model|Security-Model]]
