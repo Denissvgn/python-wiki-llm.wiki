@@ -9,7 +9,7 @@ git clone https://github.com/Denissvgn/python-wiki-llm.git
 cd python-wiki-llm
 python -m venv .venv
 . .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install --no-cache-dir -e ".[dev]"
 ```
 
 Install MCP test dependencies when working on the server integration:
@@ -57,7 +57,7 @@ GitHub Actions runs tests and package build checks on:
 The CI workflow installs the project with:
 
 ```bash
-pip install -e ".[dev]"
+python -m pip install --no-cache-dir -e ".[dev]"
 ```
 
 Then runs:

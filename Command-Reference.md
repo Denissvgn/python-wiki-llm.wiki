@@ -155,8 +155,11 @@ Run a local MCP server exposing read-only wiki tools and resources.
 
 ```bash
 llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
-llm-wiki mcp --transport http --host 127.0.0.1 --port 8765
+llm-wiki mcp --transport http --host 127.0.0.1 --port 8765 --path /mcp
+llm-wiki mcp --transport http --allowed-origin http://127.0.0.1:3000
 ```
+
+HTTP mode defaults to `/mcp` and loopback-only access. Use `--allowed-origin` only for trusted local browser-based clients.
 
 See [[MCP Server|MCP-Server]].
 

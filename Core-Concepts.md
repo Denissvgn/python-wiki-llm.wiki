@@ -61,9 +61,9 @@ It uses `.llm-wiki-manifest.json` to compare source file hashes.
 | `opencode` | `.opencode/instructions.md` |
 | `copilot` | `.github/copilot-instructions.md` |
 | `cursor` | `.cursorrules` |
-| `generic` | `.agents.md` |
+| `generic` | `AGENTS.md` |
 
-Those instructions tell the agent to consult and maintain the generated wiki.
+Those instructions tell the agent to consult and maintain the generated wiki. For the generic agent, `AGENTS.md` is the canonical instruction file for new installs and upgrades; legacy `.agents.md` files are cleanup-only compatibility targets.
 
 ## Lint
 

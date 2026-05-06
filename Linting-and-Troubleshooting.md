@@ -25,6 +25,8 @@ It exits `0` when the wiki is healthy and `1` when issues are found.
 - Team policy and convention issues.
 - Strict-mode structure and manifest freshness.
 
+Workflow broken-link diagnostics are shown separately for readability. If the same link is already counted by the general broken-link pass, it is not counted a second time in the final issue total.
+
 Archived legacy pages under `legacy/` are ignored by lint.
 
 ## CI Reports

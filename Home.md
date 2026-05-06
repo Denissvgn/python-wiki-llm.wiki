@@ -11,7 +11,7 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - Creates a local project wiki, usually at `docs/llm_wiki/`.
 - Extracts structure from Python, TypeScript/TSX, Go, Rust, Dockerfiles, and Compose files.
 - Generates entity, module, workflow, and infrastructure pages.
-- Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `.agents.md`.
+- Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `AGENTS.md`.
 - Supports both headless CLI agents and IDE agents that need a ready-to-paste sync prompt.
 - Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
 - Exposes read-only wiki context through an optional local MCP server.
@@ -79,7 +79,8 @@ Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `0.3.38`
+- Current source metadata version: `0.3.41`
+- Latest documented release: `0.3.41` (2026-05-07)
 - Python support in CI: Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 

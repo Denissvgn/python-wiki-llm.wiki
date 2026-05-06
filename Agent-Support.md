@@ -11,7 +11,9 @@ LLM Wiki CLI supports two kinds of agents: CLI agents that can run headlessly an
 | `opencode` | `.opencode/instructions.md` | Headless background process |
 | `copilot` | `.github/copilot-instructions.md` | IDE prompt |
 | `cursor` | `.cursorrules` | IDE prompt |
-| `generic` | `.agents.md` | IDE prompt |
+| `generic` | `AGENTS.md` | IDE prompt |
+
+New generic-mode installs and upgrades write `AGENTS.md`. Legacy `.agents.md` files are not migrated automatically; uninstall and plugin removal still scan them for managed LLM Wiki blocks.
 
 ## CLI Agents
 

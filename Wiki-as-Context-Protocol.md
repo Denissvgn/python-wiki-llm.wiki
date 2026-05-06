@@ -44,7 +44,7 @@ Successful responses include:
 - `files` for JSON output or `content` for Markdown output.
 
 Invalid requests return `ok: false` with an `invalid_request` error payload and
-exit code `1`.
+exit code `1`. Extractor failures are reported the same way with `field: src_dir`, so protocol and MCP callers receive structured errors instead of having the process terminated by an internal `sys.exit`.
 
 ## Related Pages
 

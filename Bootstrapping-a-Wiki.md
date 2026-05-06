@@ -91,6 +91,8 @@ The wiki uses collision-aware naming:
 
 These names are generated and validated by the CLI.
 
+Workflow pages also use collision-aware module links. If a project has multiple `task.py` files, generated workflow links point to pages such as `models_task.md` or `schemas_task.md`, not a raw `task.md` page.
+
 ## After Bootstrapping
 
 Always lint:
