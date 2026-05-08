@@ -10,14 +10,14 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 0.3.41
+version = 0.5.0
 ```
 
-The latest release documented in `CHANGELOG.md` is `0.3.41` (2026-05-07).
+The latest release documented in `CHANGELOG.md` is `0.5.0` (2026-05-09).
 
 ## Current Release
 
-Version `0.3.41` adds the MCP server, Obsidian mirror export, plugin and skills marketplace, team workflows, Wiki-as-Context protocol, strict validation and metrics, and static review support. It also fixes workflow module links for colliding module names and prevents lint from double-counting workflow broken links.
+Version `0.5.0` focuses on lint and sync runtime performance, extractor helper preparation, and safer incremental sync. It adds persistent built-in inventory caching, `--jobs` parallel extraction for lint/sync/CI, `lint --profile`, `prepare-extractors`, `LLM_WIKI_GO`, broad-diff sync protection, manifest hash repair, content-aware sync writes, and collision-safe incremental entity naming.
 
 ## Manual Version Bump
 
@@ -46,7 +46,7 @@ llm-wiki release --changelog CHANGELOG.md
 llm-wiki release --stage
 ```
 
-The changelog follows Keep a Changelog and Semantic Versioning. The current `[Unreleased]` section compares `v0.3.41...HEAD`.
+The changelog follows Keep a Changelog and Semantic Versioning. The current `[Unreleased]` section compares `v0.5.0...HEAD`.
 
 ## Build Locally
 

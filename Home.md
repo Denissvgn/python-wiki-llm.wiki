@@ -82,8 +82,8 @@ Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `0.3.41`
-- Latest documented release: `0.3.41` (2026-05-07)
+- Current source metadata version: `0.5.0`
+- Latest documented release: `0.5.0` (2026-05-09)
 - Python support in CI: Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 
