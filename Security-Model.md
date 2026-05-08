@@ -56,6 +56,11 @@ Metrics and CI reports are also local runtime artifacts:
 - `.git/llm-wiki-metrics.jsonl`
 - `.git/llm-wiki-ci-report.md`
 
+Inventory and helper caches are local runtime artifacts too:
+
+- `.git/llm-wiki-inventory-cache.json`
+- `.git/llm-wiki-extractors/`
+
 ## Path Boundaries
 
 The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root.
@@ -67,6 +72,17 @@ This reduces accidental writes outside the repository, but it is not a sandbox f
 TypeScript, Go, and Rust support uses bundled subprocess extractors and external toolchains.
 
 Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
+
+Helper installation and compilation happen only during explicit
+`llm-wiki prepare-extractors` runs. Normal lint, CI, sync, bootstrap, migrate,
+and extract commands use already-prepared helper assets and do not run
+`npm install`, `go build`, or `cargo build`.
+
+If the default Go executable is not the intended binary, set `LLM_WIKI_GO` to an
+absolute path before preparing helpers.
+
+Local metrics writes are best-effort. Failure to write
+`.git/llm-wiki-metrics.jsonl` does not change validation results or exit codes.
 
 ## Plugins
 

@@ -33,6 +33,13 @@ Choose the agent you actually use:
 
 ## 3. Bootstrap the Wiki
 
+If the project contains TypeScript, Go, or Rust sources, prepare helper
+extractors first:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
 Generate pages from the current codebase:
 
 ```bash
@@ -44,7 +51,7 @@ This scans supported source files, creates module and entity pages, writes an in
 ## 4. Check the Result
 
 ```bash
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 llm-wiki status --wiki-dir docs/llm_wiki
 ```
 
@@ -74,12 +81,20 @@ For most teams, start with an IDE agent until you trust the generated diffs:
 
 ```bash
 llm-wiki init --agent copilot
+llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 llm-wiki install-hook
 ```
 
 Then review wiki diffs manually for a few commits before enabling a headless CLI agent.
+
+For day-to-day manual updates, run:
+
+```bash
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+```
 
 ## Optional Team and CI Setup
 
@@ -88,7 +103,7 @@ validation:
 
 ```bash
 llm-wiki team init --wiki-dir docs/llm_wiki
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki install-hook --enable-validation
 ```
 

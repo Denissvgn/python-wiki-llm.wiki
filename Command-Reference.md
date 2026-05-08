@@ -41,6 +41,35 @@ Important flags:
 - `--depth shallow|full`: `full` is default.
 - `--skip-workflows`: skip call-graph workflow pages.
 
+For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
+before bootstrapping so extraction does not fail on a cold helper cache:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+## `prepare-extractors`
+
+Prepare TypeScript, Go, and Rust helper assets outside the lint, CI, and
+extraction hot path.
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+llm-wiki prepare-extractors --language typescript --language go
+llm-wiki prepare-extractors --cache-dir .cache/llm-wiki
+```
+
+When `--language` is omitted, the command prepares only helpers needed by the
+current source tree. The helper cache root is resolved in this order:
+
+1. `--cache-dir`.
+2. `LLM_WIKI_CACHE_DIR`.
+3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
+
+If no cache location can be found, preparation fails with a clear message.
+Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
+do not run `npm install`, `go build`, or `cargo build`.
+
 ## `extract`
 
 Print source structure as JSON.
@@ -63,9 +92,30 @@ Incrementally update generated pages for changed source files.
 
 ```bash
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki sync --cache-stats
+llm-wiki sync --rebuild-cache
+llm-wiki sync --no-cache
+llm-wiki sync --force
 ```
 
 `sync` requires a manifest from `bootstrap` or a pre-existing wiki that can be seeded.
+
+Important flags:
+
+- `--jobs JOBS`: run fresh built-in extractor work with a positive integer
+  concurrency limit, or `auto`.
+- `--no-cache`: disable inventory cache load and save for this run.
+- `--rebuild-cache`: ignore any existing inventory cache and write a fresh one.
+- `--cache-stats`: print human-readable cache diagnostics after sync output.
+- `--cache-dir PATH`: read and write `llm-wiki-inventory-cache.json` under
+  `PATH`.
+- `--force`: bypass only the large-diff safety stop.
+
+By default, `sync` uses the same safe inventory cache as `lint` when a Git
+directory is available. It also repairs manifests with invalid source hashes
+without modifying wiki pages, stops broad diffs unless `--force` is provided,
+and skips page rewrites when generated Markdown is unchanged.
 
 ## `lint`
 
@@ -74,9 +124,29 @@ Validate wiki health.
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto --cache-stats
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --profile
+llm-wiki lint --no-cache
+llm-wiki lint --rebuild-cache
 ```
 
 Returns exit code `1` when issues are found, so it can be used in CI.
+
+Important flags:
+
+- `--strict`: include manifest freshness and generated-wiki structure checks.
+- `--jobs JOBS`: run fresh built-in extractor work sequentially by default,
+  with `auto` or a positive integer for opt-in parallelism.
+- `--profile`: print one JSON object to stdout containing lint results,
+  diagnostics, and phase timings.
+- `--cache-stats`: include cache diagnostics in human output, or a top-level
+  `cache` object when combined with `--profile`.
+- `--no-cache`, `--rebuild-cache`, `--cache-dir PATH`: control the persistent
+  inventory cache.
+
+With `--profile`, stdout stays valid JSON even when a source extractor fails;
+the failure is reported as an `extractor_failure` issue and the process exits
+`1`.
 
 ## `ci-check`
 
@@ -84,12 +154,17 @@ Run strict validation and write a CI report.
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki ci-check --format json --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown
+llm-wiki ci-check --report ../artifacts/llm-wiki-report.md
 ```
 
-`ci-check` records a local metrics event and exits nonzero on validation
-failure.
+`ci-check` uses the inventory cache by default when a Git directory is
+available. `--report` is an explicit output path: relative paths resolve from
+the current working directory, absolute paths are allowed, and parent
+directories are created. Local metrics writes are best-effort and never change
+the validation exit code.
 
 ## `install-hook`
 

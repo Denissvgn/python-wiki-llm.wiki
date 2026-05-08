@@ -7,9 +7,9 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | Language | Extractor | Requirements |
 |---|---|---|
 | Python | stdlib `ast` | Python 3.9+ |
-| TypeScript/TSX | `ts-morph` through bundled Node script | Node.js and npm |
-| Go | Go stdlib AST through bundled Go script | Go toolchain |
-| Rust | `syn` through bundled Rust extractor | Cargo/Rust toolchain |
+| TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
+| Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
+| Rust | `syn` through bundled Rust helper | Prepared helper binary |
 
 Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
 
@@ -24,7 +24,7 @@ Each extractor contributes file entries with compatible fields for:
 - Functions and methods.
 - Imports and references.
 
-Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory.
+Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory. Modern inventory generation builds one filtered source snapshot and reuses it for built-in language extraction, Docker/Compose discovery, package stamping, and cache decisions.
 
 ## Python
 
@@ -39,9 +39,36 @@ Deep extraction includes:
 - Decorators.
 - Imports, including relative import levels.
 
+## Prepared Helper Extractors
+
+TypeScript, Go, and Rust extraction use helper assets that must be prepared
+explicitly:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+When `--language` is omitted, the command prepares only languages present in
+the current source tree. Repeat `--language typescript`, `--language go`, or
+`--language rust` to force a specific helper.
+
+Helper cache location is resolved in this order:
+
+1. `--cache-dir`.
+2. `LLM_WIKI_CACHE_DIR`.
+3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
+
+Normal extraction commands use prepared helpers only. They do not install npm
+dependencies, compile Go helpers, or build Rust helpers during lint, CI, sync,
+bootstrap, migrate, or extract runs. If matching source files exist and a
+helper is missing, extraction fails with guidance to run
+`llm-wiki prepare-extractors`.
+
 ## TypeScript and TSX
 
-TypeScript extraction requires Node.js and npm. The package includes the extractor script and its package metadata. Bundled npm dependencies install on first use.
+TypeScript preparation requires Node.js and npm. The package includes the
+extractor script and package metadata, and `prepare-extractors` installs the
+bundled dependencies in the packaged TypeScript script directory.
 
 Supported file extensions include:
 
@@ -50,7 +77,15 @@ Supported file extensions include:
 
 ## Go
 
-Go extraction requires the Go toolchain on `PATH`. The bundled extractor uses Go's AST support.
+Go preparation requires a runnable Go toolchain. By default, the CLI resolves
+`go` from `PATH`. Set `LLM_WIKI_GO=/path/to/go` to select a specific binary
+when the default executable is a wrapper, a broken installation, or the wrong
+version. If Go is found but cannot run, the error names the executable path and
+the underlying stderr so the installation can be fixed.
+
+The prepared helper is compiled into the helper cache and reused by extraction
+commands. The build uses a helper-cache-local `GOCACHE` when the environment
+does not already define one.
 
 Supported file extensions include:
 
@@ -58,7 +93,8 @@ Supported file extensions include:
 
 ## Rust
 
-Rust extraction requires Cargo. The bundled extractor builds on first use using the packaged `Cargo.lock`.
+Rust preparation requires Cargo/Rust. `prepare-extractors` builds the bundled
+Rust helper into the helper cache using the packaged `Cargo.lock`.
 
 Supported file extensions include:
 
@@ -82,6 +118,18 @@ Source scans skip common generated, dependency, cache, environment, and build di
 - `target`
 
 `.gitignore` filtering is also applied before subprocess extractors run.
+
+## Inventory Cache and Parallelism
+
+`lint`, `sync`, and `ci-check` use a persistent deep-inventory cache by
+default when a Git directory is available. Warm cache hits reuse unchanged
+built-in extractor results and skip helper startup for those files. New or
+changed files are still hashed and extracted, so cache use does not reduce lint
+or sync quality.
+
+Use `--jobs auto` or a positive integer on `lint`, `sync`, or `ci-check` to run
+fresh built-in language extraction concurrently. Plugin extractors stay
+sequential and compatible with the existing plugin API.
 
 ## Inspecting Extraction
 

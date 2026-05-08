@@ -4,7 +4,7 @@
 
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 ```
 
 It exits `0` when the wiki is healthy and `1` when issues are found.
@@ -29,13 +29,41 @@ Workflow broken-link diagnostics are shown separately for readability. If the sa
 
 Archived legacy pages under `legacy/` are ignored by lint.
 
+## Profile and Cache Diagnostics
+
+Use `--profile` when automation needs machine-readable lint output and timing
+data:
+
+```bash
+llm-wiki lint --profile --wiki-dir docs/llm_wiki --src-dir .
+```
+
+With `--profile`, stdout is a single JSON object containing report fields,
+diagnostics, and phase timings. This remains true when extraction fails; the
+failure is returned as an `extractor_failure` issue and the command exits `1`.
+
+`lint` uses a persistent deep-inventory cache by default when a Git directory is
+available. Cache controls:
+
+```bash
+llm-wiki lint --cache-stats
+llm-wiki lint --rebuild-cache
+llm-wiki lint --no-cache
+llm-wiki lint --cache-dir .cache/llm-wiki
+```
+
+Use `--jobs auto` or a positive integer to run fresh built-in extractor work in
+parallel. Cached entries and plugin extractors remain deterministic.
+
 ## CI Reports
 
 Use `ci-check` when CI needs a strict report artifact:
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
+llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
 ```
 
@@ -64,13 +92,49 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 
 ### Missing language toolchain
 
-Install the missing toolchain, then rerun extraction or bootstrap.
+Install the missing toolchain, then prepare extractors and rerun extraction or
+bootstrap.
 
 Examples:
 
 - Node.js and npm for TypeScript.
 - Go for Go projects.
 - Cargo/Rust for Rust projects.
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+If Go is installed but the default executable cannot run, set `LLM_WIKI_GO` to
+the intended binary:
+
+```bash
+LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
+```
+
+Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
+npm dependencies or build Go/Rust helpers. They require prepared helpers when
+matching TypeScript, Go, or Rust files exist.
+
+### Sync stopped on a large diff
+
+`sync` stops before writing pages when the affected source set is larger than
+`50` files or more than `30%` of the existing manifest. Review the reported
+counts, then rerun only if the broad update is intentional:
+
+```bash
+llm-wiki sync --force
+```
+
+`--force` bypasses only the large-diff stop. It does not bypass extractor
+failures, path validation, or manifest load errors.
+
+### Manifest repaired without page updates
+
+If source hashes in `.llm-wiki-manifest.json` are missing or malformed, `sync`
+repairs the manifest from the current inventory and exits without modifying
+entity, module, index, or log pages. Run `sync` again after reviewing the
+manifest repair.
 
 ### Existing unrelated hook
 
@@ -116,6 +180,9 @@ Use `--force` only when the agent can handle the larger prompt.
 
 Run commands from the repository root and use relative paths inside the project.
 
+`ci-check --report` is different: it is an explicit output path. It may point
+outside the repository, and parent directories are created when possible.
+
 ## Debugging Commands
 
 Check installed integration state:
@@ -134,6 +201,12 @@ Inspect one file:
 
 ```bash
 llm-wiki extract --src-dir . --paths src/example.py --deep
+```
+
+Prepare helpers for non-Python extraction:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
 ```
 
 Generate an IDE prompt without writing a file:

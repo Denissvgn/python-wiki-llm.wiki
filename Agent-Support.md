@@ -29,6 +29,23 @@ The hook:
 
 CLI agents must already be installed on `PATH`. `init` warns when a selected CLI agent is missing, but it still writes files.
 
+Generated instructions tell agents to use the current safe command flow:
+
+```bash
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+```
+
+For TypeScript, Go, or Rust repositories, agents are also instructed to prepare
+helpers when extraction reports a missing prepared helper:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+If Go is installed but the default executable cannot run, set
+`LLM_WIKI_GO=/absolute/path/to/go` before running `prepare-extractors`.
+
 ## IDE Agents
 
 IDE agents cannot be started safely by a Git hook. For these agents, `install-hook` writes a post-commit hook that generates a prompt file instead:
@@ -74,3 +91,11 @@ llm-wiki install-hook --agent aider
 Headless sync grants substantial local authority to the external agent process. Treat it like any other automation that can edit files and run commands in your repository.
 
 Do not use headless sync in untrusted repositories.
+
+`sync` also has built-in safety behavior that generated instructions expect
+agents to respect:
+
+- invalid manifest hashes are repaired without editing wiki pages;
+- broad source diffs stop before page writes unless `--force` is used;
+- `--force` should be used only after confirming the broad update is intended;
+- lint should be run in strict mode after sync.

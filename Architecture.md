@@ -58,6 +58,12 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 
 - `schema.py`: managed agent constraint blocks and schema content.
 - `io.py`: Markdown file read/write helpers.
+- `source_snapshot.py`: one filtered source-tree walk shared by inventory,
+  Docker/Compose discovery, package stamping, and cache decisions.
+- `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
+  and CI validation.
+- `extractor_helpers.py`: explicit helper preparation and prepared-helper
+  resolution for TypeScript, Go, and Rust extraction.
 - `lockfile.py`: cross-platform sync lock.
 - `circuit_breaker.py`: headless sync failure breaker.
 - `paths.py`: source path normalization and shell quoting.
@@ -94,18 +100,33 @@ Extractors are registered by language:
 `extract_cmd.get_inventory_result()` loads built-in and installed plugin
 extractors and aggregates their results.
 
+Built-in extractors can receive precomputed source files from a `SourceSnapshot`.
+Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
+API for compatibility. Persistent inventory caching applies to built-in
+extractor output only; plugin extractors run fresh.
+
+TypeScript, Go, and Rust helpers are prepared by `prepare-extractors`. Normal
+lint, CI, sync, bootstrap, migrate, and extract paths use prepared helper
+assets only and do not run package installs or helper builds.
+
 ## Generated Wiki Pipeline
 
 The core flow is:
 
-1. Discover supported source files.
-2. Run language extractors.
-3. Build a shared inventory.
-4. Resolve collision-aware entity and module page names.
-5. Generate Markdown pages.
-6. Rebuild `index.md`.
-7. Append `log.md`.
-8. Write or refresh `.llm-wiki-manifest.json`.
+1. Build a `SourceSnapshot` from one filtered source-tree walk.
+2. Reuse the snapshot for language files, Docker/Compose candidates, package
+   markers, and `.gitignore` fingerprinting.
+3. Load reusable built-in extractor entries from the inventory cache when the
+   caller enables cache options.
+4. Run fresh built-in extractors, optionally in parallel for lint, sync, and
+   CI.
+5. Run plugin extractors through the compatibility API.
+6. Build a shared inventory and stamp package metadata.
+7. Resolve collision-aware entity and module page names.
+8. Generate Markdown pages.
+9. Rebuild `index.md`.
+10. Append `log.md`.
+11. Write or refresh `.llm-wiki-manifest.json`.
 
 ## Sync Pipeline
 
@@ -113,10 +134,17 @@ Incremental sync:
 
 1. Load manifest.
 2. Extract current inventory.
-3. Compare file hashes and known page names.
-4. Apply created, updated, deleted, and moved entity changes.
-5. Rebuild index and append log.
-6. Save a new manifest.
+3. Repair invalid manifest source hashes without modifying pages.
+4. Compare file hashes and known page names.
+5. Stop broad source diffs unless the user passes `--force`.
+6. Apply created, updated, deleted, moved, and collision-aware entity changes.
+7. Skip no-op page writes when generated Markdown is unchanged.
+8. Rebuild index and append log when a real sync applies changes.
+9. Save a new manifest.
+
+Small incremental syncs build relationships only for affected entities. Full
+bootstrap and migrate paths use the indexed import resolver for relationship
+generation.
 
 ## Hook and Agent Pipeline
 

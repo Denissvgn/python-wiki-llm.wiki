@@ -7,8 +7,8 @@ After the first bootstrap, keep the generated wiki aligned with code changes usi
 Run incremental sync directly:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 ```
 
 `sync` compares the live source tree with `.llm-wiki-manifest.json`.
@@ -21,6 +21,57 @@ It can:
 - Detect moved entities in common cases.
 - Rebuild `index.md`.
 - Append to `log.md`.
+
+During extraction, `sync` prints progress before and after the current source
+inventory is built, then reports diff and write work. It uses the same
+persistent deep-inventory cache as `lint` when a Git directory is available.
+Use `--cache-stats` to print cache diagnostics after the normal sync summary.
+
+## Cache and Parallel Extraction
+
+Warm `sync` runs reuse unchanged built-in extractor results from
+`.git/llm-wiki-inventory-cache.json`. Current source files are still hashed, and
+new or changed files are extracted before the manifest is updated.
+
+```bash
+llm-wiki sync --jobs auto --cache-stats
+llm-wiki sync --rebuild-cache
+llm-wiki sync --no-cache
+llm-wiki sync --cache-dir .cache/llm-wiki
+```
+
+`--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh
+built-in language extraction. Plugin extractors stay sequential.
+
+## Sync Safety
+
+`sync` has several safeguards for large repositories:
+
+- If an existing manifest contains missing or malformed source hashes, `sync`
+  repairs the manifest from the current inventory, prints that wiki pages were
+  not modified, and exits successfully.
+- If the source diff affects more than `50` files or more than `30%` of the
+  tracked manifest sources, `sync` stops before changing pages. Rerun with
+  `--force` only when the broad update is intentional.
+- Generated entity pages, module pages, `index.md`, and deprecation updates are
+  content-aware. If regenerated Markdown is identical, the file is not rewritten
+  or counted as updated.
+- Unchanged source files are summarized instead of printing one `SKIP` line per
+  file.
+
+## Entity Naming Collisions
+
+Entity pages are collision-aware. If two modules define `GanttResponse`, sync
+preserves both entities and uses module context in the page filenames, such as:
+
+```text
+entities/schemas_gantt_GanttResponse.md
+entities/types_gantt_GanttResponse.md
+```
+
+Module links and `index.md` are regenerated against the same canonical page map
+so adding a frontend/backend entity with the same name does not turn the older
+entity into a stale or moved page.
 
 ## IDE Agent Prompt Workflow
 
@@ -102,8 +153,8 @@ LLM_WIKI_AUTO_COMMIT=1 git commit -m "docs(wiki): auto-update [bot]"
 
 A sync is complete when:
 
-- `llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .` exits `0`.
-- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki` exits `0` when strict validation is required.
+- `llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto` exits `0`.
+- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto` exits `0` when strict validation is required.
 - Only pages affected by the code change are modified.
 - `log.md` has a concise entry.
 - Generated prompt files and logs remain uncommitted.

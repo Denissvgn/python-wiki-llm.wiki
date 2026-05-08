@@ -1,13 +1,15 @@
 # CI Checks and Metrics
 
 `ci-check` runs strict wiki validation, writes a report, records a local metrics
-event, and exits nonzero when validation fails.
+event when possible, and exits nonzero when validation fails.
 
 ## CI Check
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
+llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
 ```
 
@@ -19,6 +21,21 @@ Strict validation includes:
 - stale or missing entities, modules, workflows, and infrastructure pages;
 - plugin lint rules;
 - team policy checks.
+
+`ci-check` uses the persistent inventory cache by default when a Git directory
+is available. `--jobs` accepts a positive integer or `auto` and parallelizes
+fresh built-in extractor work only. Plugin extractors remain sequential.
+
+The JSON format is unchanged by cache and jobs support. It is intended for CI
+parsing and exits `1` when validation issues exist.
+
+## Report Paths
+
+`--report` is an explicit output path. Relative paths are resolved from the
+current working directory, absolute paths are accepted, and parent directories
+are created before writing.
+
+`--src-dir` and `--wiki-dir` still use project-root path validation.
 
 ## Pre-Commit Validation
 
@@ -39,6 +56,10 @@ llm-wiki metrics --format json
 
 Metrics are local to the repository and are stored under
 `.git/llm-wiki-metrics.jsonl` when Git metadata is available.
+
+Metrics writes are best-effort. If the metrics file or parent directory cannot
+be created, `ci-check` still reports validation results and keeps the correct
+exit code.
 
 ## Related Pages
 

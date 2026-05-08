@@ -58,12 +58,35 @@ Optional package extras are declared for language groups, but non-Python extract
 | Language | Required toolchain | Notes |
 |---|---|---|
 | Python | Python 3.9+ | Included through stdlib `ast`. |
-| TypeScript/TSX | Node.js and npm | Bundled npm dependencies install on first use. |
-| Go | Go toolchain | The bundled extractor runs with `go`. |
-| Rust | Cargo/Rust toolchain | The bundled extractor builds on first use. |
+| TypeScript/TSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
+| Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
+| Rust | Cargo/Rust toolchain | Required by `prepare-extractors` for the Rust helper. |
 | MCP server | Python MCP SDK | Installed with `agent-wiki-cli[mcp]`. |
 
-If a required toolchain is missing, extraction for that language will fail or be skipped depending on command context. For a complete bootstrap, install the toolchains used by the target repository before running `llm-wiki bootstrap`.
+If a target repository contains TypeScript, Go, or Rust files, prepare helper
+extractors before running full wiki generation or validation:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+Normal extraction commands use prepared helpers only. They do not run package
+installs or helper builds during `lint`, `ci-check`, `sync`, `bootstrap`,
+`migrate`, or `extract`. If a required helper is missing, extraction fails with
+an actionable message.
+
+Helper cache location is resolved in this order:
+
+1. `--cache-dir`.
+2. `LLM_WIKI_CACHE_DIR`.
+3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
+
+If the default Go executable is a wrapper or cannot run in the current
+environment, set:
+
+```bash
+LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
+```
 
 ## Git Requirement
 
@@ -75,8 +98,15 @@ Several workflows assume the target project is a Git repository:
 - `extract --changed` uses Git to find changed files.
 - `metrics` stores local event data under `.git/llm-wiki-metrics.jsonl`.
 - `ci-check` writes reports under `.git/llm-wiki-ci-report.md` by default.
+- `lint`, `sync`, and `ci-check` use `.git/llm-wiki-inventory-cache.json` by
+  default when a Git directory is available.
+- `prepare-extractors` writes helper assets under `.git/llm-wiki-extractors/`
+  by default when a Git directory is available.
 
 `init` can still create files outside a Git repository, but local agent config normally lives in `.git/.llm-wiki-agent`.
+
+Metrics writes are best-effort. If `.git/llm-wiki-metrics.jsonl` cannot be
+created or appended, validation and command exit codes are not affected.
 
 ## Agent Requirements
 

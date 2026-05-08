@@ -30,6 +30,20 @@ Extraction turns source files into a structured inventory that agents can read w
 
 The inventory includes source file paths, classes, functions, methods, imports, docstrings/comments, and relationships where supported.
 
+The CLI builds a shared source snapshot so language extraction, Docker/Compose
+discovery, package stamping, and cache decisions use the same filtered view of
+the repository. `lint`, `sync`, and `ci-check` use a persistent deep-inventory
+cache by default when a Git directory is available. The cache reuses unchanged
+built-in extractor results, while changed files are still hashed and extracted.
+
+TypeScript, Go, and Rust extraction uses prepared helper assets. Prepare them
+explicitly before full validation or generation in projects that use those
+languages:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
 ## Bootstrap
 
 `bootstrap` creates the first generated wiki from an existing codebase:
@@ -45,10 +59,14 @@ It performs a deep extraction by default and writes the sync manifest for later 
 `sync` updates generated pages for files that changed since the previous bootstrap or sync:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
 It uses `.llm-wiki-manifest.json` to compare source file hashes.
+
+`sync` repairs invalid manifest hashes without touching pages, stops unusually
+large source diffs unless `--force` is used, and avoids rewriting generated
+pages when content is unchanged.
 
 ## Agent Constraint Files
 
@@ -70,10 +88,14 @@ Those instructions tell the agent to consult and maintain the generated wiki. Fo
 `lint` validates the generated wiki against source structure:
 
 ```bash
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 ```
 
 It reports broken links, orphan pages, missing modules, stale entities, undocumented classes, broken workflow links, and undocumented infrastructure files.
+
+Use `llm-wiki lint --profile` when automation needs one JSON object containing
+issues, diagnostics, and timing data. Extractor failures are represented as
+lint issues in that JSON output.
 
 ## Safety Fuses
 

@@ -32,15 +32,18 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 ```bash
 pip install agent-wiki-cli
 llm-wiki init --agent copilot
+llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 ```
 
 ### Existing codebase bootstrap
 
 ```bash
 llm-wiki init --agent claude
+llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --depth full
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki install-hook
 ```
 
@@ -66,7 +69,7 @@ After each commit, the post-commit hook starts a background sync process.
 pip install "agent-wiki-cli[mcp]"
 llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki team init
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
 Use MCP for read-only agent access to the wiki, `team` for shared policy, and

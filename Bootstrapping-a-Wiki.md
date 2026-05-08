@@ -28,11 +28,27 @@ Install any language toolchains used by that repository:
 - Go for Go.
 - Cargo/Rust for Rust.
 
+Then prepare helper extractors so bootstrap can use already-built assets:
+
+```bash
+llm-wiki prepare-extractors --src-dir .
+```
+
+If the Go executable needs to be selected explicitly, set `LLM_WIKI_GO`:
+
+```bash
+LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
+```
+
 Check what extraction sees:
 
 ```bash
 llm-wiki extract --src-dir . --summary
 ```
+
+`bootstrap` does not install npm dependencies or build Go/Rust helpers itself.
+If matching TypeScript, Go, or Rust files exist and the helper is missing,
+extraction fails with guidance to run `prepare-extractors`.
 
 ## Full vs Shallow
 
@@ -98,7 +114,7 @@ Workflow pages also use collision-aware module links. If a project has multiple 
 Always lint:
 
 ```bash
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 ```
 
 Then commit the generated wiki only after reviewing the files.
