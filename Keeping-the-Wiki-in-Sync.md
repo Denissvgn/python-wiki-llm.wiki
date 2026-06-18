@@ -22,6 +22,17 @@ It can:
 - Rebuild `index.md`.
 - Append to `log.md`.
 
+By default, `sync` preserves user-authored semantic descriptions in entity and
+module pages while refreshing generated metadata such as source line numbers.
+Use `--no-preserve-semantic` when you want regenerated pages to replace those
+semantic descriptions with the current extractor output.
+
+When `dependencies.md` or `load-order.md` already exists, `sync` also
+regenerates those architecture pages from the current dependency inventory. Their
+human-authored `## Notes` sections are preserved by default, and the pages are
+written only when regenerated content changes. Projects bootstrapped with
+`--skip-dependencies`, or older wikis without those pages, stay untouched.
+
 During extraction, `sync` prints progress before and after the current source
 inventory is built, then reports diff and write work. It uses the same
 persistent deep-inventory cache as `lint` when a Git directory is available.
@@ -38,6 +49,7 @@ llm-wiki sync --jobs auto --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
 llm-wiki sync --cache-dir .cache/llm-wiki
+llm-wiki sync --no-preserve-semantic
 ```
 
 `--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh

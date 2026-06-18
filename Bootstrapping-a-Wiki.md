@@ -6,6 +6,7 @@
 
 ```bash
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/repo
 ```
 
 By default, `bootstrap` uses full extraction and writes:
@@ -83,6 +84,18 @@ llm-wiki bootstrap --overwrite
 ```
 
 Use `--overwrite` carefully because generated content can replace hand-edited page sections.
+
+## Source Adapter Bootstrap
+
+Use source-adapter mode when a caller wants generated code-wiki files under a controlled output directory without updating project agent instruction files:
+
+```bash
+llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --format json --source-adapter
+```
+
+`--format json` writes progress to stderr and prints a machine-readable summary to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"` and includes source counts, Docker and workflow counts, cross-reference count, created/updated/skipped file lists, the generated wiki path, and the manifest path.
+
+If `<repo>` is outside the current working directory, pass `--allow-external-src`; `--wiki-dir` still uses the normal project-root write guard.
 
 ## Skipping Workflow Pages
 

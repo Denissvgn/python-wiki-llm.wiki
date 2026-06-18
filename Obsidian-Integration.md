@@ -10,6 +10,8 @@ llm-wiki obsidian export --wiki-dir docs/llm_wiki --vault-dir ~/Vaults/project
 ```
 
 The mirror adds frontmatter, wikilinks, related links, and sidecar human notes.
+During export, canonical page content is reused from the page discovery pass so
+link analysis and mirror rendering do not reread every wiki page.
 Use `--dry-run` to preview writes:
 
 ```bash

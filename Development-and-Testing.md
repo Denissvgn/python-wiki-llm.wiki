@@ -70,7 +70,7 @@ python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
 
 The test suite covers:
 
-- Package metadata and community health files.
+- Package metadata, package marker error handling, and community health files.
 - Init/bootstrap/sync/lint flows.
 - Hook installation and prompt generation.
 - Trigger-agent behavior, lock, and circuit breaker paths.

@@ -8,6 +8,7 @@ token-budgeted context payload from `llm-wiki context`.
 ```bash
 llm-wiki context --request request.json --src-dir .
 cat request.json | llm-wiki context --request - --src-dir .
+llm-wiki context --budget 12000 --format json --focus all --read-only --output context.json
 ```
 
 ## Request Shape
@@ -46,7 +47,18 @@ Successful responses include:
 Invalid requests return `ok: false` with an `invalid_request` error payload and
 exit code `1`. Extractor failures are reported the same way with `field: src_dir`, so protocol and MCP callers receive structured errors instead of having the process terminated by an internal `sys.exit`.
 
+## Source Adapter Options
+
+For source-adapter usage, `context` supports:
+
+- `--output PATH`: write JSON or Markdown directly instead of printing to stdout.
+- `--read-only`: document and enforce the no-wiki-write integration path, except for explicit `--output`.
+- `--allow-external-src`: analyze a trusted source root outside the current working directory.
+
+The supported Python API in `llm_wiki_cli.api.build_context()` returns the current JSON payload for `format="json"`. For `format="markdown"`, it returns rendered `content` plus the raw payload.
+
 ## Related Pages
 
 - [[MCP Server|MCP-Server]]
 - [[Command Reference|Command-Reference]]
+- [[Codebase Source Integration|Codebase-Source-Integration]]

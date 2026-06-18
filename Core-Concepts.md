@@ -44,6 +44,17 @@ languages:
 llm-wiki prepare-extractors --src-dir .
 ```
 
+## Codebase Source Adapter
+
+`extract` and `context` can be used without adopting the generated wiki as the maintained documentation format:
+
+```bash
+llm-wiki extract --src-dir <repo> --summary --read-only
+llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
+```
+
+`extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+
 ## Bootstrap
 
 `bootstrap` creates the first generated wiki from an existing codebase:
@@ -64,9 +75,11 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 
 It uses `.llm-wiki-manifest.json` to compare source file hashes.
 
-`sync` repairs invalid manifest hashes without touching pages, stops unusually
-large source diffs unless `--force` is used, and avoids rewriting generated
-pages when content is unchanged.
+`sync` preserves user-authored semantic descriptions by default, using manifest
+semantic hashes and generated semantic snapshots to distinguish metadata-only
+changes from source behavior changes. It repairs invalid manifest hashes without
+touching pages, stops unusually large source diffs unless `--force` is used, and
+avoids rewriting generated pages when content is unchanged.
 
 ## Agent Constraint Files
 

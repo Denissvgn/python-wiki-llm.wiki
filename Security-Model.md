@@ -21,10 +21,10 @@ The security policy identifies these high-risk areas:
 CLI agents can run in the background after a commit. For example, the Claude path uses a command shape like:
 
 ```bash
-claude -p --dangerously-skip-permissions
+claude -p
 ```
 
-That means the agent can act without human confirmation. Review your agent configuration and local permissions before using headless sync.
+LLM Wiki does not add Claude's permission-bypass flag. Permission decisions stay with the selected agent's normal permission model. Review your agent configuration and local permissions before using headless sync.
 
 ## IDE Prompt Mode Is Safer
 
@@ -63,7 +63,11 @@ Inventory and helper caches are local runtime artifacts too:
 
 ## Path Boundaries
 
-The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root.
+The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root by default.
+
+`extract`, `context`, and `bootstrap` have an explicit `--allow-external-src` opt-in for trusted source roots outside the current working directory. This relaxes only the source-read boundary: `--wiki-dir` and other write paths still use project-root validation, and explicit `--paths` are constrained to the selected source root.
+
+`extract --read-only` and `context --read-only` are intended for source-adapter integrations. They do not write wiki files, hooks, manifests, local config, helper-preparation output, or cache state. They may still read source files, `.gitignore`, package markers, prepared helper metadata, and Git metadata; an explicit `--output` path is the caller-requested exception.
 
 This reduces accidental writes outside the repository, but it is not a sandbox for arbitrary untrusted code.
 
@@ -87,8 +91,10 @@ Local metrics writes are best-effort. Failure to write
 ## Plugins
 
 Plugins are project-local code. Install plugins only from trusted paths in the
-repository. Manifest validation prevents path escapes and duplicate extractor
-languages, but plugin entry points still execute Python code.
+repository. Manifest validation prevents path escapes, duplicate extractor
+languages, and entry-point modules outside the plugin directory. Runtime loading
+rechecks installed entry points before import, but trusted plugin entry points
+still execute Python code.
 
 ## MCP Server
 

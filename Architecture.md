@@ -6,6 +6,7 @@ This page describes the implementation structure of `agent-wiki-cli` for maintai
 
 ```text
 src/llm_wiki_cli/
+  api.py
   cli.py
   config.py
   commands/
@@ -15,7 +16,7 @@ src/llm_wiki_cli/
 
 ## CLI Entrypoint
 
-`src/llm_wiki_cli/cli.py` defines the `argparse` command tree and dispatches to command modules.
+`src/llm_wiki_cli/cli.py` defines the `argparse` command tree and dispatches to command modules. `src/llm_wiki_cli/api.py` exposes the supported Python source-adapter API for library callers.
 
 The installed console script is configured in `pyproject.toml`:
 
@@ -57,7 +58,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 `services/` contains reusable helpers:
 
 - `schema.py`: managed agent constraint blocks and schema content.
-- `io.py`: Markdown file read/write helpers.
+- `io.py`: Markdown file read/write helpers and explicit output artifact writing.
+- `contracts.py`: stable machine-readable schema version constants for source-adapter outputs.
 - `source_snapshot.py`: one filtered source-tree walk shared by inventory,
   Docker/Compose discovery, package stamping, and cache decisions.
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
@@ -84,7 +86,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - Agent choices.
 - CLI-agent and IDE-agent classification.
 - Extractor registry.
-- Path validation.
+- Path validation, including source-root validation with an explicit external-source opt-in.
 - Gitignore matching.
 - Local agent config read/write.
 
@@ -109,6 +111,12 @@ TypeScript, Go, and Rust helpers are prepared by `prepare-extractors`. Normal
 lint, CI, sync, bootstrap, migrate, and extract paths use prepared helper
 assets only and do not run package installs or helper builds.
 
+## Source Adapter API
+
+`llm_wiki_cli.api` is the supported import surface for tools that need extraction or context payloads without depending on command internals. It exports `extract_source(...)`, `build_context(...)`, `EXTRACT_SCHEMA_VERSION`, `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`, and typed API exceptions.
+
+The API routes through the same inventory and context builders as the CLI, preserving source path validation and extractor failure handling while keeping command modules free to evolve internally.
+
 ## Generated Wiki Pipeline
 
 The core flow is:
@@ -127,6 +135,8 @@ The core flow is:
 9. Rebuild `index.md`.
 10. Append `log.md`.
 11. Write or refresh `.llm-wiki-manifest.json`.
+
+`bootstrap --format json` records created, updated, and skipped files and emits a `llm-wiki-bootstrap-summary/v1` summary. `bootstrap --source-adapter` skips agent constraint-file updates so writes stay under `--wiki-dir`.
 
 ## Sync Pipeline
 

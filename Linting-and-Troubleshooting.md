@@ -21,11 +21,21 @@ It exits `0` when the wiki is healthy and `1` when issues are found.
 - Broken workflow links.
 - Undocumented Docker and Compose files.
 - Stale infrastructure pages.
+- Optional dependency architecture pages (`dependencies.md` and
+  `load-order.md`) when they exist.
 - Plugin lint rule issues.
 - Team policy and convention issues.
 - Strict-mode structure and manifest freshness.
 
 Workflow broken-link diagnostics are shown separately for readability. If the same link is already counted by the general broken-link pass, it is not counted a second time in the final issue total.
+
+When `dependencies.md` or `load-order.md` exists, lint reruns dependency
+analysis from the current source inventory. Import cycles, undeclared
+dependencies, and unused declared dependencies are diagnostics with warning
+severity; they are visible in human output and profile JSON but do not make
+`lint` or `ci-check` fail by themselves. If one of those pages exists but the
+current analysis finds no source modules, lint reports a stale architecture
+page issue.
 
 Archived legacy pages under `legacy/` are ignored by lint.
 
@@ -39,7 +49,8 @@ llm-wiki lint --profile --wiki-dir docs/llm_wiki --src-dir .
 ```
 
 With `--profile`, stdout is a single JSON object containing report fields,
-diagnostics, and phase timings. This remains true when extraction fails; the
+diagnostics, and phase timings, including the `dependencies` phase when the
+architecture-page checks run. This remains true when extraction fails; the
 failure is returned as an `extractor_failure` issue and the command exits `1`.
 
 `lint` uses a persistent deep-inventory cache by default when a Git directory is
@@ -66,6 +77,9 @@ llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
 ```
+
+Diagnostic-only dependency warnings keep `ci-check` passing. Markdown and text
+reports include those warnings so CI artifacts still show dependency drift.
 
 See [[CI Checks and Metrics|CI-Checks-and-Metrics]].
 

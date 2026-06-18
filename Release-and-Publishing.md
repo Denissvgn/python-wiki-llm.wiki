@@ -10,14 +10,14 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 0.5.0
+version = 0.5.2
 ```
 
-The latest release documented in `CHANGELOG.md` is `0.5.0` (2026-05-09).
+The latest release documented in `CHANGELOG.md` is `0.5.2` (2026-05-10).
 
 ## Current Release
 
-Version `0.5.0` focuses on lint and sync runtime performance, extractor helper preparation, and safer incremental sync. It adds persistent built-in inventory caching, `--jobs` parallel extraction for lint/sync/CI, `lint --profile`, `prepare-extractors`, `LLM_WIKI_GO`, broad-diff sync protection, manifest hash repair, content-aware sync writes, and collision-safe incremental entity naming.
+Version `0.5.2` focuses on codebase source-adapter workflows and safer Markdown output. It adds stable `llm-wiki-extract/v1` JSON from `extract`, explicit `--output`, `--read-only`, and `--allow-external-src` support for `extract` and `context`, JSON bootstrap summaries with `--format json`, `bootstrap --source-adapter`, public extraction/context API helpers, and atomic UTF-8 writing for generated Markdown files.
 
 ## Manual Version Bump
 
@@ -46,7 +46,7 @@ llm-wiki release --changelog CHANGELOG.md
 llm-wiki release --stage
 ```
 
-The changelog follows Keep a Changelog and Semantic Versioning. The current `[Unreleased]` section compares `v0.5.0...HEAD`.
+The changelog follows Keep a Changelog and Semantic Versioning. The current `[Unreleased]` section compares `v0.5.2...HEAD`.
 
 ## Build Locally
 

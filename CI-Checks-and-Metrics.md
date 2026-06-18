@@ -19,6 +19,8 @@ Strict validation includes:
 - fresh sync manifest;
 - broken links and orphan pages;
 - stale or missing entities, modules, workflows, and infrastructure pages;
+- stale dependency architecture pages when `dependencies.md` or
+  `load-order.md` exists but current source analysis has no modules;
 - plugin lint rules;
 - team policy checks.
 
@@ -28,6 +30,11 @@ fresh built-in extractor work only. Plugin extractors remain sequential.
 
 The JSON format is unchanged by cache and jobs support. It is intended for CI
 parsing and exits `1` when validation issues exist.
+
+Dependency cycles, undeclared dependencies, and unused declared dependencies
+are warning diagnostics, not validation failures. Text and markdown reports
+include these diagnostics; JSON output remains issues-only for stable CI
+parsing.
 
 ## Report Paths
 

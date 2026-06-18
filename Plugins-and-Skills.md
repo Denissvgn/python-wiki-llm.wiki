@@ -30,7 +30,11 @@ are removed when the plugin is removed.
 ## Safety Rules
 
 Plugin manifests are validated before install. Component paths cannot escape the
-plugin directory, and duplicate extractor languages are rejected.
+plugin directory, duplicate extractor languages are rejected, and extractor or
+lint-rule entry points must resolve to Python files inside the plugin directory.
+Installed entry points are checked again before runtime import so a tampered
+lockfile cannot redirect a plugin component to another installed plugin or an
+unrelated Python module.
 
 ## Related Pages
 

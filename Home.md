@@ -15,6 +15,7 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - Supports both headless CLI agents and IDE agents that need a ready-to-paste sync prompt.
 - Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
 - Exposes read-only wiki context through an optional local MCP server.
+- Provides read-only codebase source-adapter outputs for tools that need stable JSON records without adopting the generated wiki format.
 - Supports local plugins, shared team policy, static review reports, metrics, and Obsidian mirror exports.
 
 ## Start Here
@@ -75,6 +76,16 @@ llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 `ci-check` for strict validation reports.
 
+### Codebase source adapter
+
+```bash
+llm-wiki extract --src-dir <repo> --summary --read-only
+llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
+llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --format json --source-adapter
+```
+
+Use this path when another system needs source evidence or architecture records without making LLM Wiki the maintained documentation format.
+
 ## Project Facts
 
 - Repository: `https://github.com/Denissvgn/python-wiki-llm`
@@ -82,8 +93,8 @@ Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `0.5.0`
-- Latest documented release: `0.5.0` (2026-05-09)
+- Current source metadata version: `0.5.2`
+- Latest documented release: `0.5.2` (2026-05-10)
 - Python support in CI: Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 
@@ -100,6 +111,7 @@ Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 - [[Obsidian Integration|Obsidian-Integration]]
 - [[CI Checks and Metrics|CI-Checks-and-Metrics]]
 - [[Wiki as Context Protocol|Wiki-as-Context-Protocol]]
+- [[Codebase Source Integration|Codebase-Source-Integration]]
 - [[Linting and Troubleshooting|Linting-and-Troubleshooting]]
 - [[Migration and Upgrades|Migration-and-Upgrades]]
 - [[Uninstalling|Uninstalling]]

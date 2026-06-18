@@ -19,6 +19,7 @@
 - [[Obsidian Integration|Obsidian-Integration]]
 - [[CI Checks and Metrics|CI-Checks-and-Metrics]]
 - [[Wiki as Context Protocol|Wiki-as-Context-Protocol]]
+- [[Codebase Source Integration|Codebase-Source-Integration]]
 - [[Linting and Troubleshooting|Linting-and-Troubleshooting]]
 - [[Migration and Upgrades|Migration-and-Upgrades]]
 - [[Security Model|Security-Model]]

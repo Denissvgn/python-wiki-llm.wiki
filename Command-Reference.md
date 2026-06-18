@@ -31,6 +31,8 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --overwrite
 llm-wiki bootstrap --depth shallow
 llm-wiki bootstrap --skip-workflows
+llm-wiki bootstrap --format json --source-adapter
+llm-wiki bootstrap --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 ```
 
 Important flags:
@@ -40,6 +42,9 @@ Important flags:
 - `--overwrite`: regenerate existing pages instead of skipping them.
 - `--depth shallow|full`: `full` is default.
 - `--skip-workflows`: skip call-graph workflow pages.
+- `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
+- `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
+- `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
 
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:
@@ -82,9 +87,11 @@ llm-wiki extract --src-dir . --paths src/example.py
 llm-wiki extract --src-dir . --deep
 llm-wiki extract --src-dir . --package my_package
 llm-wiki extract --src-dir . --include-empty
+llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
+llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -97,6 +104,7 @@ llm-wiki sync --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
 llm-wiki sync --force
+llm-wiki sync --no-preserve-semantic
 ```
 
 `sync` requires a manifest from `bootstrap` or a pre-existing wiki that can be seeded.
@@ -111,11 +119,21 @@ Important flags:
 - `--cache-dir PATH`: read and write `llm-wiki-inventory-cache.json` under
   `PATH`.
 - `--force`: bypass only the large-diff safety stop.
+- `--no-preserve-semantic`: regenerate semantic descriptions from the current
+  extractor output instead of preserving user-authored descriptions.
 
 By default, `sync` uses the same safe inventory cache as `lint` when a Git
-directory is available. It also repairs manifests with invalid source hashes
-without modifying wiki pages, stops broad diffs unless `--force` is provided,
-and skips page rewrites when generated Markdown is unchanged.
+directory is available. It also preserves user-authored semantic descriptions
+while refreshing generated metadata, repairs manifests with invalid source
+hashes without modifying wiki pages, stops broad diffs unless `--force` is
+provided, and skips page rewrites when generated Markdown is unchanged.
+
+If `dependencies.md` or `load-order.md` already exists, `sync` regenerates those
+architecture pages from the current dependency analysis and keeps their
+human-authored `## Notes` sections unless `--no-preserve-semantic` is set.
+Architecture pages are content-aware: unchanged generated Markdown is not
+rewritten. Wikis that skipped dependency pages, or do not have them yet, are left
+unchanged.
 
 ## `lint`
 
@@ -138,7 +156,7 @@ Important flags:
 - `--jobs JOBS`: run fresh built-in extractor work sequentially by default,
   with `auto` or a positive integer for opt-in parallelism.
 - `--profile`: print one JSON object to stdout containing lint results,
-  diagnostics, and phase timings.
+  diagnostics, and phase timings, including dependency architecture timing.
 - `--cache-stats`: include cache diagnostics in human output, or a top-level
   `cache` object when combined with `--profile`.
 - `--no-cache`, `--rebuild-cache`, `--cache-dir PATH`: control the persistent
@@ -147,6 +165,11 @@ Important flags:
 With `--profile`, stdout stays valid JSON even when a source extractor fails;
 the failure is reported as an `extractor_failure` issue and the process exits
 `1`.
+
+When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
+analysis. Import cycles, undeclared dependencies, and unused declared
+dependencies are warning diagnostics and do not make the command fail by
+themselves; stale architecture pages with no current source modules are issues.
 
 ## `ci-check`
 
@@ -165,6 +188,9 @@ available. `--report` is an explicit output path: relative paths resolve from
 the current working directory, absolute paths are allowed, and parent
 directories are created. Local metrics writes are best-effort and never change
 the validation exit code.
+
+Dependency diagnostics are included in text and markdown output while JSON
+output remains issues-only for compatibility with existing CI parsers.
 
 ## `install-hook`
 
@@ -219,10 +245,27 @@ llm-wiki context --budget 8000 --focus changed
 llm-wiki context --budget 8000 --focus all
 llm-wiki context --request request.json --src-dir .
 cat request.json | llm-wiki context --request - --src-dir .
+llm-wiki context --budget 12000 --format json --focus all --read-only --output context.json
+llm-wiki context --src-dir /path/to/repo --allow-external-src --budget 12000 --focus all
 ```
 
 Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
-`format`, and optional `filters`.
+`format`, and optional `filters`. `--output PATH` writes JSON or Markdown directly. `--read-only` guarantees no wiki, hook, manifest, local config, helper-preparation, or cache writes except an explicit `--output` artifact.
+
+## Python API
+
+Library consumers can use the supported source-adapter API instead of importing command internals:
+
+```python
+from llm_wiki_cli.api import build_context, extract_source
+
+extract_payload = extract_source(".", summary=True)
+context_payload = build_context(".", budget=12000, focus="all")
+```
+
+The API exports schema constants and typed exceptions: `EXTRACT_SCHEMA_VERSION`, `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`, `LlmWikiApiError`, `ExtractionError`, and `PathPolicyError`.
+
+See [[Codebase Source Integration|Codebase-Source-Integration]].
 
 ## `mcp`
 
@@ -289,6 +332,9 @@ llm-wiki metrics --format json
 ## `review`
 
 Run a static wiki-aware review of proposed code changes.
+
+The cross-module import check indexes workflow page symbol occurrences once per review run,
+so large patches avoid repeated full workflow scans while preserving the same findings.
 
 ```bash
 llm-wiki review --base main --head HEAD
