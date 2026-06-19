@@ -4,7 +4,8 @@ LLM Wiki CLI helps coding agents maintain a structured, repo-local architecture 
 
 The package is published as `agent-wiki-cli`, and the console command is `llm-wiki`.
 
-> Warning: background auto-sync can invoke external coding-agent CLIs without human confirmation. Only enable headless automation in repositories and execution environments you trust.
+> Warning: manual `trigger-agent` can invoke external coding-agent CLIs. Use it
+> only in repositories and execution environments you trust.
 
 ## What It Does
 
@@ -12,7 +13,7 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - Extracts structure from Python, TypeScript/TSX, Go, Rust, Dockerfiles, and Compose files.
 - Generates entity, module, workflow, and infrastructure pages.
 - Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `AGENTS.md`.
-- Supports both headless CLI agents and IDE agents that need a ready-to-paste sync prompt.
+- Supports prompt hooks for all agents and explicit manual CLI-agent triggers.
 - Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
 - Exposes read-only wiki context through an optional local MCP server.
 - Provides read-only codebase source-adapter outputs for tools that need stable JSON records without adopting the generated wiki format.
@@ -56,13 +57,13 @@ llm-wiki generate-prompt --print
 
 Paste the generated prompt into Copilot, Cursor, or another IDE agent.
 
-### Headless CLI sync
+### Manual CLI trigger
 
 ```bash
-llm-wiki install-hook --agent claude
+llm-wiki trigger-agent --agent claude
 ```
 
-After each commit, the post-commit hook starts a background sync process.
+This explicit command delegates the last commit diff to a CLI agent.
 
 ### MCP and team workflows
 

@@ -12,13 +12,14 @@ No.
 
 Use `copilot`, `cursor`, or `generic` first if you want a human review step before the agent edits files.
 
-Use `claude`, `aider`, or `opencode` only when you trust the repository and the headless agent environment.
+Use `claude`, `aider`, or `opencode` with `trigger-agent` only when you trust
+the repository and the CLI agent environment.
 
 ## Does `init` require the selected CLI agent to be installed?
 
 No. If a CLI agent such as `claude`, `aider`, or `opencode` is missing from `PATH`, `init` warns but still creates files.
 
-Headless auto-sync will not work until the executable is installed.
+Manual `trigger-agent` will not work until the executable is installed.
 
 ## Can I use a custom wiki directory?
 
@@ -81,7 +82,7 @@ LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
 No. With `--profile`, stdout remains a single JSON object. Extractor failures
 are included as `extractor_failure` issues, and the command exits `1`.
 
-## Why did auto-sync stop running?
+## Why did trigger-agent stop running?
 
 The circuit breaker may be open after repeated subagent failures.
 

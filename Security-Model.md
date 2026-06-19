@@ -2,13 +2,13 @@
 
 LLM Wiki CLI runs locally in developer repositories and intentionally integrates with source files, Git hooks, generated prompts, and external coding-agent CLIs.
 
-Do not enable automation in untrusted repositories.
+Do not run agent automation in untrusted repositories.
 
 ## Highest-Risk Areas
 
 The security policy identifies these high-risk areas:
 
-- Headless agent execution from post-commit hooks.
+- Manual CLI-agent execution through `trigger-agent`.
 - Prompt files generated from git diffs and source inventory.
 - Path handling for `--src-dir`, `--wiki-dir`, and generated page links.
 - Subprocess execution for TypeScript, Go, and Rust extractors.
@@ -16,26 +16,31 @@ The security policy identifies these high-risk areas:
 - Local MCP HTTP exposure.
 - Preservation and migration of existing wiki content.
 
-## Headless Agent Execution
+## Manual CLI-Agent Execution
 
-CLI agents can run in the background after a commit. For example, the Claude path uses a command shape like:
+Installed hooks generate prompt files for review and do not start CLI agents.
+The explicit `trigger-agent` command can run a CLI agent manually. For example,
+the Claude path uses a command shape like:
 
 ```bash
 claude -p
 ```
 
-LLM Wiki does not add Claude's permission-bypass flag. Permission decisions stay with the selected agent's normal permission model. Review your agent configuration and local permissions before using headless sync.
+LLM Wiki does not add Claude's permission-bypass flag. Permission decisions stay
+with the selected agent's normal permission model. Review your agent
+configuration and local permissions before using manual trigger-agent sync.
 
-## IDE Prompt Mode Is Safer
+## Prompt Hooks Are Safer
 
-For sensitive projects, prefer IDE prompt mode:
+For sensitive projects, prefer the installed prompt hook:
 
 ```bash
 llm-wiki init --agent copilot
 llm-wiki install-hook
 ```
 
-The hook generates `.git/llm-wiki-prompt.txt`, and a human chooses when to paste it into the agent.
+The hook generates `.git/llm-wiki-prompt.txt`, and a human chooses when to paste
+it into the agent.
 
 ## Generated Local Artifacts
 

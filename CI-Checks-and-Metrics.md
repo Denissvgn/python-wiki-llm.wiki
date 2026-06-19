@@ -26,7 +26,8 @@ Strict validation includes:
 
 `ci-check` uses the persistent inventory cache by default when a Git directory
 is available. `--jobs` accepts a positive integer or `auto` and parallelizes
-fresh built-in extractor work only. Plugin extractors remain sequential.
+fresh built-in extractor work plus plugin extractors whose manifests set
+`"parallel_safe": true`. Other plugin extractors remain sequential.
 
 The JSON format is unchanged by cache and jobs support. It is intended for CI
 parsing and exits `1` when validation issues exist.

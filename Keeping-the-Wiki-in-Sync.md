@@ -109,17 +109,16 @@ llm-wiki generate-prompt --change-type feature
 llm-wiki generate-prompt --template compact
 ```
 
-## CLI Agent Auto-Sync
+## Manual CLI Agent Trigger
 
-For Claude Code, Aider, or OpenCode:
+For trusted Claude Code, Aider, or OpenCode workflows, run `trigger-agent`
+explicitly:
 
 ```bash
-llm-wiki install-hook --agent claude
+llm-wiki trigger-agent --agent claude
 ```
 
-The post-commit hook starts `llm-wiki trigger-agent` in the background.
-
-The background process writes logs to:
+The command writes logs to:
 
 ```text
 .git/llm-wiki-sync.log

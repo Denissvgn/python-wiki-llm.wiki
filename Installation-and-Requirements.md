@@ -93,7 +93,7 @@ LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
 Several workflows assume the target project is a Git repository:
 
 - `install-hook` writes to `.git/hooks/post-commit`.
-- `trigger-agent` reads `git diff HEAD~1..HEAD`.
+- `trigger-agent` reads `git diff HEAD~1..HEAD` when invoked manually.
 - `generate-prompt` builds prompts around the last commit.
 - `extract --changed` uses Git to find changed files.
 - `metrics` stores local event data under `.git/llm-wiki-metrics.jsonl`.
@@ -116,7 +116,7 @@ CLI agents must be installed separately and available on `PATH`:
 - `aider`
 - `opencode`
 
-IDE agents do not require a headless executable:
+IDE agents and prompt hooks do not require a CLI executable:
 
 - `copilot`
 - `cursor`

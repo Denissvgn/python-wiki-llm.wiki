@@ -164,7 +164,7 @@ Only use `--force` when replacing that hook is intentional.
 
 ### Circuit breaker is open
 
-After repeated subagent failures, background sync disables itself.
+After repeated subagent failures, manual trigger-agent sync disables itself.
 
 Reset it with:
 

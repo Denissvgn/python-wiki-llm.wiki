@@ -194,7 +194,7 @@ output remains issues-only for compatibility with existing CI parsers.
 
 ## `install-hook`
 
-Install a post-commit hook.
+Install a post-commit prompt-generation hook.
 
 ```bash
 llm-wiki install-hook
@@ -204,11 +204,13 @@ llm-wiki install-hook --force
 llm-wiki install-hook --enable-validation
 ```
 
-For CLI agents, the hook starts headless sync. For IDE agents, it generates `.git/llm-wiki-prompt.txt`.
+The hook always generates `.git/llm-wiki-prompt.txt` for review. It does not
+launch CLI agents automatically. `--enable-validation` also installs the
+strict-lint pre-commit hook.
 
 ## `trigger-agent`
 
-Run the headless sync path used by CLI-agent hooks.
+Explicitly run a CLI agent against the last commit diff.
 
 ```bash
 llm-wiki trigger-agent --agent claude
@@ -219,7 +221,8 @@ llm-wiki trigger-agent --reset-breaker
 llm-wiki trigger-agent --agent claude --force
 ```
 
-IDE agents are rejected by this command because they cannot run headlessly.
+IDE agents are rejected by this command because they do not expose a CLI process
+for manual trigger-agent execution.
 
 ## `generate-prompt`
 

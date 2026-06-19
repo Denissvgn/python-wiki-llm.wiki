@@ -36,9 +36,9 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 | `sync_cmd.py` | Incrementally update generated wiki pages. |
 | `lint_cmd.py` | Validate wiki consistency. |
 | `ci_check_cmd.py` | Run strict validation and write CI reports. |
-| `hook_cmd.py` | Install post-commit hooks. |
-| `trigger_cmd.py` | Run headless agent sync. |
-| `generate_prompt_cmd.py` | Build IDE-agent sync prompts. |
+| `hook_cmd.py` | Install post-commit prompt hooks. |
+| `trigger_cmd.py` | Run explicit manual CLI-agent sync. |
+| `generate_prompt_cmd.py` | Build sync prompts. |
 | `context_cmd.py` | Produce token-budgeted source context. |
 | `mcp_cmd.py` | Start the read-only MCP server. |
 | `plugins_cmd.py` / `install_cmd.py` | Manage local plugin installs. |
@@ -67,7 +67,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper
   resolution for TypeScript, Go, and Rust extraction.
 - `lockfile.py`: cross-platform sync lock.
-- `circuit_breaker.py`: headless sync failure breaker.
+- `circuit_breaker.py`: manual trigger-agent failure breaker.
 - `paths.py`: source path normalization and shell quoting.
 - `packages.py`: Python package discovery and inventory stamping.
 - `plugins.py`: local plugin validation, installation, discovery, and template rendering.
@@ -158,12 +158,12 @@ generation.
 
 ## Hook and Agent Pipeline
 
-`install-hook` writes one of two post-commit hooks:
+`install-hook` writes a post-commit prompt hook:
 
-- CLI-agent hook: starts `llm-wiki trigger-agent` with `nohup`.
-- IDE-agent hook: runs `llm-wiki generate-prompt`.
+- all agents: runs `llm-wiki generate-prompt` and writes `.git/llm-wiki-prompt.txt`.
 
-`trigger-agent` protects execution with a lock, circuit breaker, diff size guard, prompt size guard, and timeout.
+`trigger-agent` remains an explicit manual CLI-agent path protected by a lock,
+circuit breaker, diff size guard, prompt size guard, and timeout.
 
 ## Extension Points
 

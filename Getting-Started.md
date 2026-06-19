@@ -26,7 +26,7 @@ llm-wiki init --agent copilot
 
 Choose the agent you actually use:
 
-- `claude`, `aider`, `opencode`: CLI agents that can run headless auto-sync.
+- `claude`, `aider`, `opencode`: CLI agents that can be invoked manually with `trigger-agent`.
 - `copilot`, `cursor`, `generic`: IDE agents that use generated prompts.
 
 `init` creates the wiki directory structure, writes agent-specific instruction files, and saves the local agent preference in `.git/.llm-wiki-agent`.
@@ -59,21 +59,14 @@ llm-wiki status --wiki-dir docs/llm_wiki
 
 ## 5. Keep It Updated
 
-For IDE agents:
+For any agent:
 
 ```bash
 llm-wiki install-hook --agent copilot
 ```
 
-After each commit, the hook writes `.git/llm-wiki-prompt.txt`. Paste it into the IDE agent chat.
-
-For CLI agents:
-
-```bash
-llm-wiki install-hook --agent claude
-```
-
-After each commit, the hook starts a detached background sync.
+After each commit, the hook writes `.git/llm-wiki-prompt.txt`. Review it, then
+paste it into the selected agent chat.
 
 ## Recommended First Workflow
 
@@ -87,7 +80,8 @@ llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 llm-wiki install-hook
 ```
 
-Then review wiki diffs manually for a few commits before enabling a headless CLI agent.
+Then review wiki diffs manually for a few commits before using the explicit
+`trigger-agent` command in trusted CLI-agent workflows.
 
 For day-to-day manual updates, run:
 

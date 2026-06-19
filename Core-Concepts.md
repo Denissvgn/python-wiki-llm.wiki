@@ -112,11 +112,11 @@ lint issues in that JSON output.
 
 ## Safety Fuses
 
-Headless automation includes safeguards:
+Manual `trigger-agent` automation includes safeguards:
 
 - A lock prevents concurrent wiki syncs.
 - A circuit breaker opens after repeated subagent failures.
 - Diff and prompt size guards skip oversized syncs unless forced.
 - Generated prompt files are written under `.git/` and should not be committed.
 
-These safeguards reduce risk but do not make untrusted automation safe.
+These safeguards reduce risk but do not make untrusted agent execution safe.

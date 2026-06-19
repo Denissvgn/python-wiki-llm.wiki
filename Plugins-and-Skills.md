@@ -24,6 +24,10 @@ Direct plugin paths must stay inside the project root.
 - `lint_rule`: adds checks to `llm-wiki lint`.
 - `skill`: adds managed skill text to supported agent instruction files.
 
+Extractor components may set `"parallel_safe": true` to opt into `--jobs`
+parallel execution. Leave it omitted or `false` unless the extractor is safe to
+run concurrently in a fresh instance.
+
 Installed skill blocks are refreshed by `init`, `install`, and `upgrade`, and
 are removed when the plugin is removed.
 
