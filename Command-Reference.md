@@ -31,6 +31,7 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --overwrite
 llm-wiki bootstrap --depth shallow
 llm-wiki bootstrap --skip-workflows
+llm-wiki bootstrap --skip-dependencies
 llm-wiki bootstrap --format json --source-adapter
 llm-wiki bootstrap --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 ```
@@ -42,6 +43,7 @@ Important flags:
 - `--overwrite`: regenerate existing pages instead of skipping them.
 - `--depth shallow|full`: `full` is default.
 - `--skip-workflows`: skip call-graph workflow pages.
+- `--skip-dependencies`: skip `dependencies.md` and `load-order.md` architecture pages.
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
@@ -91,7 +93,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, the payload also includes an optional `entrypoints` array and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `dependencies` describes the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -134,6 +136,11 @@ human-authored `## Notes` sections unless `--no-preserve-semantic` is set.
 Architecture pages are content-aware: unchanged generated Markdown is not
 rewritten. Wikis that skipped dependency pages, or do not have them yet, are left
 unchanged.
+
+The `## Notes` sections are the agent-owned semantic layer for architecture
+pages. Use them to explain intentional cycles, dynamic imports, side effects,
+load-order caveats, and dependency rationale that static extraction cannot
+prove.
 
 ## `lint`
 

@@ -38,6 +38,9 @@ The v1 contract preserves these rules:
 - Top-level `schema_version` is `llm-wiki-extract/v1`.
 - Top-level `inventory` contains source records.
 - Top-level `docker` may appear when Dockerfiles or Compose files are discovered.
+- Top-level `dependencies` appears with `--deep` and contains internal edges,
+  cycles, per-language external dependency reconciliation, and load order for
+  the emitted inventory before any `--summary` collapse.
 - Inventory keys are POSIX paths relative to `--src-dir`, never absolute source paths.
 - Additive fields are allowed in v1; incompatible shape changes require a new schema version.
 - `--summary` keeps compact string arrays for `classes` and `functions`, while retaining useful metadata such as `language` and `package` when available.

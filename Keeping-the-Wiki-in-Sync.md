@@ -32,6 +32,9 @@ regenerates those architecture pages from the current dependency inventory. Thei
 human-authored `## Notes` sections are preserved by default, and the pages are
 written only when regenerated content changes. Projects bootstrapped with
 `--skip-dependencies`, or older wikis without those pages, stay untouched.
+Agents own the semantic pass for those notes: document intentional cycles,
+dynamic imports, side effects, load-order caveats, and notable dependency
+rationale from the current source change.
 
 During extraction, `sync` prints progress before and after the current source
 inventory is built, then reports diff and write work. It uses the same

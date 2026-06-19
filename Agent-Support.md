@@ -40,6 +40,19 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
+When `dependencies.md` or `load-order.md` exists, generated instructions also
+tell agents to inspect those regenerated architecture pages. Their `## Notes`
+sections are agent-owned: agents should document intentional import cycles,
+dynamic imports, side effects, load-order caveats, and notable dependency
+rationale discovered from the current change. Projects bootstrapped with
+`--skip-dependencies`, or older wikis without those architecture pages, are left
+untouched by this workflow.
+
+Lint reports import cycles, undeclared dependencies, and unused declared
+dependencies as warning diagnostics. Agents should review and document
+intentional findings, even though those warnings do not fail `lint --strict` by
+themselves.
+
 For TypeScript, Go, or Rust repositories, agents are also instructed to prepare
 helpers when extraction reports a missing prepared helper:
 
