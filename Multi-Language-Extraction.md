@@ -38,6 +38,10 @@ Deep extraction includes:
 - Attributes with annotations and defaults.
 - Decorators.
 - Imports, including relative import levels.
+- A compact, bounded expression summarizer used by upcoming data-flow metadata
+  for call arguments and return values.
+- Optional function/method `calls` records with compact `args` and `kwargs`
+  expression summaries for Python call sites.
 
 ## Prepared Helper Extractors
 
