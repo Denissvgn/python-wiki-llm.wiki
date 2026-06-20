@@ -68,6 +68,9 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `relationships.py`: pure entity/callable relationship summary builder that
   derives class inheritance, class references, caller/callee links, and
   flow-membership data for later generated diagrams without writing pages.
+- `module_maps.py`: pure module dependency mini-map summary builder that
+  projects existing dependency analysis into bounded inbound/outbound, cycle,
+  external-count, and package-collapsed data for later module-page diagrams.
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
   and CI validation.
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper

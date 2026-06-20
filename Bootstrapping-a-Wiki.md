@@ -73,7 +73,7 @@ Full mode is default:
 llm-wiki bootstrap --depth full
 ```
 
-Full mode includes richer structure such as docstrings, imports, attributes, methods, and relationships.
+Full mode includes richer structure such as docstrings, imports, attributes, methods, relationships, and bounded per-module dependency mini-map summaries for generated module-page diagrams.
 
 Shallow mode creates lighter name-only pages:
 
