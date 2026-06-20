@@ -37,6 +37,12 @@ The MCP server exposes read-only tools and resources for:
 - lint summaries;
 - status information with registry-backed page counts.
 
+The `get_status` tool returns counts under `pages` for `entities`, `modules`,
+`workflows`, `flows`, `infrastructure`, `dependencies`, and `load-order`.
+It also includes `architecture_pages`, the aggregate count of existing
+dependency architecture pages. Missing optional flow and architecture surfaces
+are reported as zero counts.
+
 It does not edit wiki files or run headless agent automation. Context-building failures are converted to MCP errors rather than terminating the server process, and returned paths are normalized for cross-platform clients.
 
 ## Related Pages

@@ -407,7 +407,11 @@ llm-wiki status
 llm-wiki status --wiki-dir docs/llm_wiki
 ```
 
-Shows registry-backed wiki page counts for entities, modules, workflows, flows, infrastructure, and architecture pages, plus configured agent, hook status, quality hints, and circuit breaker state.
+Shows registry-backed wiki page counts for `Entities`, `Modules`,
+`Workflows`, `Flows`, `Infrastructure`, and `Architecture pages`, plus
+configured agent, hook status, quality hints, and circuit breaker state. Missing
+optional flow or architecture surfaces are counted as zero, so older wikis
+remain valid.
 
 ## `bump`
 
