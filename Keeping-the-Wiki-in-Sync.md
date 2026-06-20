@@ -37,8 +37,10 @@ dynamic imports, side effects, load-order caveats, and notable dependency
 rationale from the current source change.
 
 When `flows/*.md` pages already exist, `sync` also refreshes their generated
-call sequence and `## Data flow` sections from the current inventory. The
-human-authored `## Behavior` section remains the semantic preservation boundary.
+call sequence and `## Data flow` sections from the current inventory. It reuses
+the run's inventory, resolved call edges, and data-flow context while updating
+those pages. The human-authored `## Behavior` section remains the semantic
+preservation boundary.
 
 During extraction, `sync` prints progress before and after the current source
 inventory is built, then reports diff and write work. It uses the same

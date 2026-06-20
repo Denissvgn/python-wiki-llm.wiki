@@ -24,7 +24,7 @@ Each extractor contributes file entries with compatible fields for:
 - Functions and methods.
 - Imports and references.
 
-Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory. Modern inventory generation builds one filtered source snapshot and reuses it for built-in language extraction, Docker/Compose discovery, package stamping, and cache decisions.
+Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory. Modern inventory generation builds one filtered source snapshot and reuses it for built-in language extraction, Docker/Compose discovery, package stamping, and cache decisions. Deep extract, bootstrap, and sync also reuse resolved call edges and data-flow analysis indexes across generated user flows within a run.
 
 ## Python
 
