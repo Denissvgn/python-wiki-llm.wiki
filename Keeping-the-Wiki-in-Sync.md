@@ -27,6 +27,12 @@ module pages while refreshing generated metadata such as source line numbers.
 Use `--no-preserve-semantic` when you want regenerated pages to replace those
 semantic descriptions with the current extractor output.
 
+Generated entity `## Relationships` sections and module `## Local dependency
+map` sections are also kept current when relationship or dependency data changes
+because of another source file. Sync replaces only those generated sections and
+does not rewrite semantic descriptions, table descriptions, or older module
+pages that never opted into local dependency maps.
+
 When `dependencies.md` or `load-order.md` already exists, `sync` also
 regenerates those architecture pages from the current dependency inventory. Their
 human-authored `## Notes` sections are preserved by default, and the pages are

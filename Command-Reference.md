@@ -150,6 +150,12 @@ while refreshing generated metadata, repairs manifests with invalid source
 hashes without modifying wiki pages, stops broad diffs unless `--force` is
 provided, and skips page rewrites when generated Markdown is unchanged.
 
+For entity and module pages, `sync` keeps generated `## Relationships` and
+`## Local dependency map` sections current when another changed source file
+alters relationship or dependency data. These generated sections are refreshed
+without rewriting user-authored semantic descriptions or table descriptions.
+Older module pages without a generated local dependency map are left unchanged.
+
 If `dependencies.md` or `load-order.md` already exists, `sync` regenerates those
 architecture pages from the current dependency analysis and keeps their
 human-authored `## Notes` sections unless `--no-preserve-semantic` is set.
