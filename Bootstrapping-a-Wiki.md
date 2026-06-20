@@ -11,8 +11,10 @@ llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/
 
 By default, `bootstrap` uses full extraction and writes:
 
-- Entity pages for classes, interfaces, structs, and similar types.
-- Module pages for source files.
+- Entity pages for classes, interfaces, structs, and similar types, including
+  generated `## Relationships` summaries when relationship metadata exists.
+- Module pages for source files, including generated `## Local dependency map`
+  summaries when dependency analysis is enabled.
 - Workflow pages from the call graph when detected.
 - User-flow pages with call sequence, generated static `## Data flow`, boundary
   effects, and editable `## Behavior`.
@@ -73,7 +75,11 @@ Full mode is default:
 llm-wiki bootstrap --depth full
 ```
 
-Full mode includes richer structure such as docstrings, imports, attributes, methods, relationships, and bounded per-module dependency mini-map summaries for generated module-page diagrams.
+Full mode includes richer structure such as docstrings, imports, attributes,
+methods, generated entity relationship diagrams/tables, and bounded per-module
+dependency mini-map summaries for generated module-page diagrams. Empty
+relationship or dependency maps render concise notes instead of blank Mermaid
+fences.
 
 Shallow mode creates lighter name-only pages:
 

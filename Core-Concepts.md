@@ -22,8 +22,8 @@ sections, and `log.md` summaries.
 |---|---|---|
 | `index.md` | mixed | Table of contents and navigation for generated pages. |
 | `log.md` | generated / agent-appended | Chronological record of wiki changes. |
-| `entities/` | semantic | Pages for classes, interfaces, structs, and similar entities. |
-| `modules/` | semantic | Pages for source files/modules. |
+| `entities/` | semantic | Pages for classes, interfaces, structs, and similar entities, with generated relationship summaries. |
+| `modules/` | semantic | Pages for source files/modules, with generated local dependency maps when dependency analysis is enabled. |
 | `workflows/` | mixed | Pages for detected or manually maintained cross-module workflows. |
 | `flows/` | mixed | User-flow pages generated from detected entry points. |
 | `infrastructure/` | mixed | Pages for Dockerfiles and Compose files. |
@@ -35,7 +35,11 @@ sections, and `log.md` summaries.
 
 Extraction turns source files into a structured inventory that agents can read without loading every raw file.
 
-The inventory includes source file paths, classes, functions, methods, imports, docstrings/comments, and relationships where supported.
+The inventory includes source file paths, classes, functions, methods, imports,
+docstrings/comments, and relationships where supported. Full bootstrap renders
+those relationships as generated Mermaid diagrams and compact tables on entity
+pages, and renders bounded local dependency mini-maps on module pages when
+dependency analysis is enabled.
 
 The CLI builds a shared source snapshot so language extraction, Docker/Compose
 discovery, package stamping, and cache decisions use the same filtered view of

@@ -61,9 +61,12 @@ generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
 and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
 call sequence and editable behavior notes without data-flow heuristics.
 It also generates dependency architecture pages unless `--skip-dependencies` is
-used. Generated Mermaid diagrams, generated tables, links, headings, and
-canonical filenames are CLI-owned structure; edit semantic sections such as
-descriptions, `## Behavior`, `## Notes`, and `log.md` summaries.
+used. Full-depth entity pages include generated `## Relationships` diagrams and
+tables when relationship metadata exists. Module pages include generated
+`## Local dependency map` mini-maps when dependency analysis is enabled.
+Generated Mermaid diagrams, generated tables, links, headings, and canonical
+filenames are CLI-owned structure; edit semantic sections such as descriptions,
+`## Behavior`, `## Notes`, and `log.md` summaries.
 
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:
