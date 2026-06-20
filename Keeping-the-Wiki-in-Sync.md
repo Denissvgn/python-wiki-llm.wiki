@@ -55,6 +55,11 @@ custom top-level index sections are kept at the end, and old free-form intro
 text is migrated under `## Notes`. Use `--no-preserve-semantic` to regenerate a
 clean index without those custom sections.
 
+`sync` also refreshes `.llm-wiki-surface.json`, the machine-readable surface
+index beside the manifest. If source pages are already current but the surface
+index is missing or stale, a no-change sync regenerates that JSON artifact from
+the current Markdown pages and inventory.
+
 During extraction, `sync` prints progress before and after the current source
 inventory is built, then reports diff and write work. It uses the same
 persistent deep-inventory cache as `lint` when a Git directory is available.

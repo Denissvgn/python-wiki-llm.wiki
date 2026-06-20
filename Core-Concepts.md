@@ -30,6 +30,7 @@ sections, custom `index.md` notes, and `log.md` summaries.
 | `dependencies.md` | mixed | Optional dependency architecture summary. |
 | `load-order.md` | mixed | Optional load-order architecture notes. |
 | `.llm-wiki-manifest.json` | generated | Incremental sync state. |
+| `.llm-wiki-surface.json` | generated | Machine-readable index of canonical pages, source mappings, flow metadata, dependency-page presence, counts, and internal wiki links. |
 
 ## Extraction
 

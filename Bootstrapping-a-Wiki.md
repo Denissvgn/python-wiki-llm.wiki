@@ -24,6 +24,9 @@ By default, `bootstrap` uses full extraction and writes:
   grouped links, dependency architecture links when present, and a log link.
 - `log.md`.
 - `.llm-wiki-manifest.json`.
+- `.llm-wiki-surface.json`, a deterministic machine-readable index of
+  canonical pages, source mappings, flow metadata, dependency-page presence,
+  counts, and outgoing internal wiki links.
 
 Use `--skip-data-flow` to keep user-flow pages and editable `## Behavior`
 sections while omitting generated static data-flow heuristics. Use
@@ -114,7 +117,7 @@ Use source-adapter mode when a caller wants generated code-wiki files under a co
 llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --format json --source-adapter
 ```
 
-`--format json` writes progress to stderr and prints a machine-readable summary to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"` and includes source counts, Docker and workflow counts, cross-reference count, created/updated/skipped file lists, the generated wiki path, and the manifest path.
+`--format json` writes progress to stderr and prints a machine-readable summary to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"` and includes source counts, Docker and workflow counts, cross-reference count, created/updated/skipped file lists, the generated wiki path, and the manifest path. The surface index is written as a wiki artifact, not embedded in the bootstrap summary.
 
 If `<repo>` is outside the current working directory, pass `--allow-external-src`; `--wiki-dir` still uses the normal project-root write guard.
 
