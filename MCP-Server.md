@@ -30,11 +30,12 @@ trusted local clients.
 
 The MCP server exposes read-only tools and resources for:
 
-- wiki search;
+- wiki search across all registry-backed surfaces, including flows and dependency architecture pages;
 - entity and module page fetches;
+- direct resources for index, log, entities, modules, workflows, flows, infrastructure, dependencies, and load order;
 - token-budgeted context payloads;
 - lint summaries;
-- status information.
+- status information with registry-backed page counts.
 
 It does not edit wiki files or run headless agent automation. Context-building failures are converted to MCP errors rather than terminating the server process, and returned paths are normalized for cross-platform clients.
 

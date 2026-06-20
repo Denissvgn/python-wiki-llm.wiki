@@ -13,11 +13,11 @@ llm-wiki upgrade
 It updates:
 
 - Agent constraint blocks.
-- Missing wiki directories.
+- Missing registry-standard wiki directories, including `flows/`.
 - Git hooks, if they were previously installed.
 - Stored local agent config.
 
-For `--agent generic`, upgrade now writes the managed block to `AGENTS.md`. Existing `.agents.md` files are left untouched rather than migrated, though uninstall and plugin removal can still clean managed blocks from them.
+For `--agent generic`, upgrade now writes the managed block to `AGENTS.md`. Existing `.agents.md` files are left untouched rather than migrated, though uninstall and plugin removal can still clean managed blocks from them. Upgrade does not create optional `dependencies.md` or `load-order.md` architecture pages for older wikis.
 
 Switch agents:
 

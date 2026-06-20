@@ -22,6 +22,10 @@ Important flags:
 - `--wiki-dir`: wiki directory to create, default `docs/llm_wiki`.
 - `--no-quality-hints`: omit extra editing quality guidance from agent constraints.
 
+`init` creates the registry-standard directories `entities/`, `modules/`,
+`workflows/`, `flows/`, and `infrastructure/`, plus `index.md` and `log.md`.
+It does not create optional `dependencies.md` or `load-order.md` placeholders.
+
 ## `bootstrap`
 
 Generate the first wiki for an existing codebase.
@@ -390,6 +394,10 @@ llm-wiki upgrade --no-quality-hints
 llm-wiki upgrade --force
 ```
 
+`upgrade` maintains the same registry-standard directory set as `init`, adding
+missing directories such as `flows/` idempotently without creating optional
+architecture page placeholders.
+
 ## `status`
 
 Show current integration status.
@@ -399,7 +407,7 @@ llm-wiki status
 llm-wiki status --wiki-dir docs/llm_wiki
 ```
 
-Shows wiki page counts, configured agent, hook status, quality hints, and circuit breaker state.
+Shows registry-backed wiki page counts for entities, modules, workflows, flows, infrastructure, and architecture pages, plus configured agent, hook status, quality hints, and circuit breaker state.
 
 ## `bump`
 
