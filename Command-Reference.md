@@ -207,6 +207,9 @@ When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
 analysis. Import cycles, undeclared dependencies, and unused declared
 dependencies are warning diagnostics and do not make the command fail by
 themselves; stale architecture pages with no current source modules are issues.
+When generated entity/module diagram sections exist, lint validates Mermaid
+`click` links as hard broken-link issues and reports over-large generated
+diagrams as warning diagnostics with page and section targets.
 When flow pages exist, lint also reports generated data-flow gaps, such as
 unresolved calls that static analysis cannot classify, as warning diagnostics.
 
