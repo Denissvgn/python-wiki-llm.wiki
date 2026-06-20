@@ -31,6 +31,8 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --overwrite
 llm-wiki bootstrap --depth shallow
 llm-wiki bootstrap --skip-workflows
+llm-wiki bootstrap --skip-flows
+llm-wiki bootstrap --skip-data-flow
 llm-wiki bootstrap --skip-dependencies
 llm-wiki bootstrap --format json --source-adapter
 llm-wiki bootstrap --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
@@ -43,6 +45,8 @@ Important flags:
 - `--overwrite`: regenerate existing pages instead of skipping them.
 - `--depth shallow|full`: `full` is default.
 - `--skip-workflows`: skip call-graph workflow pages.
+- `--skip-flows`: skip user-flow pages.
+- `--skip-data-flow`: keep user-flow pages but omit the generated `## Data flow` section.
 - `--skip-dependencies`: skip `dependencies.md` and `load-order.md` architecture pages.
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
@@ -50,7 +54,8 @@ Important flags:
 
 Full-depth bootstrap generates user-flow pages with `## Call sequence`,
 generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
-and editable `## Behavior`.
+and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
+call sequence and editable behavior notes without data-flow heuristics.
 
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:

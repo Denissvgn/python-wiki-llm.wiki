@@ -21,6 +21,10 @@ By default, `bootstrap` uses full extraction and writes:
 - `log.md`.
 - `.llm-wiki-manifest.json`.
 
+Use `--skip-data-flow` to keep user-flow pages and editable `## Behavior`
+sections while omitting generated static data-flow heuristics. Use
+`--skip-flows` when the wiki should not contain user-flow pages at all.
+
 ## Before Bootstrapping
 
 Run from the root of the target project.

@@ -155,6 +155,8 @@ cross-module dependency data to the top-level payload: `entrypoints`,
 `data_flows`, `dependencies.edges`, `dependencies.cycles`, per-language
 `dependencies.external`, and `dependencies.load_order`. With partial extract
 flags, those blocks describe the emitted inventory rather than hidden files.
+The data-flow fields are optional additions under `llm-wiki-extract/v1`; the
+schema version changes only for incompatible changes to existing field shapes.
 
 Inspect specific files:
 
