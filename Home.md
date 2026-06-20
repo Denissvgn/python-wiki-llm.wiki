@@ -11,13 +11,18 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 
 - Creates a local project wiki, usually at `docs/llm_wiki/`.
 - Extracts structure from Python, TypeScript/TSX, Go, Rust, Dockerfiles, and Compose files.
-- Generates entity, module, workflow, and infrastructure pages.
+- Generates registry-backed entity, module, workflow, user-flow,
+  infrastructure, dependency, and load-order surfaces.
 - Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `AGENTS.md`.
 - Supports prompt hooks for all agents and explicit manual CLI-agent triggers.
 - Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
-- Exposes read-only wiki context through an optional local MCP server.
+- Exposes read-only wiki context through an optional local MCP server and a
+  supported Python API for source inventory and context payloads.
 - Provides read-only codebase source-adapter outputs for tools that need stable JSON records without adopting the generated wiki format.
-- Supports local plugins, shared team policy, static review reports, metrics, and Obsidian mirror exports.
+- Supports local plugins, shared team policy, static review reports, metrics,
+  and Obsidian mirror exports from the canonical Markdown wiki. Planned
+  static-site exports should mirror the same canonical surfaces instead of
+  becoming another editable source.
 
 ## Start Here
 

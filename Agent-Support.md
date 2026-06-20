@@ -48,6 +48,17 @@ rationale discovered from the current change. Projects bootstrapped with
 `--skip-dependencies`, or older wikis without those architecture pages, are left
 untouched by this workflow.
 
+When `flows/` pages exist, generated instructions also tell agents to inspect
+the regenerated `## Data flow` sections. Agents should use boundary effects and
+static-analysis gaps as review inputs, then keep the human-authored
+`## Behavior` section aligned with observed side effects, outputs, and flow
+responsibilities.
+
+Generated Mermaid diagrams, generated tables, canonical links, headings, and
+filenames are CLI-owned structure. Agents should not edit generated diagrams by
+hand; they should maintain semantic sections such as descriptions,
+`## Behavior`, `## Notes`, and concise `log.md` summaries.
+
 Lint reports import cycles, undeclared dependencies, and unused declared
 dependencies as warning diagnostics. Agents should review and document
 intentional findings, even though those warnings do not fail `lint --strict` by

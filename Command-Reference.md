@@ -60,6 +60,10 @@ Full-depth bootstrap generates user-flow pages with `## Call sequence`,
 generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
 and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
 call sequence and editable behavior notes without data-flow heuristics.
+It also generates dependency architecture pages unless `--skip-dependencies` is
+used. Generated Mermaid diagrams, generated tables, links, headings, and
+canonical filenames are CLI-owned structure; edit semantic sections such as
+descriptions, `## Behavior`, `## Notes`, and `log.md` summaries.
 
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:
@@ -307,6 +311,9 @@ llm-wiki mcp --transport http --allowed-origin http://127.0.0.1:3000
 ```
 
 HTTP mode defaults to `/mcp` and loopback-only access. Use `--allowed-origin` only for trusted local browser-based clients.
+The server exposes registry-backed read-only resources, search, and status
+counts for index, log, entities, modules, workflows, flows, infrastructure,
+dependencies, and load order.
 
 See [[MCP Server|MCP-Server]].
 

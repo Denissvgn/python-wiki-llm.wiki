@@ -17,6 +17,7 @@ By default, `bootstrap` uses full extraction and writes:
 - User-flow pages with call sequence, generated static `## Data flow`, boundary
   effects, and editable `## Behavior`.
 - Infrastructure pages for Dockerfiles and Compose files.
+- Dependency architecture pages: `dependencies.md` and `load-order.md`.
 - `index.md`.
 - `log.md`.
 - `.llm-wiki-manifest.json`.
@@ -24,6 +25,13 @@ By default, `bootstrap` uses full extraction and writes:
 Use `--skip-data-flow` to keep user-flow pages and editable `## Behavior`
 sections while omitting generated static data-flow heuristics. Use
 `--skip-flows` when the wiki should not contain user-flow pages at all.
+Use `--skip-dependencies` when the wiki should not contain dependency or
+load-order architecture pages.
+
+Generated Mermaid diagrams, generated tables, links, headings, and canonical
+filenames are CLI-owned. Agents should edit semantic prose such as page
+descriptions, workflow notes, user-flow `## Behavior`, architecture-page
+`## Notes`, and `log.md` summaries.
 
 ## Before Bootstrapping
 

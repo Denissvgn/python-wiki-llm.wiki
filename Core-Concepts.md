@@ -10,22 +10,26 @@ docs/llm_wiki/
 
 That generated wiki belongs to the project being documented. It is different from this repository's GitHub Wiki source in `wiki/`.
 
-## Wiki Structure
+## Canonical Wiki Surfaces
 
-A generated project wiki contains:
+The wiki surface registry defines the canonical Markdown pages and directories.
+Generated diagrams, tables, links, headings, and canonical filenames are
+CLI-owned structure. Agents keep semantic prose current in descriptions,
+workflow notes, `flows/*` `## Behavior` sections, architecture-page `## Notes`
+sections, and `log.md` summaries.
 
-| Path | Purpose |
-|---|---|
-| `index.md` | Table of contents for generated pages. |
-| `log.md` | Append-only chronological record of wiki changes. |
-| `entities/` | Pages for classes, interfaces, structs, and similar entities. |
-| `modules/` | Pages for source files/modules. |
-| `workflows/` | Pages for detected cross-module workflows. |
-| `flows/` | User-flow pages generated from detected entry points. |
-| `infrastructure/` | Pages for Dockerfiles and Compose files. |
-| `dependencies.md` | Optional dependency architecture summary. |
-| `load-order.md` | Optional load-order architecture notes. |
-| `.llm-wiki-manifest.json` | Incremental sync state. |
+| Path | Role | Purpose |
+|---|---|---|
+| `index.md` | mixed | Table of contents and navigation for generated pages. |
+| `log.md` | generated / agent-appended | Chronological record of wiki changes. |
+| `entities/` | semantic | Pages for classes, interfaces, structs, and similar entities. |
+| `modules/` | semantic | Pages for source files/modules. |
+| `workflows/` | mixed | Pages for detected or manually maintained cross-module workflows. |
+| `flows/` | mixed | User-flow pages generated from detected entry points. |
+| `infrastructure/` | mixed | Pages for Dockerfiles and Compose files. |
+| `dependencies.md` | mixed | Optional dependency architecture summary. |
+| `load-order.md` | mixed | Optional load-order architecture notes. |
+| `.llm-wiki-manifest.json` | generated | Incremental sync state. |
 
 ## Extraction
 
