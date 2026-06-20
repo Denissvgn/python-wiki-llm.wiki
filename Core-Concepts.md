@@ -16,11 +16,11 @@ The wiki surface registry defines the canonical Markdown pages and directories.
 Generated diagrams, tables, links, headings, and canonical filenames are
 CLI-owned structure. Agents keep semantic prose current in descriptions,
 workflow notes, `flows/*` `## Behavior` sections, architecture-page `## Notes`
-sections, and `log.md` summaries.
+sections, custom `index.md` notes, and `log.md` summaries.
 
 | Path | Role | Purpose |
 |---|---|---|
-| `index.md` | mixed | Table of contents and navigation for generated pages. |
+| `index.md` | mixed | Registry-backed landing page with page-kind counts and navigation for generated pages. |
 | `log.md` | generated / agent-appended | Chronological record of wiki changes. |
 | `entities/` | semantic | Pages for classes, interfaces, structs, and similar entities, with generated relationship summaries. |
 | `modules/` | semantic | Pages for source files/modules, with generated local dependency maps when dependency analysis is enabled. |

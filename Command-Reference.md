@@ -61,12 +61,15 @@ generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
 and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
 call sequence and editable behavior notes without data-flow heuristics.
 It also generates dependency architecture pages unless `--skip-dependencies` is
-used. Full-depth entity pages include generated `## Relationships` diagrams and
-tables when relationship metadata exists. Module pages include generated
-`## Local dependency map` mini-maps when dependency analysis is enabled.
+used. It renders `index.md` as a registry-backed landing page with a surface
+overview table, page-kind counts, grouped user-flow links, dependency
+architecture links when present, and a log link. Full-depth entity pages include
+generated `## Relationships` diagrams and tables when relationship metadata
+exists. Module pages include generated `## Local dependency map` mini-maps when
+dependency analysis is enabled.
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned structure; edit semantic sections such as descriptions,
-`## Behavior`, `## Notes`, and `log.md` summaries.
+`## Behavior`, `## Notes`, custom `index.md` notes, and `log.md` summaries.
 
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:
@@ -166,6 +169,11 @@ unchanged.
 When existing `flows/*.md` pages are present, `sync` refreshes their generated
 call-sequence and `## Data flow` sections from current source while preserving
 the human-authored `## Behavior` section by default.
+
+When `sync` rebuilds `index.md`, it regenerates the landing-page overview and
+per-surface links from the registry and current inventory. With semantic
+preservation enabled, old custom top-level index sections are kept at the end,
+and old free-form intro text is migrated under `## Notes`.
 
 The `## Notes` sections are the agent-owned semantic layer for architecture
 pages. Use them to explain intentional cycles, dynamic imports, side effects,

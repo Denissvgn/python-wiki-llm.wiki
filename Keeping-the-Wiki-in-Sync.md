@@ -48,6 +48,13 @@ the run's inventory, resolved call edges, and data-flow context while updating
 those pages. The human-authored `## Behavior` section remains the semantic
 preservation boundary.
 
+When `sync` rebuilds `index.md`, it regenerates the registry-backed landing
+page with surface counts, grouped page links, dependency architecture links only
+when those pages exist, and a log link. With semantic preservation enabled, old
+custom top-level index sections are kept at the end, and old free-form intro
+text is migrated under `## Notes`. Use `--no-preserve-semantic` to regenerate a
+clean index without those custom sections.
+
 During extraction, `sync` prints progress before and after the current source
 inventory is built, then reports diff and write work. It uses the same
 persistent deep-inventory cache as `lint` when a Git directory is available.

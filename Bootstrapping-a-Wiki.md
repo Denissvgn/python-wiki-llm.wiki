@@ -20,7 +20,8 @@ By default, `bootstrap` uses full extraction and writes:
   effects, and editable `## Behavior`.
 - Infrastructure pages for Dockerfiles and Compose files.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
-- `index.md`.
+- `index.md`, rendered as a registry-backed landing page with page-kind counts,
+  grouped links, dependency architecture links when present, and a log link.
 - `log.md`.
 - `.llm-wiki-manifest.json`.
 
@@ -33,7 +34,7 @@ load-order architecture pages.
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned. Agents should edit semantic prose such as page
 descriptions, workflow notes, user-flow `## Behavior`, architecture-page
-`## Notes`, and `log.md` summaries.
+`## Notes`, custom `index.md` notes, and `log.md` summaries.
 
 ## Before Bootstrapping
 
