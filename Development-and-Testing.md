@@ -76,6 +76,7 @@ The test suite covers:
 - Trigger-agent behavior, lock, and circuit breaker paths.
 - Migration, upgrade, status, release, bump, and uninstall.
 - MCP server, context protocol, plugins, team policy, metrics, static review, and Obsidian export.
+- Navigation regressions across legacy and M4 wiki layouts for MCP, Obsidian, status, lint, and sync.
 - Python, TypeScript, Go, Rust, Docker, and Compose extraction.
 - Collision-aware naming and path validation.
 
