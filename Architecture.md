@@ -65,6 +65,9 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `wiki_surface.py`: canonical page-kind registry for generated wiki root
   pages, directory-backed pages, architecture pages, MCP URI names, and mirror
   metadata.
+- `relationships.py`: pure entity/callable relationship summary builder that
+  derives class inheritance, class references, caller/callee links, and
+  flow-membership data for later generated diagrams without writing pages.
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
   and CI validation.
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper
