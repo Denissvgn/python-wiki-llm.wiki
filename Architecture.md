@@ -62,6 +62,9 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `contracts.py`: stable machine-readable schema version constants for source-adapter outputs.
 - `source_snapshot.py`: one filtered source-tree walk shared by inventory,
   Docker/Compose discovery, package stamping, and cache decisions.
+- `wiki_surface.py`: canonical page-kind registry for generated wiki root
+  pages, directory-backed pages, architecture pages, MCP URI names, and mirror
+  metadata.
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
   and CI validation.
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper

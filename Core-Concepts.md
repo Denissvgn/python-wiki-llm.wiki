@@ -21,7 +21,10 @@ A generated project wiki contains:
 | `entities/` | Pages for classes, interfaces, structs, and similar entities. |
 | `modules/` | Pages for source files/modules. |
 | `workflows/` | Pages for detected cross-module workflows. |
+| `flows/` | User-flow pages generated from detected entry points. |
 | `infrastructure/` | Pages for Dockerfiles and Compose files. |
+| `dependencies.md` | Optional dependency architecture summary. |
+| `load-order.md` | Optional load-order architecture notes. |
 | `.llm-wiki-manifest.json` | Incremental sync state. |
 
 ## Extraction
