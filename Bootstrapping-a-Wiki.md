@@ -14,6 +14,8 @@ By default, `bootstrap` uses full extraction and writes:
 - Entity pages for classes, interfaces, structs, and similar types.
 - Module pages for source files.
 - Workflow pages from the call graph when detected.
+- User-flow pages with call sequence, generated static `## Data flow`, boundary
+  effects, and editable `## Behavior`.
 - Infrastructure pages for Dockerfiles and Compose files.
 - `index.md`.
 - `log.md`.

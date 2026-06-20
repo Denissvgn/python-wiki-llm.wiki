@@ -150,10 +150,11 @@ Use deep output:
 llm-wiki extract --src-dir . --deep
 ```
 
-Deep output adds cross-module dependency data to the top-level payload:
-`dependencies.edges`, `dependencies.cycles`, per-language
+Deep output adds detected entry points, per-flow static data-flow summaries, and
+cross-module dependency data to the top-level payload: `entrypoints`,
+`data_flows`, `dependencies.edges`, `dependencies.cycles`, per-language
 `dependencies.external`, and `dependencies.load_order`. With partial extract
-flags, that block describes the emitted inventory rather than hidden files.
+flags, those blocks describe the emitted inventory rather than hidden files.
 
 Inspect specific files:
 

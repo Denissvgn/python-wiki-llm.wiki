@@ -48,6 +48,10 @@ Important flags:
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
 
+Full-depth bootstrap generates user-flow pages with `## Call sequence`,
+generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
+and editable `## Behavior`.
+
 For repositories with TypeScript, Go, or Rust sources, prepare helper extractors
 before bootstrapping so extraction does not fail on a cold helper cache:
 
@@ -93,7 +97,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `dependencies` describes the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -137,6 +141,10 @@ Architecture pages are content-aware: unchanged generated Markdown is not
 rewritten. Wikis that skipped dependency pages, or do not have them yet, are left
 unchanged.
 
+When existing `flows/*.md` pages are present, `sync` refreshes their generated
+call-sequence and `## Data flow` sections from current source while preserving
+the human-authored `## Behavior` section by default.
+
 The `## Notes` sections are the agent-owned semantic layer for architecture
 pages. Use them to explain intentional cycles, dynamic imports, side effects,
 load-order caveats, and dependency rationale that static extraction cannot
@@ -177,6 +185,8 @@ When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
 analysis. Import cycles, undeclared dependencies, and unused declared
 dependencies are warning diagnostics and do not make the command fail by
 themselves; stale architecture pages with no current source modules are issues.
+When flow pages exist, lint also reports generated data-flow gaps, such as
+unresolved calls that static analysis cannot classify, as warning diagnostics.
 
 ## `ci-check`
 
