@@ -38,8 +38,9 @@ Deep extraction includes:
 - Attributes with annotations and defaults.
 - Decorators.
 - Imports, including relative import levels.
-- A compact, bounded expression summarizer used by upcoming data-flow metadata
-  for call arguments and return values.
+- Optional function/method `data_effects` records with bounded inputs, selected
+  global/attribute reads, writes, returns, and boundary effects such as
+  filesystem, environment, process, network, output, and logging calls.
 - Optional function/method `calls` records with compact `args` and `kwargs`
   expression summaries for Python call sites.
 
