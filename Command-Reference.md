@@ -391,6 +391,10 @@ Run a static wiki-aware review of proposed code changes.
 
 The cross-module import check indexes workflow page symbol occurrences once per review run,
 so large patches avoid repeated full workflow scans while preserving the same findings.
+Review discovery uses the full wiki surface: module/entity pages, source-linked
+user-flow pages, workflow pages, infrastructure notes, and dependency/load-order
+architecture pages can all satisfy documentation coverage for changed source or
+dependency relationships.
 
 ```bash
 llm-wiki review --base main --head HEAD
