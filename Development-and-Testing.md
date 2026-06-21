@@ -9,13 +9,13 @@ git clone https://github.com/Denissvgn/python-wiki-llm.git
 cd python-wiki-llm
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-cache-dir -e ".[dev]"
+.venv/bin/python -m pip install --no-cache-dir -e ".[dev]"
 ```
 
 Install MCP test dependencies when working on the server integration:
 
 ```bash
-pip install -e ".[dev,mcp]"
+.venv/bin/pip install -e ".[dev,mcp]"
 ```
 
 On Windows PowerShell, activate the environment with:
@@ -27,13 +27,13 @@ On Windows PowerShell, activate the environment with:
 ## Run Tests
 
 ```bash
-python -m pytest tests/ -v
+.venv/bin/pytest tests/ -v
 ```
 
 With coverage:
 
 ```bash
-python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
+.venv/bin/pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
 ```
 
 Run the M4 dogfood smoke when changing generated wiki surfaces, flow diagrams,
@@ -42,14 +42,20 @@ temporary project, bootstraps a full wiki, runs `sync`, exports a MkDocs mirror,
 checks the mirror, and verifies generated Mermaid output stays bounded:
 
 ```bash
-python -m pytest tests/test_bootstrap.py::TestGenerateFlowMd tests/test_m4_dogfood.py -q
+.venv/bin/pytest tests/test_bootstrap.py::TestGenerateFlowMd tests/test_m4_dogfood.py -q
 ```
+
+For M4 release-readiness closure, also run the matrix recorded in
+`M4_RELEASE_READINESS.md`: focused metadata/release tests, MCP/API/context/site
+export/plugin tests, `compileall`, package build, broad `.venv/bin/pytest -q`,
+and `git diff --check`. Record any local blockers plainly in the matrix instead
+of implying skipped commands passed.
 
 ## Build Package
 
 ```bash
-python -m pip install --no-cache-dir build
-python -m build
+.venv/bin/python -m pip install --no-cache-dir build
+.venv/bin/python -m build
 ```
 
 ## CI Matrix
@@ -66,13 +72,13 @@ GitHub Actions runs tests and package build checks on:
 The CI workflow installs the project with:
 
 ```bash
-python -m pip install --no-cache-dir -e ".[dev]"
+.venv/bin/python -m pip install --no-cache-dir -e ".[dev]"
 ```
 
 Then runs:
 
 ```bash
-python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
+.venv/bin/pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
 ```
 
 ## Test Coverage Areas
