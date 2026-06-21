@@ -36,6 +36,15 @@ With coverage:
 python -m pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
 ```
 
+Run the M4 dogfood smoke when changing generated wiki surfaces, flow diagrams,
+surface indexes, or static-site distribution. It copies this repository to a
+temporary project, bootstraps a full wiki, runs `sync`, exports a MkDocs mirror,
+checks the mirror, and verifies generated Mermaid output stays bounded:
+
+```bash
+python -m pytest tests/test_bootstrap.py::TestGenerateFlowMd tests/test_m4_dogfood.py -q
+```
+
 ## Build Package
 
 ```bash
@@ -78,6 +87,7 @@ The test suite covers:
 - MCP server, context protocol, plugins, team policy, metrics, static review, and Obsidian export.
 - Programmatic API/MCP/context additive contracts, including old-client payload projections and structured error envelopes.
 - Navigation regressions across legacy and M4 wiki layouts for MCP, Obsidian, status, lint, and sync.
+- Full-repo M4 dogfood coverage for bootstrap, sync, surface indexes, bounded Mermaid diagrams, and static-site export/check.
 - Python, TypeScript, Go, Rust, Docker, and Compose extraction.
 - Collision-aware naming and path validation.
 

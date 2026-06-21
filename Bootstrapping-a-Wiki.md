@@ -16,8 +16,8 @@ By default, `bootstrap` uses full extraction and writes:
 - Module pages for source files, including generated `## Local dependency map`
   summaries when dependency analysis is enabled.
 - Workflow pages from the call graph when detected.
-- User-flow pages with call sequence, generated static `## Data flow`, boundary
-  effects, and editable `## Behavior`.
+- User-flow pages with bounded call-sequence diagrams, generated static
+  `## Data flow`, boundary effects, and editable `## Behavior`.
 - Infrastructure pages for Dockerfiles and Compose files.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
@@ -33,6 +33,10 @@ sections while omitting generated static data-flow heuristics. Use
 `--skip-flows` when the wiki should not contain user-flow pages at all.
 Use `--skip-dependencies` when the wiki should not contain dependency or
 load-order architecture pages.
+
+Large generated call-sequence diagrams are capped to the first 30 interactions
+and include an omitted-interaction note so Mermaid output remains readable on
+large repositories.
 
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned. Agents should edit semantic prose such as page

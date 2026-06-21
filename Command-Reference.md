@@ -59,7 +59,10 @@ Important flags:
 Full-depth bootstrap generates user-flow pages with `## Call sequence`,
 generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
 and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
-call sequence and editable behavior notes without data-flow heuristics.
+call sequence and editable behavior notes without data-flow heuristics. Large
+generated call-sequence diagrams are capped to the first 30 interactions and
+include an omitted-interaction note so Mermaid output stays readable on large
+repositories.
 It also generates dependency architecture pages unless `--skip-dependencies` is
 used. It renders `index.md` as a registry-backed landing page with a surface
 overview table, page-kind counts, grouped user-flow links, dependency
