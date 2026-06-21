@@ -473,7 +473,10 @@ llm-wiki upgrade --force
 
 `upgrade` maintains the same registry-standard directory set as `init`, adding
 missing directories such as `flows/` idempotently without creating optional
-architecture page placeholders.
+architecture page placeholders. Existing index, log, semantic wiki pages, and
+optional architecture pages are preserved. Use `bootstrap` or `sync` when the
+wiki should generate user-flow or dependency architecture pages; `site export`
+and MCP flow resources pick up those pages after they exist.
 
 ## `status`
 

@@ -14,10 +14,13 @@ It updates:
 
 - Agent constraint blocks.
 - Missing registry-standard wiki directories, including `flows/`.
+- Missing `.gitkeep` files for registry-standard wiki directories.
 - Git hooks, if they were previously installed.
 - Stored local agent config.
 
-For `--agent generic`, upgrade now writes the managed block to `AGENTS.md`. Existing `.agents.md` files are left untouched rather than migrated, though uninstall and plugin removal can still clean managed blocks from them. Upgrade does not create optional `dependencies.md` or `load-order.md` architecture pages for older wikis.
+For `--agent generic`, upgrade now writes the managed block to `AGENTS.md`. Existing `.agents.md` files are left untouched rather than migrated, though uninstall and plugin removal can still clean managed blocks from them. Upgrade preserves existing `index.md`, `log.md`, semantic pages, and optional architecture pages. It does not create `dependencies.md`, `load-order.md`, or user-flow pages for older wikis; run `bootstrap` or `sync` to generate those pages.
+
+After upgrading an older wiki, `llm-wiki site export` can mirror any pages that exist in the canonical surface registry. The MCP server also exposes `flows/*.md` resources automatically once flow pages have been generated or added.
 
 Switch agents:
 
@@ -84,6 +87,7 @@ Use `upgrade` when:
 - The CLI has new managed schema or hook content.
 - You changed agents.
 - A wiki directory is missing expected subdirectories.
+- An older wiki needs the `flows/` scaffold before adopting M4 site export or MCP flow resources.
 
 Use `migrate` when:
 
