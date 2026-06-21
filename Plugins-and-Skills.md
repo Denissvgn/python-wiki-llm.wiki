@@ -1,8 +1,8 @@
 # Plugins and Skills
 
 Plugins are local project extensions declared with an `llm-wiki-plugin.json`
-manifest. They can add extractors, prompt templates, lint rules, and managed
-agent skill blocks.
+manifest. They can add extractors, entry-point detectors, diagram styles,
+prompt templates, lint rules, and managed agent skill blocks.
 
 ## Install and Manage Plugins
 
@@ -20,6 +20,8 @@ Direct plugin paths must stay inside the project root.
 ## Component Types
 
 - `extractor`: adds a language extractor entry point.
+- `entrypoint_detector`: declares an entry point for framework-specific documentation entry-point detection.
+- `diagram_style`: declares an entry point for bounded generated-diagram style options.
 - `prompt_template`: adds a reusable prompt body for `generate-prompt`.
 - `lint_rule`: adds checks to `llm-wiki lint`.
 - `skill`: adds managed skill text to supported agent instruction files.
@@ -35,10 +37,10 @@ are removed when the plugin is removed.
 
 Plugin manifests are validated before install. Component paths cannot escape the
 plugin directory, duplicate extractor languages are rejected, and extractor or
-lint-rule entry points must resolve to Python files inside the plugin directory.
-Installed entry points are checked again before runtime import so a tampered
-lockfile cannot redirect a plugin component to another installed plugin or an
-unrelated Python module.
+lint-rule, entry-point detector, and diagram-style entry points must resolve to
+Python files inside the plugin directory. Installed entry points are checked
+again before runtime import so a tampered lockfile cannot redirect a plugin
+component to another installed plugin or an unrelated Python module.
 
 ## Related Pages
 
