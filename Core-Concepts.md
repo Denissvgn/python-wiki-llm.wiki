@@ -32,6 +32,12 @@ sections, custom `index.md` notes, and `log.md` summaries.
 | `.llm-wiki-manifest.json` | generated | Incremental sync state. |
 | `.llm-wiki-surface.json` | generated | Machine-readable index of canonical pages, source mappings, flow metadata, dependency-page presence, counts, and internal wiki links. |
 
+Static-site mirrors are derived distribution output. The pure
+`llm_wiki_cli.services.site_export.export_site_mirror(...)` service can copy
+registry-backed wiki pages into plain, MkDocs-compatible, or
+Docusaurus-compatible Markdown while preserving Mermaid fences and local
+navigation. The exported mirror is not an editable source of truth.
+
 ## Extraction
 
 Extraction turns source files into a structured inventory that agents can read without loading every raw file.

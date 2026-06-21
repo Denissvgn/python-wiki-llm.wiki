@@ -84,6 +84,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `metrics.py`: local metrics events and summaries.
 - `mcp_server.py`: MCP resource and tool wiring.
 - `obsidian.py`: Obsidian mirror export and validation.
+- `site_export.py`: pure static-site Markdown mirror export for plain,
+  MkDocs-compatible, and Docusaurus-compatible output.
 - `secure_file.py`: owner-private prompt/report file writing where supported.
 - `versioning.py`: version file detection, reading, writing, and bumping.
 
