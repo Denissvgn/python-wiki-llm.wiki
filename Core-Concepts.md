@@ -36,8 +36,9 @@ Static-site mirrors are derived distribution output. `llm-wiki site export`
 copies registry-backed wiki pages into plain, MkDocs-compatible, or
 Docusaurus-compatible Markdown while preserving Mermaid fences and local
 navigation. `llm-wiki site check` validates the mirror for missing pages and
-broken or unsafe local Markdown links. The exported mirror is not an editable
-source of truth.
+broken or unsafe local Markdown links, generated front matter metadata,
+duplicate static-site ids, and path containment. The exported mirror is not an
+editable source of truth.
 
 ## Extraction
 

@@ -39,8 +39,12 @@ Validate an existing mirror:
 llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
 ```
 
-`check` reports missing mirror pages plus broken or unsafe local Markdown links.
-It exits nonzero when validation fails:
+`check` reports hard `issues` for missing mirror pages, broken or unsafe local
+Markdown links, malformed generated front matter, generated metadata
+mismatches, duplicate Docusaurus document ids, and output paths outside
+`--out-dir`. Mixed mirrors that include front matter on some pages but not
+others emit non-failing `warnings` in text and JSON output. The command exits
+nonzero only when hard issues are present:
 
 ```bash
 llm-wiki site check --out-dir site --output-format json
@@ -50,5 +54,4 @@ The command does not run MkDocs, Docusaurus, Node, Mermaid CLI, or network
 calls. The generated MkDocs config includes comments noting that Mermaid fences
 are preserved and need a site-side Mermaid plugin to render diagrams.
 Docusaurus exports escape MDX-sensitive text outside inline code and fenced code
-while preserving Mermaid fences. Stricter front matter validation remains
-follow-up static-site work.
+while preserving Mermaid fences.

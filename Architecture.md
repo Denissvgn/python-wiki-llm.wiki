@@ -88,7 +88,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `site_export.py`: pure static-site Markdown mirror export and validation for
   plain, MkDocs-compatible, and Docusaurus-compatible output, including
   generated MkDocs front matter and `mkdocs.yml` navigation plus Docusaurus
-  front matter and `sidebars.json` metadata.
+  front matter and `sidebars.json` metadata, with CI-friendly validation for
+  links, front matter, duplicate ids, and output path containment.
 - `secure_file.py`: owner-private prompt/report file writing where supported.
 - `versioning.py`: version file detection, reading, writing, and bumping.
 
