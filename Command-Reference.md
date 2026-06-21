@@ -310,13 +310,22 @@ Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
 Library consumers can use the supported source-adapter API instead of importing command internals:
 
 ```python
-from llm_wiki_cli.api import build_context, extract_source
+from llm_wiki_cli.api import (
+    build_context,
+    build_documentation_query_service,
+    callers,
+    extract_source,
+    list_wiki_pages,
+)
 
 extract_payload = extract_source(".", summary=True)
 context_payload = build_context(".", budget=12000, focus="all")
+pages = list_wiki_pages("docs/llm_wiki")
+service = build_documentation_query_service(".", wiki_dir="docs/llm_wiki")
+caller_graph = callers("run", service=service)
 ```
 
-The API exports schema constants and typed exceptions: `EXTRACT_SCHEMA_VERSION`, `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`, `LlmWikiApiError`, `ExtractionError`, and `PathPolicyError`.
+The API exports schema constants, registry page metadata, DS-501 graph query wrappers, and typed exceptions: `EXTRACT_SCHEMA_VERSION`, `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`, `LlmWikiApiError`, `ExtractionError`, and `PathPolicyError`.
 
 See [[Codebase Source Integration|Codebase-Source-Integration]].
 

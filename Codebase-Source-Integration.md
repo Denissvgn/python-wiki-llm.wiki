@@ -107,10 +107,19 @@ llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --
 Library consumers should use the supported API instead of importing command internals:
 
 ```python
-from llm_wiki_cli.api import build_context, extract_source
+from llm_wiki_cli.api import (
+    build_context,
+    build_documentation_query_service,
+    callers,
+    extract_source,
+    list_wiki_pages,
+)
 
 extract_payload = extract_source("/path/to/repo", summary=True, allow_external_src=True)
 context_payload = build_context("/path/to/repo", budget=12000, focus="all", allow_external_src=True)
+pages = list_wiki_pages("docs/llm_wiki")
+service = build_documentation_query_service(".", wiki_dir="docs/llm_wiki")
+caller_graph = callers("run", service=service)
 ```
 
 The API exports:
@@ -119,7 +128,12 @@ The API exports:
 - `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`
 - `extract_source(...)`
 - `build_context(...)`
+- `list_wiki_pages(...)`
+- `build_documentation_query_service(...)`
+- `flow_for_entrypoint(...)`, `data_flow_for_entrypoint(...)`, `callers(...)`, `callees(...)`, `dependency_neighborhood(...)`, and `pages_for_symbol(...)`
 - `LlmWikiApiError`, `ExtractionError`, and `PathPolicyError`
+
+`list_wiki_pages(...)` only reads existing wiki pages through the canonical registry. Graph query wrappers build the DS-501 read-only query service from extracted inventory, derived graph data, and the wiki surface index.
 
 ## Non-Goals
 
