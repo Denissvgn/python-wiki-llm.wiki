@@ -44,6 +44,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 | `plugins_cmd.py` / `install_cmd.py` | Manage local plugin installs. |
 | `team_cmd.py` | Manage shared team policy and generated-wiki conflict resolution. |
 | `obsidian_cmd.py` | Export and check Obsidian mirror vaults. |
+| `site_cmd.py` | Export and check static-site mirror directories. |
 | `metrics_cmd.py` | Render local metrics summaries. |
 | `review_cmd.py` | Run static wiki-aware review reports. |
 | `migrate_cmd.py` | Reconcile legacy generated pages. |
@@ -84,8 +85,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `metrics.py`: local metrics events and summaries.
 - `mcp_server.py`: MCP resource and tool wiring.
 - `obsidian.py`: Obsidian mirror export and validation.
-- `site_export.py`: pure static-site Markdown mirror export for plain,
-  MkDocs-compatible, and Docusaurus-compatible output.
+- `site_export.py`: pure static-site Markdown mirror export and validation for
+  plain, MkDocs-compatible, and Docusaurus-compatible output.
 - `secure_file.py`: owner-private prompt/report file writing where supported.
 - `versioning.py`: version file detection, reading, writing, and bumping.
 

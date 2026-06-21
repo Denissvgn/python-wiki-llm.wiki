@@ -17,6 +17,7 @@
 - [[Plugins and Skills|Plugins-and-Skills]]
 - [[Team Workflows|Team-Workflows]]
 - [[Obsidian Integration|Obsidian-Integration]]
+- [[Static Site Distribution|Static-Site-Distribution]]
 - [[CI Checks and Metrics|CI-Checks-and-Metrics]]
 - [[Wiki as Context Protocol|Wiki-as-Context-Protocol]]
 - [[Codebase Source Integration|Codebase-Source-Integration]]

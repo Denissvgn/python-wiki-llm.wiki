@@ -376,6 +376,19 @@ llm-wiki obsidian install-plugin --vault-dir ~/Vaults/project
 
 See [[Obsidian Integration|Obsidian-Integration]].
 
+## `site`
+
+Export and check a static-site-friendly mirror of the canonical wiki.
+
+```bash
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --dry-run --output-format json
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
+llm-wiki site check --out-dir site --output-format json
+```
+
+See [[Static Site Distribution|Static-Site-Distribution]].
+
 ## `metrics`
 
 Show local quality and automation metrics.

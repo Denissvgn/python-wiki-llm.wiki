@@ -20,9 +20,9 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
   supported Python API for source inventory and context payloads.
 - Provides read-only codebase source-adapter outputs for tools that need stable JSON records without adopting the generated wiki format.
 - Supports local plugins, shared team policy, static review reports, metrics,
-  Obsidian mirror exports, and pure static-site mirror service output from the
-  canonical Markdown wiki. Static-site mirrors derive from the same canonical
-  surfaces instead of becoming another editable source.
+  Obsidian mirror exports, and static-site mirror export/check commands from
+  the canonical Markdown wiki. Static-site mirrors derive from the same
+  canonical surfaces instead of becoming another editable source.
 
 ## Start Here
 
