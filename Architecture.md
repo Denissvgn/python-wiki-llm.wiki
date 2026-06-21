@@ -86,7 +86,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `mcp_server.py`: MCP resource and tool wiring.
 - `obsidian.py`: Obsidian mirror export and validation.
 - `site_export.py`: pure static-site Markdown mirror export and validation for
-  plain, MkDocs-compatible, and Docusaurus-compatible output.
+  plain, MkDocs-compatible, and Docusaurus-compatible output, including
+  generated MkDocs front matter and `mkdocs.yml` navigation.
 - `secure_file.py`: owner-private prompt/report file writing where supported.
 - `versioning.py`: version file detection, reading, writing, and bumping.
 

@@ -24,9 +24,10 @@ Use JSON output for automation:
 llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --dry-run --output-format json
 ```
 
-`--format` supports `plain`, `mkdocs`, and `docusaurus`. Add
-`--front-matter` to include safe `llm_wiki` metadata front matter in each
-exported page.
+`--format` supports `plain`, `mkdocs`, and `docusaurus`. MkDocs exports include
+safe `llm_wiki` metadata front matter in each exported page and write a
+generated `mkdocs.yml` with registry-ordered navigation. Add `--front-matter`
+to include the same metadata in plain or Docusaurus exports.
 
 ## Check
 
@@ -44,5 +45,7 @@ llm-wiki site check --out-dir site --output-format json
 ```
 
 The command does not run MkDocs, Docusaurus, Node, Mermaid CLI, or network
-calls. Generating site-specific config and stricter front matter validation are
-tracked as follow-up static-site work.
+calls. The generated MkDocs config includes comments noting that Mermaid fences
+are preserved and need a site-side Mermaid plugin to render diagrams. Docusaurus
+sidebar/config generation and stricter front matter validation remain follow-up
+static-site work.

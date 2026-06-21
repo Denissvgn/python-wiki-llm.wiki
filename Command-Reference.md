@@ -387,6 +387,9 @@ llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
 llm-wiki site check --out-dir site --output-format json
 ```
 
+MkDocs exports write page front matter plus `mkdocs.yml`; plain and Docusaurus
+exports can add page front matter with `--front-matter`.
+
 See [[Static Site Distribution|Static-Site-Distribution]].
 
 ## `metrics`
