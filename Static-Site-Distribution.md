@@ -26,8 +26,10 @@ llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --d
 
 `--format` supports `plain`, `mkdocs`, and `docusaurus`. MkDocs exports include
 safe `llm_wiki` metadata front matter in each exported page and write a
-generated `mkdocs.yml` with registry-ordered navigation. Add `--front-matter`
-to include the same metadata in plain or Docusaurus exports.
+generated `mkdocs.yml` with registry-ordered navigation. Docusaurus exports
+include Docusaurus front matter in each exported page and write a generated
+`sidebars.json` with registry-ordered sidebar metadata. Add `--front-matter` to
+include `llm_wiki` metadata in plain exports.
 
 ## Check
 
@@ -46,6 +48,7 @@ llm-wiki site check --out-dir site --output-format json
 
 The command does not run MkDocs, Docusaurus, Node, Mermaid CLI, or network
 calls. The generated MkDocs config includes comments noting that Mermaid fences
-are preserved and need a site-side Mermaid plugin to render diagrams. Docusaurus
-sidebar/config generation and stricter front matter validation remain follow-up
-static-site work.
+are preserved and need a site-side Mermaid plugin to render diagrams.
+Docusaurus exports escape MDX-sensitive text outside inline code and fenced code
+while preserving Mermaid fences. Stricter front matter validation remains
+follow-up static-site work.
