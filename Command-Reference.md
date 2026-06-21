@@ -372,7 +372,9 @@ See [[Plugins and Skills|Plugins-and-Skills]].
 `entrypoint_detector` components are runtime hooks for framework-specific user
 flow discovery. Each hook receives the extracted inventory and returns
 `{category, file, symbol, label}` records; invalid records or hook failures are
-warnings in `extract --deep`, `bootstrap`, and `sync`.
+warnings in `extract --deep`, `bootstrap`, and `sync`. `diagram_style`
+components can style generated flowcharts through bounded direction, class, and
+color hints without mutating Markdown or raw Mermaid content.
 
 ## `team`
 

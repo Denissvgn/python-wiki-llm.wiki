@@ -37,6 +37,15 @@ provided `id` values are ignored so LLM Wiki keeps stable id assignment
 centralized. Detector failures and invalid records are reported as warnings in
 `extract --deep`, `bootstrap`, and `sync`; built-in detectors still run.
 
+Diagram-style hooks receive a plain context object such as
+`{"surface": "relationships"}` or `{"surface": "data_flow"}` and may return
+only bounded style hints: `direction` (`TB`, `TD`, `BT`, `RL`, or `LR`),
+`node_classes` mapping exact generated node labels to safe Mermaid class names,
+and `category_colors` mapping safe class names to `#RGB` or `#RRGGBB` colors.
+Invalid values and unknown keys are ignored, so plugins cannot inject Markdown,
+labels, hrefs, or raw Mermaid lines; labels and `click` hrefs stay sanitized by
+the core diagram renderers.
+
 Installed skill blocks are refreshed by `init`, `install`, and `upgrade`, and
 are removed when the plugin is removed.
 
