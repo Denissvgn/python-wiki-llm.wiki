@@ -298,12 +298,13 @@ llm-wiki context --budget 8000 --focus changed
 llm-wiki context --budget 8000 --focus all
 llm-wiki context --request request.json --src-dir .
 cat request.json | llm-wiki context --request - --src-dir .
+llm-wiki context --request request.json --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki context --budget 12000 --format json --focus all --read-only --output context.json
 llm-wiki context --src-dir /path/to/repo --allow-external-src --budget 12000 --focus all
 ```
 
 Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
-`format`, and optional `filters`. `--output PATH` writes JSON or Markdown directly. `--read-only` guarantees no wiki, hook, manifest, local config, helper-preparation, or cache writes except an explicit `--output` artifact.
+`format`, and optional `filters`. `filters.language` and `filters.module` scope the budgeted `files` payload; `filters.symbol`, `filters.entrypoint`, and `filters.surface` add bounded `graphs` or `surface` sections. `--wiki-dir PATH` selects the canonical wiki surface metadata for those graph and surface filters. `--output PATH` writes JSON or Markdown directly. `--read-only` guarantees no wiki, hook, manifest, local config, helper-preparation, or cache writes except an explicit `--output` artifact.
 
 ## Python API
 
@@ -319,7 +320,13 @@ from llm_wiki_cli.api import (
 )
 
 extract_payload = extract_source(".", summary=True)
-context_payload = build_context(".", budget=12000, focus="all")
+context_payload = build_context(
+    ".",
+    budget=12000,
+    focus="all",
+    filters={"symbol": "run", "surface": "flows"},
+    wiki_dir="docs/llm_wiki",
+)
 pages = list_wiki_pages("docs/llm_wiki")
 service = build_documentation_query_service(".", wiki_dir="docs/llm_wiki")
 caller_graph = callers("run", service=service)

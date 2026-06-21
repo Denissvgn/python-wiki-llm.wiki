@@ -116,7 +116,14 @@ from llm_wiki_cli.api import (
 )
 
 extract_payload = extract_source("/path/to/repo", summary=True, allow_external_src=True)
-context_payload = build_context("/path/to/repo", budget=12000, focus="all", allow_external_src=True)
+context_payload = build_context(
+    "/path/to/repo",
+    budget=12000,
+    focus="all",
+    filters={"symbol": "run", "surface": "flows"},
+    wiki_dir="docs/llm_wiki",
+    allow_external_src=True,
+)
 pages = list_wiki_pages("docs/llm_wiki")
 service = build_documentation_query_service(".", wiki_dir="docs/llm_wiki")
 caller_graph = callers("run", service=service)
@@ -133,7 +140,7 @@ The API exports:
 - `flow_for_entrypoint(...)`, `data_flow_for_entrypoint(...)`, `callers(...)`, `callees(...)`, `dependency_neighborhood(...)`, and `pages_for_symbol(...)`
 - `LlmWikiApiError`, `ExtractionError`, and `PathPolicyError`
 
-`list_wiki_pages(...)` only reads existing wiki pages through the canonical registry. Graph query wrappers build the DS-501 read-only query service from extracted inventory, derived graph data, and the wiki surface index.
+`list_wiki_pages(...)` only reads existing wiki pages through the canonical registry. `build_context(...)` accepts `symbol`, `entrypoint`, and `surface` filters plus `wiki_dir=` to add bounded graph and surface sections to the context payload. Graph query wrappers build the DS-501 read-only query service from extracted inventory, derived graph data, and the wiki surface index.
 
 ## Non-Goals
 

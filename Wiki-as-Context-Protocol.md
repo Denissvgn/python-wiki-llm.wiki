@@ -8,6 +8,7 @@ token-budgeted context payload from `llm-wiki context`.
 ```bash
 llm-wiki context --request request.json --src-dir .
 cat request.json | llm-wiki context --request - --src-dir .
+llm-wiki context --request request.json --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki context --budget 12000 --format json --focus all --read-only --output context.json
 ```
 
@@ -21,7 +22,10 @@ llm-wiki context --budget 12000 --format json --focus all --read-only --output c
   "format": "json",
   "filters": {
     "language": "python",
-    "module": "llm_wiki_cli.*"
+    "module": "llm_wiki_cli.*",
+    "symbol": "build_context",
+    "entrypoint": "llm-wiki-context",
+    "surface": "flows"
   }
 }
 ```
@@ -32,8 +36,11 @@ Fields:
 - `budget_tokens`: positive integer token budget.
 - `focus`: `["all"]`, `["changed"]`, or `["changed", "neighbors"]`.
 - `format`: `json` or `markdown`.
-- `filters.language`: optional language filter.
-- `filters.module`: optional path or dotted-module glob.
+- `filters.language`: optional language filter for the budgeted `files` payload.
+- `filters.module`: optional path or dotted-module glob for the budgeted `files` payload.
+- `filters.symbol`: optional symbol query. Exact symbols and `path.py:symbol` disambiguation use the documentation graph query service.
+- `filters.entrypoint`: optional entry-point id, symbol, or label query for flow and data-flow context.
+- `filters.surface`: optional canonical surface kind such as `modules`, `flows`, `dependencies`, or `load-order`.
 
 ## Response Shape
 
@@ -42,7 +49,12 @@ Successful responses include:
 - `ok: true`;
 - requested budget and used token count;
 - selected focus and filters;
-- `files` for JSON output or `content` for Markdown output.
+- `files` for JSON output or `content` for Markdown output;
+- optional `graphs.symbol` with bounded callers, callees, and page references;
+- optional `graphs.entrypoint` with bounded flow and data-flow payloads;
+- optional `surface` with bounded canonical page references for the requested surface.
+
+The token budget and `used_tokens` apply to the file-priority payload. Graph and surface sections are separately bounded so agents can request graph-relevant context without displacing changed-file context.
 
 Invalid requests return `ok: false` with an `invalid_request` error payload and
 exit code `1`. Extractor failures are reported the same way with `field: src_dir`, so protocol and MCP callers receive structured errors instead of having the process terminated by an internal `sys.exit`.
@@ -52,10 +64,11 @@ exit code `1`. Extractor failures are reported the same way with `field: src_dir
 For source-adapter usage, `context` supports:
 
 - `--output PATH`: write JSON or Markdown directly instead of printing to stdout.
+- `--wiki-dir PATH`: read canonical wiki surface metadata used by `symbol`, `entrypoint`, and `surface` filters.
 - `--read-only`: document and enforce the no-wiki-write integration path, except for explicit `--output`.
 - `--allow-external-src`: analyze a trusted source root outside the current working directory.
 
-The supported Python API in `llm_wiki_cli.api.build_context()` returns the current JSON payload for `format="json"`. For `format="markdown"`, it returns rendered `content` plus the raw payload.
+The supported Python API in `llm_wiki_cli.api.build_context()` returns the current JSON payload for `format="json"` and accepts `wiki_dir=` for graph/surface enrichment. For `format="markdown"`, it returns rendered `content` plus the raw payload.
 
 ## Related Pages
 
