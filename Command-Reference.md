@@ -379,6 +379,11 @@ warnings in `extract --deep`, `bootstrap`, and `sync`. `diagram_style`
 components can style generated flowcharts through bounded direction, class, and
 color hints without mutating Markdown or raw Mermaid content.
 
+Runtime hook discovery is source-root-first for `extract --deep`, `bootstrap`,
+and `sync`: installed components under the scanned `--src-dir` are used before
+cwd fallback components. The fallback exists for older workflows that installed
+plugins relative to the current working directory.
+
 ## `team`
 
 Manage shared team policy and generated-wiki conflict resolution.

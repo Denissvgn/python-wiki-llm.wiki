@@ -52,6 +52,11 @@ provided `id` values are ignored so LLM Wiki keeps stable id assignment
 centralized. Detector failures and invalid records are reported as warnings in
 `extract --deep`, `bootstrap`, and `sync`; built-in detectors still run.
 
+For `extract --deep`, `bootstrap`, and `sync`, installed entry-point detectors
+are discovered from the scanned source root first. The current working
+directory is used only as a legacy fallback when the scanned source root has no
+installed detector components.
+
 Diagram-style hooks receive a plain context object such as
 `{"surface": "relationships"}` or `{"surface": "data_flow"}` and may return
 only bounded style hints: `direction` (`TB`, `TD`, `BT`, `RL`, or `LR`),
@@ -60,6 +65,10 @@ and `category_colors` mapping safe class names to `#RGB` or `#RRGGBB` colors.
 Invalid values and unknown keys are ignored, so plugins cannot inject Markdown,
 labels, hrefs, or raw Mermaid lines; labels and `click` hrefs stay sanitized by
 the core diagram renderers.
+
+Generated diagram styles follow the same root rule as detector hooks: source
+root components win, and cwd components are used only as a fallback when the
+source root has no diagram-style components.
 
 Detector and style hooks are deterministic local contracts over explicit inputs;
 they do not perform network discovery and they do not mutate Markdown directly.

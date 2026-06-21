@@ -189,8 +189,11 @@ Local plugins can register extractor, entry-point detector, diagram-style,
 prompt-template, lint-rule, and skill components. Entry-point detector hooks run
 inside the same deterministic entrypoint pipeline as built-in detectors: they
 receive the extracted inventory, return normalized entry-point records, and
-surface failures as warnings while built-in detection continues. Diagram-style
-hooks return normalized flowchart style hints only; Markdown emission, labels,
-and href sanitization remain owned by the core diagram renderers. Team policy
+surface failures as warnings while built-in detection continues. For `extract`,
+`bootstrap`, and `sync`, entry-point detector and diagram-style hooks are
+discovered from the scanned source root before falling back to cwd-installed
+components. Diagram-style hooks return normalized flowchart style hints only;
+Markdown emission, labels, and href sanitization remain owned by the core
+diagram renderers. Team policy
 can require installed plugin rules or skills, and strict validation includes
 those requirements.

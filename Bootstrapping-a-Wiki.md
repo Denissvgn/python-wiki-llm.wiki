@@ -34,6 +34,11 @@ sections while omitting generated static data-flow heuristics. Use
 Use `--skip-dependencies` when the wiki should not contain dependency or
 load-order architecture pages.
 
+For the built-in CLI, user-flow pages are generated for top-level commands from
+the CLI dispatch table, such as `cli-bootstrap`, `cli-sync`, and `cli-site`.
+Nested action subcommands such as `site export` or `plugins list` stay inside
+their parent command flow rather than becoming separate flow pages.
+
 Large generated call-sequence diagrams are capped to the first 30 interactions
 and include an omitted-interaction note so Mermaid output remains readable on
 large repositories.
