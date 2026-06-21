@@ -69,6 +69,9 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `relationships.py`: pure entity/callable relationship summary builder that
   derives class inheritance, class references, caller/callee links, and
   flow-membership data for later generated diagrams without writing pages.
+- `documentation_queries.py`: pure read-only documentation graph query service
+  over in-memory inventory, call edges, data-flow summaries, dependency
+  analysis, and the wiki surface index for later API/MCP/context adapters.
 - `module_maps.py`: pure module dependency mini-map summary builder that
   projects existing dependency analysis into bounded inbound/outbound, cycle,
   external-count, and package-collapsed data for later module-page diagrams.
