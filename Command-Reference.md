@@ -116,7 +116,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -368,6 +368,11 @@ llm-wiki plugins remove my-plugin
 ```
 
 See [[Plugins and Skills|Plugins-and-Skills]].
+
+`entrypoint_detector` components are runtime hooks for framework-specific user
+flow discovery. Each hook receives the extracted inventory and returns
+`{category, file, symbol, label}` records; invalid records or hook failures are
+warnings in `extract --deep`, `bootstrap`, and `sync`.
 
 ## `team`
 

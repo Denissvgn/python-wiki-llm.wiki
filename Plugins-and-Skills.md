@@ -30,6 +30,13 @@ Extractor components may set `"parallel_safe": true` to opt into `--jobs`
 parallel execution. Leave it omitted or `false` unless the extractor is safe to
 run concurrently in a fresh instance.
 
+Entry-point detector hooks are called with the plain extracted inventory and
+return records shaped as `{category, file, symbol, label}`. `file` can be
+`null` or a relative POSIX inventory path, `label` is optional, and plugin
+provided `id` values are ignored so LLM Wiki keeps stable id assignment
+centralized. Detector failures and invalid records are reported as warnings in
+`extract --deep`, `bootstrap`, and `sync`; built-in detectors still run.
+
 Installed skill blocks are refreshed by `init`, `install`, and `upgrade`, and
 are removed when the plugin is removed.
 

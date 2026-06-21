@@ -185,6 +185,10 @@ circuit breaker, diff size guard, prompt size guard, and timeout.
 
 ## Extension Points
 
-Local plugins can register extractor, prompt-template, lint-rule, and skill
-components. Team policy can require installed plugin rules or skills, and strict
-validation includes those requirements.
+Local plugins can register extractor, entry-point detector, diagram-style,
+prompt-template, lint-rule, and skill components. Entry-point detector hooks run
+inside the same deterministic entrypoint pipeline as built-in detectors: they
+receive the extracted inventory, return normalized entry-point records, and
+surface failures as warnings while built-in detection continues. Team policy can
+require installed plugin rules or skills, and strict validation includes those
+requirements.
