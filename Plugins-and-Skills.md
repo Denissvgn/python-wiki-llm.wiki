@@ -17,6 +17,21 @@ llm-wiki plugins remove my-plugin
 Plugin references resolve from project-local paths or `.llm-wiki/catalog.json`.
 Direct plugin paths must stay inside the project root.
 
+The repository includes a tested M4 sample plugin at
+`examples/plugins/m4-documentation-hooks`:
+
+```bash
+llm-wiki plugins validate examples/plugins/m4-documentation-hooks
+llm-wiki install examples/plugins/m4-documentation-hooks --yes
+```
+
+Its manifest declares `m4-documentation-hooks/worker-tasks`
+(`detectors:detect_worker_tasks`) and
+`m4-documentation-hooks/brand-flowcharts` (`styles:style_flowcharts`). The
+detector reads only the inventory object passed by LLM Wiki and returns task
+handler entry-point records. The style hook returns only bounded Mermaid
+direction, class, and color hints for generated flowcharts.
+
 ## Component Types
 
 - `extractor`: adds a language extractor entry point.
@@ -45,6 +60,11 @@ and `category_colors` mapping safe class names to `#RGB` or `#RRGGBB` colors.
 Invalid values and unknown keys are ignored, so plugins cannot inject Markdown,
 labels, hrefs, or raw Mermaid lines; labels and `click` hrefs stay sanitized by
 the core diagram renderers.
+
+Detector and style hooks are deterministic local contracts over explicit inputs;
+they do not perform network discovery and they do not mutate Markdown directly.
+They are not a sandbox: installed plugins run trusted project-local Python code,
+so install plugins only from paths you control.
 
 Installed skill blocks are refreshed by `init`, `install`, and `upgrade`, and
 are removed when the plugin is removed.

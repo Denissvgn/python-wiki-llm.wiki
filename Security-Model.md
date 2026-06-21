@@ -101,6 +101,12 @@ languages, and entry-point modules outside the plugin directory. Runtime loading
 rechecks installed entry points before import, but trusted plugin entry points
 still execute Python code.
 
+Entry-point detector and diagram-style hooks use deterministic local contracts:
+LLM Wiki passes explicit inventory or style-context objects, detectors return
+entry-point records, and style hooks return bounded Mermaid direction, class,
+and color hints. These hooks cannot directly inject Markdown through the style
+contract, but they are still trusted Python code, not a sandbox.
+
 ## MCP Server
 
 The MCP server is read-only, but it can expose source inventory, wiki content,
