@@ -342,7 +342,9 @@ llm-wiki mcp --transport http --allowed-origin http://127.0.0.1:3000
 HTTP mode defaults to `/mcp` and loopback-only access. Use `--allowed-origin` only for trusted local browser-based clients.
 The server exposes registry-backed read-only resources, search, and status
 counts for index, log, entities, modules, workflows, flows, infrastructure,
-dependencies, and load order.
+dependencies, and load order. It also exposes `get_flow(flow_id)`,
+`get_architecture_page(page)`, and structured graph queries such as
+`query_graph({"type": "callers", "value": "run", "limit": 20})`.
 
 See [[MCP Server|MCP-Server]].
 
