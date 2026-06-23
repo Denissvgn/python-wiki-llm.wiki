@@ -55,6 +55,12 @@ custom top-level index sections are kept at the end, and old free-form intro
 text is migrated under `## Notes`. Use `--no-preserve-semantic` to regenerate a
 clean index without those custom sections.
 
+Custom top-level sections are the supported way to keep user-owned page
+categories indexed. For example, keep `## Configuration Docs` in `index.md`
+with links to `config_docs/recording_rules_yml.md` and
+`config_docs/grafana_dashboards.md`; `sync` preserves the section by default, so
+the linked pages are not reported as orphans by `lint --strict`.
+
 `sync` also refreshes `.llm-wiki-surface.json`, the machine-readable surface
 index beside the manifest. If source pages are already current but the surface
 index is missing or stale, a no-change sync regenerates that JSON artifact from

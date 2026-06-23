@@ -178,6 +178,14 @@ per-surface links from the registry and current inventory. With semantic
 preservation enabled, old custom top-level index sections are kept at the end,
 and old free-form intro text is migrated under `## Notes`.
 
+Use custom top-level index sections to classify pages outside the built-in
+surfaces without breaking strict lint. For example, a wiki can keep
+`## Configuration Docs` with links such as
+`config_docs/recording_rules_yml.md` and `config_docs/grafana_dashboards.md`;
+`sync` preserves that section by default, and `lint --strict` treats those linked
+pages as indexed. `--no-preserve-semantic` regenerates a clean index and removes
+those custom sections.
+
 The `## Notes` sections are the agent-owned semantic layer for architecture
 pages. Use them to explain intentional cycles, dynamic imports, side effects,
 load-order caveats, and dependency rationale that static extraction cannot
