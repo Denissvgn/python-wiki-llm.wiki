@@ -1,8 +1,6 @@
 # Agent Support
 
-LLM Wiki CLI supports CLI agents that can be invoked manually and IDE agents
-that require a human to paste a prompt into the editor chat. Installed hooks use
-the reviewed prompt workflow for all agents.
+LLM Wiki CLI supports CLI agents that can be invoked manually and IDE agents that require a human to paste a prompt into the editor chat. Installed hooks use the reviewed prompt workflow for all agents.
 
 ## Supported Agents
 
@@ -19,8 +17,7 @@ New generic-mode installs and upgrades write `AGENTS.md`. Legacy `.agents.md` fi
 
 ## CLI Agents
 
-CLI agents can be launched explicitly through `llm-wiki trigger-agent`, but
-installed hooks do not start them automatically.
+CLI agents can be launched explicitly through `llm-wiki trigger-agent`, but installed hooks do not start them automatically.
 
 The explicit trigger command:
 
@@ -30,8 +27,7 @@ The explicit trigger command:
 4. Starts the selected agent process.
 5. Expects the agent to update the wiki, run lint, and commit the wiki update.
 
-CLI agents must already be installed on `PATH`. `init` warns when a selected CLI
-agent is missing for manual trigger-agent use, but it still writes files.
+CLI agents must already be installed on `PATH`. `init` warns when a selected CLI agent is missing for manual trigger-agent use, but it still writes files.
 
 Generated instructions tell agents to use the current safe command flow:
 
@@ -40,51 +36,31 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
-When `dependencies.md` or `load-order.md` exists, generated instructions also
-tell agents to inspect those regenerated architecture pages. Their `## Notes`
-sections are agent-owned: agents should document intentional import cycles,
-dynamic imports, side effects, load-order caveats, and notable dependency
-rationale discovered from the current change. Projects bootstrapped with
-`--skip-dependencies`, or older wikis without those architecture pages, are left
-untouched by this workflow.
+When `dependencies.md` or `load-order.md` exists, generated instructions also tell agents to inspect those regenerated architecture pages. Their `## Notes` sections are agent-owned: agents should document intentional import cycles, dynamic imports, side effects, load-order caveats, and notable dependency rationale discovered from the current change. Projects bootstrapped with `--skip-dependencies`, or older wikis without those architecture pages, are left untouched by this workflow.
 
-When `flows/` pages exist, generated instructions also tell agents to inspect
-the regenerated `## Data flow` sections. Agents should use boundary effects and
-static-analysis gaps as review inputs, then keep the human-authored
-`## Behavior` section aligned with observed side effects, outputs, and flow
-responsibilities.
+When `flows/` pages exist, generated instructions also tell agents to inspect the regenerated `## Data flow` sections. Agents should use boundary effects and static-analysis gaps as review inputs, then keep the human-authored `## Behavior` section aligned with observed side effects, outputs, and flow responsibilities.
 
-Generated Mermaid diagrams, generated tables, canonical links, headings, and
-filenames are CLI-owned structure. Agents should not edit generated diagrams by
-hand; they should maintain semantic sections such as descriptions,
-`## Behavior`, `## Notes`, and concise `log.md` summaries.
+Generated Mermaid diagrams, generated tables, canonical links, headings, and filenames are CLI-owned structure. Agents should not edit generated diagrams by hand; they should maintain semantic sections such as descriptions, `## Behavior`, `## Notes`, and concise `log.md` summaries.
 
-Lint reports import cycles, undeclared dependencies, and unused declared
-dependencies as warning diagnostics. Agents should review and document
-intentional findings, even though those warnings do not fail `lint --strict` by
-themselves.
+Lint reports import cycles, undeclared dependencies, and unused declared dependencies as warning diagnostics. Agents should review and document intentional findings, even though those warnings do not fail `lint --strict` by themselves.
 
-For TypeScript, Go, or Rust repositories, agents are also instructed to prepare
-helpers when extraction reports a missing prepared helper:
+For TypeScript, Go, or Rust repositories, agents are also instructed to prepare helpers when extraction reports a missing prepared helper:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
 ```
 
-If Go is installed but the default executable cannot run, set
-`LLM_WIKI_GO=/absolute/path/to/go` before running `prepare-extractors`.
+If Go is installed but the default executable cannot run, set `LLM_WIKI_GO=/absolute/path/to/go` before running `prepare-extractors`.
 
 ## Prompt Hooks
 
-For all agents, `install-hook` writes a post-commit hook that generates a prompt
-file:
+For all agents, `install-hook` writes a post-commit hook that generates a prompt file:
 
 ```bash
 llm-wiki install-hook --agent copilot
 ```
 
-After committing, review `.git/llm-wiki-prompt.txt` and paste it into the agent
-chat.
+After committing, review `.git/llm-wiki-prompt.txt` and paste it into the agent chat.
 
 You can generate the prompt manually:
 
@@ -118,14 +94,11 @@ llm-wiki install-hook --agent aider
 
 ## Safety Notes
 
-Manual trigger-agent sync grants substantial local authority to the external
-agent process. Treat it like any other automation that can edit files and run
-commands in your repository.
+Manual trigger-agent sync grants substantial local authority to the external agent process. Treat it like any other automation that can edit files and run commands in your repository.
 
 Do not use manual trigger-agent sync in untrusted repositories.
 
-`sync` also has built-in safety behavior that generated instructions expect
-agents to respect:
+`sync` also has built-in safety behavior that generated instructions expect agents to respect:
 
 - invalid manifest hashes are repaired without editing wiki pages;
 - broad source diffs stop before page writes unless `--force` is used;

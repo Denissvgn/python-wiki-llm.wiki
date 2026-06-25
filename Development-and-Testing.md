@@ -51,6 +51,21 @@ export/plugin tests, `compileall`, package build, broad `.venv/bin/pytest -q`,
 and `git diff --check`. Record any local blockers plainly in the matrix instead
 of implying skipped commands passed.
 
+## ctx Pilot Documentation Creation Tests
+
+The ctx pilot suite is opt-in because it uses a large external checkout and
+TypeScript/Rust helper toolchains.
+
+```bash
+export LLM_WIKI_CTX_PILOT_REPO=/tmp/ctx-pilot  # prepared outside this repo
+LLM_WIKI_CTX_PILOT_REPO=/tmp/ctx-pilot LLM_WIKI_CACHE_DIR=.git .venv/bin/pytest tests/test_ctx_pilot_documentation_creation.py -m ctx_pilot -q
+```
+
+The suite copies the checkout into a temp directory, generates `docs/llm_wiki`,
+runs strict lint/CI checks, sync no-churn and source-change checks, public-topic
+coverage checks, API/MCP/status checks, Obsidian export, and static-site
+export/check for plain, MkDocs, and Docusaurus mirrors.
+
 ## Build Package
 
 ```bash
