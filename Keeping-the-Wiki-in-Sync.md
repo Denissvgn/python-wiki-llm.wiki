@@ -82,11 +82,14 @@ llm-wiki sync --jobs auto --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
 llm-wiki sync --cache-dir .cache/llm-wiki
+llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki sync --no-preserve-semantic
 ```
 
 `--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh
 built-in language extraction. Plugin extractors stay sequential.
+Use `--allow-external-src` only for trusted source roots outside the current
+working directory; wiki writes remain constrained by `--wiki-dir`.
 
 ## Sync Safety
 

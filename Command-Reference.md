@@ -128,6 +128,7 @@ Incrementally update generated pages for changed source files.
 ```bash
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki sync --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
@@ -146,6 +147,9 @@ Important flags:
 - `--cache-stats`: print human-readable cache diagnostics after sync output.
 - `--cache-dir PATH`: read and write `llm-wiki-inventory-cache.json` under
   `PATH`.
+- `--allow-external-src`: allow `--src-dir` to point at a trusted source tree
+  outside the current working directory; `--wiki-dir` still uses the
+  project-root write guard.
 - `--force`: bypass only the large-diff safety stop.
 - `--no-preserve-semantic`: regenerate semantic descriptions from the current
   extractor output instead of preserving user-authored descriptions.

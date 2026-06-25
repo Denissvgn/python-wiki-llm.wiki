@@ -124,11 +124,12 @@ Use source-adapter mode when a caller wants generated code-wiki files under a co
 
 ```bash
 llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --format json --source-adapter
+llm-wiki sync --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --allow-external-src
 ```
 
 `--format json` writes progress to stderr and prints a machine-readable summary to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"` and includes source counts, Docker and workflow counts, cross-reference count, created/updated/skipped file lists, the generated wiki path, and the manifest path. The surface index is written as a wiki artifact, not embedded in the bootstrap summary.
 
-If `<repo>` is outside the current working directory, pass `--allow-external-src`; `--wiki-dir` still uses the normal project-root write guard.
+If `<repo>` is outside the current working directory, pass `--allow-external-src` to both `bootstrap` and follow-up `sync`; `--wiki-dir` still uses the normal project-root write guard.
 
 ## Skipping Workflow Pages
 
