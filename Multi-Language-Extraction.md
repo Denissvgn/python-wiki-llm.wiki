@@ -92,6 +92,12 @@ The prepared helper is compiled into the helper cache and reused by extraction
 commands. The build uses a helper-cache-local `GOCACHE` when the environment
 does not already define one.
 
+Dependency maps for Go projects use the module path from `go.mod` to resolve
+same-module imports such as `github.com/org/project/internal/pkg`. Standard
+library and external imports are not matched through local file stems, so a
+stdlib import such as `context` will not create a false edge to a local
+`context.go` file.
+
 Supported file extensions include:
 
 - `.go`
