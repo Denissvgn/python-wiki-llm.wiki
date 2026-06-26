@@ -29,13 +29,15 @@ is available. `--jobs` accepts a positive integer or `auto` and parallelizes
 fresh built-in extractor work plus plugin extractors whose manifests set
 `"parallel_safe": true`. Other plugin extractors remain sequential.
 
-The JSON format is unchanged by cache and jobs support. It is intended for CI
-parsing and exits `1` when validation issues exist.
+The JSON format is unchanged by cache and jobs support except for additive
+diagnostics. It is intended for CI parsing and exits `1` when validation issues
+exist.
 
 Dependency cycles, undeclared dependencies, and unused declared dependencies
-are warning diagnostics, not validation failures. Text and markdown reports
-include these diagnostics; JSON output remains issues-only for stable CI
-parsing.
+are warning diagnostics, not validation failures. Unsupported sources are info
+diagnostics when known source extensions lack an active extractor. Text,
+markdown, and JSON reports include diagnostics; diagnostic-only reports still
+exit `0`.
 
 ## Report Paths
 

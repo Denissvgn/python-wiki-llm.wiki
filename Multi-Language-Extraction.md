@@ -26,6 +26,18 @@ Each extractor contributes file entries with compatible fields for:
 
 Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory. Modern inventory generation builds one filtered source snapshot and reuses it for built-in language extraction, Docker/Compose discovery, package stamping, and cache decisions. Deep extract, bootstrap, and sync also reuse resolved call edges and data-flow analysis indexes across generated user flows within a run.
 
+## Unsupported Source Visibility
+
+The shared source snapshot also records known source extensions that do not have
+an active extractor. Haskell `.hs` and `.lhs` files are reported under
+`unsupported_sources` in extract/bootstrap JSON and as non-blocking diagnostics
+in lint and CI. These files are not added to the generated inventory, module
+pages, entity pages, or sync manifest until a real extractor handles them.
+
+If a plugin registers an extractor with the same language id, such as
+`"haskell"`, the advisory unsupported-source report is suppressed for that
+language and the plugin owns extraction behavior.
+
 ## Python
 
 Python extraction is always available because it uses the standard library.

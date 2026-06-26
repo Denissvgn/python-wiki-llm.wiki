@@ -119,7 +119,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Unsupported sources are known source extensions without an active extractor; for example, Haskell files appear as `{"haskell": {"count": 2, "paths": [...]}}` but are not added to `inventory` unless a Haskell extractor plugin is registered. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -254,8 +254,9 @@ the current working directory, absolute paths are allowed, and parent
 directories are created. Local metrics writes are best-effort and never change
 the validation exit code.
 
-Dependency diagnostics are included in text and markdown output while JSON
-output remains issues-only for compatibility with existing CI parsers.
+Dependency and unsupported-source diagnostics are included in text, markdown,
+and JSON output. Diagnostic-only reports still exit `0`, so coverage notices and
+dependency warnings do not fail CI by themselves.
 
 ## `install-hook`
 

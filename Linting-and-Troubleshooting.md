@@ -37,6 +37,11 @@ severity; they are visible in human output and profile JSON but do not make
 current analysis finds no source modules, lint reports a stale architecture
 page issue.
 
+Known but unsupported source files are diagnostics with info severity. For
+example, Haskell `.hs` and `.lhs` files are reported when no Haskell extractor
+plugin is registered. These notices mean the wiki is complete for active
+extractors only; they do not fail `lint`, `lint --strict`, or `ci-check`.
+
 Archived legacy pages under `legacy/` are ignored by lint.
 
 ## Profile and Cache Diagnostics
@@ -78,8 +83,9 @@ llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
 ```
 
-Diagnostic-only dependency warnings keep `ci-check` passing. Markdown and text
-reports include those warnings so CI artifacts still show dependency drift.
+Diagnostic-only dependency warnings and unsupported-source notices keep
+`ci-check` passing. Markdown, text, and JSON reports include diagnostics so CI
+artifacts still show dependency drift and extractor coverage gaps.
 
 See [[CI Checks and Metrics|CI-Checks-and-Metrics]].
 
