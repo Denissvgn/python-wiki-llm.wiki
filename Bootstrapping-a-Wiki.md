@@ -7,6 +7,7 @@
 ```bash
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/repo
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 ```
 
 By default, `bootstrap` uses full extraction and writes:
@@ -33,6 +34,9 @@ sections while omitting generated static data-flow heuristics. Use
 `--skip-flows` when the wiki should not contain user-flow pages at all.
 Use `--skip-dependencies` when the wiki should not contain dependency or
 load-order architecture pages.
+Go `_test.go` files are excluded by default. Use `--include-tests go` when
+behavior-spec or integration-test modules should appear in generated module
+pages and the sync manifest.
 
 For the built-in CLI, user-flow pages are generated for top-level commands from
 the CLI dispatch table, such as `cli-bootstrap`, `cli-sync`, and `cli-site`.

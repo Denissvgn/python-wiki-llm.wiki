@@ -38,6 +38,7 @@ llm-wiki bootstrap --skip-workflows
 llm-wiki bootstrap --skip-flows
 llm-wiki bootstrap --skip-data-flow
 llm-wiki bootstrap --skip-dependencies
+llm-wiki bootstrap --include-tests go
 llm-wiki bootstrap --format json --source-adapter
 llm-wiki bootstrap --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 ```
@@ -52,6 +53,7 @@ Important flags:
 - `--skip-flows`: skip user-flow pages.
 - `--skip-data-flow`: keep user-flow pages but omit the generated `## Data flow` section.
 - `--skip-dependencies`: skip `dependencies.md` and `load-order.md` architecture pages.
+- `--include-tests go`: include Go `_test.go` files in extraction and generated module pages.
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
@@ -89,7 +91,7 @@ extraction hot path.
 ```bash
 llm-wiki prepare-extractors --src-dir .
 llm-wiki prepare-extractors --language typescript --language go
-llm-wiki prepare-extractors --cache-dir .cache/llm-wiki
+llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 ```
 
 When `--language` is omitted, the command prepares only helpers needed by the
@@ -102,6 +104,15 @@ current source tree. The helper cache root is resolved in this order:
 If no cache location can be found, preparation fails with a clear message.
 Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
 do not run `npm install`, `go build`, or `cargo build`.
+Pass the same base directory to consuming commands with `--helper-cache-dir`:
+
+```bash
+llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
+```
+
+For inventory-producing commands, `--cache-dir` controls only
+`llm-wiki-inventory-cache.json`; `--helper-cache-dir` controls prepared Go/Rust
+helper lookup.
 
 ## `extract`
 
@@ -115,11 +126,12 @@ llm-wiki extract --src-dir . --paths src/example.py
 llm-wiki extract --src-dir . --deep
 llm-wiki extract --src-dir . --package my_package
 llm-wiki extract --src-dir . --include-empty
+llm-wiki extract --src-dir . --include-tests go
 llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Unsupported sources are known source extensions without an active extractor; for example, Haskell files appear as `{"haskell": {"count": 2, "paths": [...]}}` but are not added to `inventory` unless a Haskell extractor plugin is registered. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. Unsupported sources are known source extensions without an active extractor; for example, Haskell files appear as `{"haskell": {"count": 2, "paths": [...]}}` but are not added to `inventory` unless a Haskell extractor plugin is registered. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -132,6 +144,8 @@ llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-
 llm-wiki sync --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
+llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
+llm-wiki sync --include-tests go
 llm-wiki sync --force
 llm-wiki sync --no-preserve-semantic
 ```
@@ -147,6 +161,9 @@ Important flags:
 - `--cache-stats`: print human-readable cache diagnostics after sync output.
 - `--cache-dir PATH`: read and write `llm-wiki-inventory-cache.json` under
   `PATH`.
+- `--helper-cache-dir PATH`: use prepared Go/Rust extractor helpers from
+  `PATH` instead of deriving helper lookup from the inventory cache location.
+- `--include-tests go`: include Go `_test.go` files in the synced inventory.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree
   outside the current working directory; `--wiki-dir` still uses the
   project-root write guard.
@@ -221,6 +238,10 @@ Important flags:
   `cache` object when combined with `--profile`.
 - `--no-cache`, `--rebuild-cache`, `--cache-dir PATH`: control the persistent
   inventory cache.
+- `--helper-cache-dir PATH`: use prepared Go/Rust extractor helpers from a
+  separate cache directory.
+- `--include-tests go`: lint against an inventory that includes Go `_test.go`
+  files.
 
 With `--profile`, stdout stays valid JSON even when a source extractor fails;
 the failure is reported as an `extractor_failure` issue and the process exits
@@ -243,6 +264,8 @@ Run strict validation and write a CI report.
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --format json --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown
 llm-wiki ci-check --report ../artifacts/llm-wiki-report.md

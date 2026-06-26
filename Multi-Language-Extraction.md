@@ -63,6 +63,7 @@ explicitly:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
+llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 ```
 
 When `--language` is omitted, the command prepares only languages present in
@@ -80,6 +81,14 @@ dependencies, compile Go helpers, or build Rust helpers during lint, CI, sync,
 bootstrap, migrate, or extract runs. If matching source files exist and a
 helper is missing, extraction fails with guidance to run
 `llm-wiki prepare-extractors`.
+
+When inventory cache and helper cache should live separately, prepare helpers
+in one directory and pass that directory to consuming commands:
+
+```bash
+llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
+llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
+```
 
 ## TypeScript and TSX
 
@@ -103,6 +112,11 @@ the underlying stderr so the installation can be fixed.
 The prepared helper is compiled into the helper cache and reused by extraction
 commands. The build uses a helper-cache-local `GOCACHE` when the environment
 does not already define one.
+
+Go `_test.go` files are excluded by default so generated docs focus on
+production source. Pass `--include-tests go` to `extract`, `bootstrap`, `sync`,
+`lint`, or `ci-check` when behavior-spec or integration-test files should be
+part of the inventory and generated module pages.
 
 Dependency maps for Go projects use the module path from `go.mod` to resolve
 same-module imports such as `github.com/org/project/internal/pkg`. Standard

@@ -5,6 +5,7 @@
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --include-tests go
 ```
 
 It exits `0` when the wiki is healthy and `1` when issues are found.
@@ -65,11 +66,17 @@ available. Cache controls:
 llm-wiki lint --cache-stats
 llm-wiki lint --rebuild-cache
 llm-wiki lint --no-cache
-llm-wiki lint --cache-dir .cache/llm-wiki
+llm-wiki lint --cache-dir .cache/llm-wiki-inventory
+llm-wiki lint --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
+llm-wiki lint --include-tests go
 ```
 
 Use `--jobs auto` or a positive integer to run fresh built-in extractor work in
 parallel. Cached entries and plugin extractors remain deterministic.
+`--helper-cache-dir` points Go/Rust extraction at prepared helpers; it is
+separate from the inventory cache controlled by `--cache-dir`.
+Use `--include-tests go` when the wiki intentionally documents Go `_test.go`
+files; otherwise lint uses the default production-source inventory.
 
 ## CI Reports
 
@@ -78,6 +85,7 @@ Use `ci-check` when CI needs a strict report artifact:
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json

@@ -8,6 +8,7 @@ event when possible, and exits nonzero when validation fails.
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
@@ -28,6 +29,8 @@ Strict validation includes:
 is available. `--jobs` accepts a positive integer or `auto` and parallelizes
 fresh built-in extractor work plus plugin extractors whose manifests set
 `"parallel_safe": true`. Other plugin extractors remain sequential.
+Use `--include-tests go` when CI validates a wiki that intentionally includes
+Go `_test.go` files. Without it, CI uses the default production Go inventory.
 
 The JSON format is unchanged by cache and jobs support except for additive
 diagnostics. It is intended for CI parsing and exits `1` when validation issues

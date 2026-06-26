@@ -81,10 +81,19 @@ new or changed files are extracted before the manifest is updated.
 llm-wiki sync --jobs auto --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
-llm-wiki sync --cache-dir .cache/llm-wiki
+llm-wiki sync --cache-dir .cache/llm-wiki-inventory
+llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
+llm-wiki sync --include-tests go
 llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki sync --no-preserve-semantic
 ```
+
+`--cache-dir` controls only `llm-wiki-inventory-cache.json`. Use
+`--helper-cache-dir` when Go/Rust helpers were prepared in a separate cache with
+`llm-wiki prepare-extractors --cache-dir`.
+`--include-tests go` opts Go `_test.go` files into the inventory, generated
+module pages, and sync manifest. Omit it to keep the default production-source
+inventory.
 
 `--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh
 built-in language extraction. Plugin extractors stay sequential.
