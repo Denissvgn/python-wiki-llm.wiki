@@ -41,10 +41,11 @@ For monorepos, Python `requirements*.txt` manifests are scoped to their
 directory subtree, while Go `// indirect` requirements are treated as
 transitive dependencies rather than unused direct imports.
 
-Known but unsupported source files are diagnostics with info severity. For
-example, Haskell `.hs` and `.lhs` files are reported when no Haskell extractor
-plugin is registered. These notices mean the wiki is complete for active
-extractors only; they do not fail `lint`, `lint --strict`, or `ci-check`.
+Known but unsupported source files are diagnostics with info severity. These
+notices mean the wiki is complete for active extractors only; they do not fail
+`lint`, `lint --strict`, or `ci-check`. Haskell `.hs` and `.lhs` files are now
+registered as built-in source files and route through the Haskell extractor
+guard until helper/parser support lands.
 
 Archived legacy pages under `legacy/` are ignored by lint.
 
@@ -145,7 +146,9 @@ LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
 
 Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
 npm dependencies or build Go/Rust helpers. They require prepared helpers when
-matching TypeScript, Go, or Rust files exist.
+matching TypeScript, Go, or Rust files exist. Haskell helper preparation is
+pending a later helper/parser milestone; until then, matching Haskell files
+report pending helper support through the built-in extractor guard.
 
 ### Sync stopped on a large diff
 

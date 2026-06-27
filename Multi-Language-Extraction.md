@@ -10,6 +10,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
+| Haskell | Built-in extractor registration guard | Helper/parser support pending |
 
 Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
 
@@ -28,15 +29,15 @@ Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` c
 
 ## Unsupported Source Visibility
 
-The shared source snapshot also records known source extensions that do not have
-an active extractor. Haskell `.hs` and `.lhs` files are reported under
-`unsupported_sources` in extract/bootstrap JSON and as non-blocking diagnostics
-in lint and CI. These files are not added to the generated inventory, module
-pages, entity pages, or sync manifest until a real extractor handles them.
+The shared source snapshot also records known source extensions that do not
+have an active extractor. Those files appear under `unsupported_sources` in
+extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
 
-If a plugin registers an extractor with the same language id, such as
-`"haskell"`, the advisory unsupported-source report is suppressed for that
-language and the plugin owns extraction behavior.
+Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
+no longer appear under `unsupported_sources`. Until the Haskell helper/parser
+milestone lands, they route through the built-in Haskell extractor guard and
+report pending helper support instead of producing generated module or entity
+pages.
 
 ## Python
 

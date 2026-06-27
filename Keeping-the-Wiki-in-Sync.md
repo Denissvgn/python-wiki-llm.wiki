@@ -99,9 +99,10 @@ inventory.
 built-in language extraction. Plugin extractors stay sequential.
 Use `--allow-external-src` only for trusted source roots outside the current
 working directory; wiki writes remain constrained by `--wiki-dir`.
-Sync also reports known unsupported sources, such as Haskell files without an
-active Haskell extractor plugin, even when the supported-language wiki is up to
-date.
+Sync also reports known unsupported sources when a visible source extension has
+no active extractor, even when the supported-language wiki is up to date.
+Haskell `.hs` and `.lhs` files are now registered as built-in source files and
+route through the Haskell extractor guard until helper/parser support lands.
 
 ## Sync Safety
 
