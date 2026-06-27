@@ -151,6 +151,10 @@ into the helper cache. The helper parses `.hs` and `.lhs` source syntax without
 typechecking the target project, resolving Cabal/Stack/Nix dependencies, or
 starting Haskell Language Server. Normal extraction invokes the prepared helper
 and reports a clear Haskell preparation message when the helper is missing.
+Generated Haskell module pages display declared module names, import
+qualification and aliases, top-level signatures and values, and
+type-oriented declarations such as data, newtype, type alias, type class,
+and instance entries.
 
 Supported file extensions include:
 
