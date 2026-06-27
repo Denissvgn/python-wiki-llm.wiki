@@ -44,8 +44,10 @@ transitive dependencies rather than unused direct imports.
 Known but unsupported source files are diagnostics with info severity. These
 notices mean the wiki is complete for active extractors only; they do not fail
 `lint`, `lint --strict`, or `ci-check`. Haskell `.hs` and `.lhs` files are now
-registered as built-in source files and route through the Haskell extractor
-guard until helper/parser support lands.
+registered as built-in source files, and the prepared helper can emit
+syntax-only inventory for direct helper runs. Normal lint and CI still route
+Haskell files through the extractor guard until Python wrapper integration
+lands.
 
 Archived legacy pages under `legacy/` are ignored by lint.
 
@@ -154,9 +156,10 @@ LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskel
 
 Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
 npm dependencies or build Go/Rust/Haskell helpers. They require prepared helpers
-when matching TypeScript, Go, Rust, or Haskell files exist. Until Haskell parser
-support lands, matching Haskell files still report pending parser support
-through the built-in extractor guard.
+when matching TypeScript, Go, Rust, or Haskell files exist. The prepared
+Haskell helper can emit syntax-only inventory for direct helper runs, but
+matching Haskell files still report pending wrapper support through the built-in
+extractor guard until Python wrapper integration lands.
 
 ### Sync stopped on a large diff
 

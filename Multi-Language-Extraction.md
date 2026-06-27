@@ -10,7 +10,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
-| Haskell | Built-in extractor registration guard with helper scaffold | Prepared helper binary; parser support pending |
+| Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary; Python wrapper integration pending |
 
 Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
 
@@ -34,10 +34,10 @@ have an active extractor. Those files appear under `unsupported_sources` in
 extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
 
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
-no longer appear under `unsupported_sources`. Until the Haskell helper/parser
-milestone lands, they route through the built-in Haskell extractor guard and
-report pending parser support instead of producing generated module or entity
-pages.
+no longer appear under `unsupported_sources`. The prepared Haskell helper can
+emit syntax-only inventory for direct helper runs, but normal CLI extraction
+still routes Haskell files through the built-in extractor guard until Python
+wrapper integration lands.
 
 ## Python
 
@@ -145,10 +145,12 @@ from `PATH`. Set `LLM_WIKI_GHC=/path/to/ghc` to select a specific binary when
 the default executable is a wrapper, a broken installation, or the wrong
 version.
 
-`prepare-extractors --language haskell` builds the packaged helper scaffold into
-the helper cache. Haskell syntax inventory parsing remains pending the
-helper/parser milestone, so normal extraction still reports pending parser
-support through the built-in Haskell extractor guard.
+`prepare-extractors --language haskell` builds the packaged syntax-only helper
+into the helper cache. The helper parses `.hs` and `.lhs` source syntax without
+typechecking the target project, resolving Cabal/Stack/Nix dependencies, or
+starting Haskell Language Server. Normal extraction still reports pending
+wrapper support through the built-in Haskell extractor guard until Python
+wrapper integration lands.
 
 Supported file extensions include:
 
