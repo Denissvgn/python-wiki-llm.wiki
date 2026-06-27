@@ -41,6 +41,9 @@ are warning diagnostics, not validation failures. Unsupported sources are info
 diagnostics when known source extensions lack an active extractor. Text,
 markdown, and JSON reports include diagnostics; diagnostic-only reports still
 exit `0`.
+Python monorepos may use nested `requirements*.txt` manifests; those manifests
+apply to files under their directory. Go `// indirect` requirements are
+transitive dependencies and are not reported as unused direct imports.
 
 ## Report Paths
 

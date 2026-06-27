@@ -37,6 +37,9 @@ severity; they are visible in human output and profile JSON but do not make
 `lint` or `ci-check` fail by themselves. If one of those pages exists but the
 current analysis finds no source modules, lint reports a stale architecture
 page issue.
+For monorepos, Python `requirements*.txt` manifests are scoped to their
+directory subtree, while Go `// indirect` requirements are treated as
+transitive dependencies rather than unused direct imports.
 
 Known but unsupported source files are diagnostics with info severity. For
 example, Haskell `.hs` and `.lhs` files are reported when no Haskell extractor
