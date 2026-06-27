@@ -77,7 +77,7 @@ llm-wiki lint --include-tests go
 
 Use `--jobs auto` or a positive integer to run fresh built-in extractor work in
 parallel. Cached entries and plugin extractors remain deterministic.
-`--helper-cache-dir` points Go/Rust extraction at prepared helpers; it is
+`--helper-cache-dir` points Go/Rust/Haskell extraction at prepared helpers; it is
 separate from the inventory cache controlled by `--cache-dir`.
 Use `--include-tests go` when the wiki intentionally documents Go `_test.go`
 files; otherwise lint uses the default production-source inventory.
@@ -132,6 +132,7 @@ Examples:
 - Node.js and npm for TypeScript.
 - Go for Go projects.
 - Cargo/Rust for Rust projects.
+- GHC for Haskell projects.
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -144,11 +145,18 @@ the intended binary:
 LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
 ```
 
+If GHC is installed but the default executable cannot run, set `LLM_WIKI_GHC`
+to the intended binary:
+
+```bash
+LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
+```
+
 Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
-npm dependencies or build Go/Rust helpers. They require prepared helpers when
-matching TypeScript, Go, or Rust files exist. Haskell helper preparation is
-pending a later helper/parser milestone; until then, matching Haskell files
-report pending helper support through the built-in extractor guard.
+npm dependencies or build Go/Rust/Haskell helpers. They require prepared helpers
+when matching TypeScript, Go, Rust, or Haskell files exist. Until Haskell parser
+support lands, matching Haskell files still report pending parser support
+through the built-in extractor guard.
 
 ### Sync stopped on a large diff
 

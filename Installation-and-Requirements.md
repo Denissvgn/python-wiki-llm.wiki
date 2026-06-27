@@ -61,10 +61,11 @@ Optional package extras are declared for language groups, but non-Python extract
 | TypeScript/TSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
 | Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
 | Rust | Cargo/Rust toolchain | Required by `prepare-extractors` for the Rust helper. |
+| Haskell | GHC | Required by `prepare-extractors` for the Haskell helper; `LLM_WIKI_GHC` can select the binary. |
 | MCP server | Python MCP SDK | Installed with `agent-wiki-cli[mcp]`. |
 
-If a target repository contains TypeScript, Go, or Rust files, prepare helper
-extractors before running full wiki generation or validation:
+If a target repository contains TypeScript, Go, Rust, or Haskell files, prepare
+helper extractors before running full wiki generation or validation:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -86,6 +87,12 @@ environment, set:
 
 ```bash
 LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
+```
+
+If GHC is installed in a nonstandard location, set:
+
+```bash
+LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
 ```
 
 ## Git Requirement

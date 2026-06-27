@@ -89,8 +89,8 @@ llm-wiki sync --no-preserve-semantic
 ```
 
 `--cache-dir` controls only `llm-wiki-inventory-cache.json`. Use
-`--helper-cache-dir` when Go/Rust helpers were prepared in a separate cache with
-`llm-wiki prepare-extractors --cache-dir`.
+`--helper-cache-dir` when Go/Rust/Haskell helpers were prepared in a separate
+cache with `llm-wiki prepare-extractors --cache-dir`.
 `--include-tests go` opts Go `_test.go` files into the inventory, generated
 module pages, and sync manifest. Omit it to keep the default production-source
 inventory.

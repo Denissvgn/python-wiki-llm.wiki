@@ -78,7 +78,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
   and CI validation.
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper
-  resolution for TypeScript, Go, and Rust extraction.
+  resolution for TypeScript, Go, Rust, and Haskell extraction.
 - `lockfile.py`: cross-platform sync lock.
 - `circuit_breaker.py`: manual trigger-agent failure breaker.
 - `paths.py`: source path normalization and shell quoting.
@@ -125,7 +125,7 @@ Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
 API for compatibility. Persistent inventory caching applies to built-in
 extractor output only; plugin extractors run fresh.
 
-TypeScript, Go, and Rust helpers are prepared by `prepare-extractors`. Normal
+TypeScript, Go, Rust, and Haskell helpers are prepared by `prepare-extractors`. Normal
 lint, CI, sync, bootstrap, migrate, and extract paths use prepared helper
 assets only and do not run package installs or helper builds.
 

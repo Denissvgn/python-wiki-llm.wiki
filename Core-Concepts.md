@@ -56,9 +56,9 @@ the repository. `lint`, `sync`, and `ci-check` use a persistent deep-inventory
 cache by default when a Git directory is available. The cache reuses unchanged
 built-in extractor results, while changed files are still hashed and extracted.
 
-TypeScript, Go, and Rust extraction uses prepared helper assets. Prepare them
-explicitly before full validation or generation in projects that use those
-languages:
+TypeScript, Go, Rust, and Haskell extraction uses prepared helper assets.
+Prepare them explicitly before full validation or generation in projects that
+use those languages:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .

@@ -10,7 +10,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
-| Haskell | Built-in extractor registration guard | Helper/parser support pending |
+| Haskell | Built-in extractor registration guard with helper scaffold | Prepared helper binary; parser support pending |
 
 Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
 
@@ -36,7 +36,7 @@ extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
 no longer appear under `unsupported_sources`. Until the Haskell helper/parser
 milestone lands, they route through the built-in Haskell extractor guard and
-report pending helper support instead of producing generated module or entity
+report pending parser support instead of producing generated module or entity
 pages.
 
 ## Python
@@ -59,8 +59,8 @@ Deep extraction includes:
 
 ## Prepared Helper Extractors
 
-TypeScript, Go, and Rust extraction use helper assets that must be prepared
-explicitly:
+TypeScript, Go, Rust, and Haskell extraction use helper assets that must be
+prepared explicitly:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -69,7 +69,7 @@ llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 
 When `--language` is omitted, the command prepares only languages present in
 the current source tree. Repeat `--language typescript`, `--language go`, or
-`--language rust` to force a specific helper.
+`--language rust`, or `--language haskell` to force a specific helper.
 
 Helper cache location is resolved in this order:
 
@@ -78,8 +78,8 @@ Helper cache location is resolved in this order:
 3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
 
 Normal extraction commands use prepared helpers only. They do not install npm
-dependencies, compile Go helpers, or build Rust helpers during lint, CI, sync,
-bootstrap, migrate, or extract runs. If matching source files exist and a
+dependencies, compile Go helpers, build Rust helpers, or run GHC during lint,
+CI, sync, bootstrap, migrate, or extract runs. If matching source files exist and a
 helper is missing, extraction fails with guidance to run
 `llm-wiki prepare-extractors`.
 
@@ -137,6 +137,23 @@ Rust helper into the helper cache using the packaged `Cargo.lock`.
 Supported file extensions include:
 
 - `.rs`
+
+## Haskell
+
+Haskell preparation requires a runnable GHC. By default, the CLI resolves `ghc`
+from `PATH`. Set `LLM_WIKI_GHC=/path/to/ghc` to select a specific binary when
+the default executable is a wrapper, a broken installation, or the wrong
+version.
+
+`prepare-extractors --language haskell` builds the packaged helper scaffold into
+the helper cache. Haskell syntax inventory parsing remains pending the
+helper/parser milestone, so normal extraction still reports pending parser
+support through the built-in Haskell extractor guard.
+
+Supported file extensions include:
+
+- `.hs`
+- `.lhs`
 
 ## Excluded Paths
 

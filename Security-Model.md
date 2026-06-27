@@ -11,7 +11,7 @@ The security policy identifies these high-risk areas:
 - Manual CLI-agent execution through `trigger-agent`.
 - Prompt files generated from git diffs and source inventory.
 - Path handling for `--src-dir`, `--wiki-dir`, and generated page links.
-- Subprocess execution for TypeScript, Go, and Rust extractors.
+- Subprocess execution for TypeScript, Go, Rust, and Haskell extractors.
 - Local plugin entry points and lint rules.
 - Local MCP HTTP exposure.
 - Preservation and migration of existing wiki content.
@@ -78,17 +78,19 @@ This reduces accidental writes outside the repository, but it is not a sandbox f
 
 ## Subprocess Extractors
 
-TypeScript, Go, and Rust support uses bundled subprocess extractors and external toolchains.
+TypeScript, Go, Rust, and Haskell support uses bundled subprocess extractors and external toolchains.
 
 Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
 
 Helper installation and compilation happen only during explicit
 `llm-wiki prepare-extractors` runs. Normal lint, CI, sync, bootstrap, migrate,
 and extract commands use already-prepared helper assets and do not run
-`npm install`, `go build`, or `cargo build`.
+`npm install`, `go build`, `cargo build`, or `ghc`.
 
 If the default Go executable is not the intended binary, set `LLM_WIKI_GO` to an
 absolute path before preparing helpers.
+If the default GHC executable is not the intended binary, set `LLM_WIKI_GHC` to
+an absolute path before preparing Haskell helpers.
 
 Local metrics writes are best-effort. Failure to write
 `.git/llm-wiki-metrics.jsonl` does not change validation results or exit codes.

@@ -33,7 +33,7 @@ Choose the agent you actually use:
 
 ## 3. Bootstrap the Wiki
 
-If the project contains TypeScript, Go, or Rust sources, prepare helper
+If the project contains TypeScript, Go, Rust, or Haskell sources, prepare helper
 extractors first:
 
 ```bash

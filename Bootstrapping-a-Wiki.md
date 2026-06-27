@@ -74,15 +74,21 @@ If the Go executable needs to be selected explicitly, set `LLM_WIKI_GO`:
 LLM_WIKI_GO=/absolute/path/to/go llm-wiki prepare-extractors --language go
 ```
 
+If GHC needs to be selected explicitly, set `LLM_WIKI_GHC`:
+
+```bash
+LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
+```
+
 Check what extraction sees:
 
 ```bash
 llm-wiki extract --src-dir . --summary
 ```
 
-`bootstrap` does not install npm dependencies or build Go/Rust helpers itself.
-If matching TypeScript, Go, or Rust files exist and the helper is missing,
-extraction fails with guidance to run `prepare-extractors`.
+`bootstrap` does not install npm dependencies or build Go/Rust/Haskell helpers
+itself. If matching TypeScript, Go, Rust, or Haskell files exist and the helper
+is missing, extraction fails with guidance to run `prepare-extractors`.
 
 ## Full vs Shallow
 
