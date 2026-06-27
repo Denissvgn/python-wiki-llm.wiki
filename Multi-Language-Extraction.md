@@ -147,12 +147,13 @@ the default executable is a wrapper, a broken installation, or the wrong
 version.
 
 `prepare-extractors --language haskell` builds the packaged syntax-only helper
-into the helper cache. The helper parses `.hs` and `.lhs` source syntax without
-typechecking the target project, resolving Cabal/Stack/Nix dependencies, or
-starting Haskell Language Server. Normal extraction invokes the prepared helper
-and reports a clear Haskell preparation message when the helper is missing.
-Generated Haskell module pages display declared module names, import
-qualification and aliases, top-level signatures and values, and
+into the helper cache. The helper emits syntax-only Haskell inventory without
+typechecking the target project and does not start Haskell Language Server.
+Cabal, Stack, and Nix dependency reconciliation are future Haskell features
+rather than first-milestone requirements. Normal extraction invokes the
+prepared helper and reports a clear Haskell preparation message when the helper
+is missing. Generated Haskell module pages display declared module names,
+import qualification and aliases, top-level signatures and values, and
 type-oriented declarations such as data, newtype, type alias, type class,
 and instance entries.
 

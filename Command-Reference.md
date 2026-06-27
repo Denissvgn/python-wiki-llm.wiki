@@ -93,7 +93,8 @@ extraction hot path.
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
-llm-wiki prepare-extractors --language typescript --language go --language haskell
+llm-wiki prepare-extractors --language typescript --language go --language rust
+llm-wiki prepare-extractors --language haskell
 llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 ```
 
@@ -106,7 +107,10 @@ current source tree. The helper cache root is resolved in this order:
 
 If no cache location can be found, preparation fails with a clear message.
 Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
-do not run `npm install`, `go build`, `cargo build`, or `ghc`.
+do not run `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language
+Server. The Haskell helper emits syntax-only inventory without typechecking the
+target project. Cabal, Stack, and Nix dependency reconciliation are future
+Haskell features rather than first-milestone requirements.
 Pass the same base directory to consuming commands with `--helper-cache-dir`:
 
 ```bash

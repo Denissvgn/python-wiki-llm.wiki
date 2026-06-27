@@ -85,7 +85,10 @@ Install those toolchains from trusted sources. Do not run extraction against unt
 Helper installation and compilation happen only during explicit
 `llm-wiki prepare-extractors` runs. Normal lint, CI, sync, bootstrap, migrate,
 and extract commands use already-prepared helper assets and do not run
-`npm install`, `go build`, `cargo build`, or `ghc`.
+`npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language Server.
+The Haskell helper emits syntax-only inventory without typechecking the target
+project. Cabal, Stack, and Nix dependency reconciliation are future Haskell
+features rather than first-milestone requirements.
 
 If the default Go executable is not the intended binary, set `LLM_WIKI_GO` to an
 absolute path before preparing helpers.

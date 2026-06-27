@@ -116,6 +116,7 @@ Extractors are registered by language:
 - TypeScript: `llm_wiki_cli.extractors.ts_extractor:TypeScriptExtractor`
 - Go: `llm_wiki_cli.extractors.go_extractor:GoExtractor`
 - Rust: `llm_wiki_cli.extractors.rust_extractor:RustExtractor`
+- Haskell: `llm_wiki_cli.extractors.haskell_extractor:HaskellExtractor`
 
 `extract_cmd.get_inventory_result()` loads built-in and installed plugin
 extractors and aggregates their results.
@@ -125,9 +126,12 @@ Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
 API for compatibility. Persistent inventory caching applies to built-in
 extractor output only; plugin extractors run fresh.
 
-TypeScript, Go, Rust, and Haskell helpers are prepared by `prepare-extractors`. Normal
-lint, CI, sync, bootstrap, migrate, and extract paths use prepared helper
-assets only and do not run package installs or helper builds.
+TypeScript, Go, Rust, and Haskell helpers are prepared by `prepare-extractors`.
+Normal lint, CI, sync, bootstrap, migrate, and extract paths use prepared
+helper assets only and do not run package installs, helper builds, `ghc`, or
+Haskell Language Server. The Haskell helper emits syntax-only inventory without
+typechecking the target project; Cabal, Stack, and Nix dependency reconciliation
+are future Haskell features rather than first-milestone requirements.
 
 ## Source Adapter API
 

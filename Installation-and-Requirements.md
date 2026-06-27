@@ -69,12 +69,16 @@ helper extractors before running full wiki generation or validation:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
+llm-wiki prepare-extractors --language haskell
 ```
 
 Normal extraction commands use prepared helpers only. They do not run package
 installs or helper builds during `lint`, `ci-check`, `sync`, `bootstrap`,
 `migrate`, or `extract`. If a required helper is missing, extraction fails with
-an actionable message.
+an actionable message. The Haskell helper emits syntax-only inventory without
+typechecking the target project and does not start Haskell Language Server.
+Cabal, Stack, and Nix dependency reconciliation are future Haskell features
+rather than first-milestone requirements.
 
 Helper cache location is resolved in this order:
 
