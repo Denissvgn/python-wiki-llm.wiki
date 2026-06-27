@@ -266,6 +266,7 @@ llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
+llm-wiki ci-check --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki ci-check --format json --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown
 llm-wiki ci-check --report ../artifacts/llm-wiki-report.md
@@ -276,6 +277,9 @@ available. `--report` is an explicit output path: relative paths resolve from
 the current working directory, absolute paths are allowed, and parent
 directories are created. Local metrics writes are best-effort and never change
 the validation exit code.
+For trusted source roots outside the runner workspace, pass
+`--allow-external-src`; `--wiki-dir` remains constrained to the current project
+root.
 
 Dependency and unsupported-source diagnostics are included in text, markdown,
 and JSON output. Diagnostic-only reports still exit `0`, so coverage notices and
