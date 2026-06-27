@@ -39,6 +39,7 @@ llm-wiki bootstrap --skip-flows
 llm-wiki bootstrap --skip-data-flow
 llm-wiki bootstrap --skip-dependencies
 llm-wiki bootstrap --include-tests go
+llm-wiki bootstrap --helper-cache-dir .cache/llm-wiki-helpers
 llm-wiki bootstrap --format json --source-adapter
 llm-wiki bootstrap --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 ```
@@ -54,6 +55,7 @@ Important flags:
 - `--skip-data-flow`: keep user-flow pages but omit the generated `## Data flow` section.
 - `--skip-dependencies`: skip `dependencies.md` and `load-order.md` architecture pages.
 - `--include-tests go`: include Go `_test.go` files in extraction and generated module pages.
+- `--helper-cache-dir PATH`: use prepared Go/Rust/Haskell extractor helpers from `PATH`.
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.

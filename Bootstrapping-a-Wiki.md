@@ -8,6 +8,7 @@
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/repo
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --include-tests go
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
 ```
 
 By default, `bootstrap` uses full extraction and writes:
@@ -89,6 +90,8 @@ llm-wiki extract --src-dir . --summary
 `bootstrap` does not install npm dependencies or build Go/Rust/Haskell helpers
 itself. If matching TypeScript, Go, Rust, or Haskell files exist and the helper
 is missing, extraction fails with guidance to run `prepare-extractors`.
+When helpers were prepared with `llm-wiki prepare-extractors --cache-dir PATH`,
+pass the same base directory to bootstrap with `--helper-cache-dir PATH`.
 
 ## Full vs Shallow
 
