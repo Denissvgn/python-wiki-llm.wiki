@@ -110,7 +110,10 @@ Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
 do not run `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language
 Server. The Haskell helper emits syntax-only inventory without typechecking the
 target project. Cabal, Stack, and Nix dependency reconciliation are future
-Haskell features rather than first-milestone requirements.
+Haskell features rather than first-milestone requirements. GHC 9.6.x is the
+supported Haskell helper toolchain for this release; newer GHC 9.x releases are
+best-effort, and older or malformed GHC version output fails during helper
+preparation.
 Pass the same base directory to consuming commands with `--helper-cache-dir`:
 
 ```bash

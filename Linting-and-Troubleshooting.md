@@ -160,7 +160,9 @@ Haskell helper emits syntax-only inventory without typechecking the target
 project and does not start Haskell Language Server; if it is missing, commands
 report the Haskell preparation command. Cabal, Stack, and Nix dependency
 reconciliation are future Haskell features rather than first-milestone
-requirements.
+requirements. GHC 9.6.x is the supported Haskell helper toolchain for this
+release; newer GHC 9.x releases are best-effort, and older or malformed GHC
+version output fails during helper preparation.
 
 ### Sync stopped on a large diff
 

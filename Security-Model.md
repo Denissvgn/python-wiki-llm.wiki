@@ -88,7 +88,10 @@ and extract commands use already-prepared helper assets and do not run
 `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language Server.
 The Haskell helper emits syntax-only inventory without typechecking the target
 project. Cabal, Stack, and Nix dependency reconciliation are future Haskell
-features rather than first-milestone requirements.
+features rather than first-milestone requirements. GHC 9.6.x is the supported
+Haskell helper toolchain for this release; newer GHC 9.x releases are
+best-effort, and older or malformed GHC version output fails during helper
+preparation.
 
 If the default Go executable is not the intended binary, set `LLM_WIKI_GO` to an
 absolute path before preparing helpers.

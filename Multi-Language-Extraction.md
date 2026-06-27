@@ -144,7 +144,9 @@ Supported file extensions include:
 Haskell preparation requires a runnable GHC. By default, the CLI resolves `ghc`
 from `PATH`. Set `LLM_WIKI_GHC=/path/to/ghc` to select a specific binary when
 the default executable is a wrapper, a broken installation, or the wrong
-version.
+version. GHC 9.6.x is the supported Haskell helper toolchain for this release.
+Newer GHC 9.x releases are best-effort, and helper preparation fails clearly
+for malformed or older GHC version output.
 
 `prepare-extractors --language haskell` builds the packaged syntax-only helper
 into the helper cache. The helper emits syntax-only Haskell inventory without

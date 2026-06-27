@@ -61,7 +61,7 @@ Optional package extras are declared for language groups, but non-Python extract
 | TypeScript/TSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
 | Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
 | Rust | Cargo/Rust toolchain | Required by `prepare-extractors` for the Rust helper. |
-| Haskell | GHC | Required by `prepare-extractors` for the Haskell helper; `LLM_WIKI_GHC` can select the binary. |
+| Haskell | GHC 9.6.x | Required by `prepare-extractors` for the Haskell helper; `LLM_WIKI_GHC` can select the binary. Newer GHC 9.x releases are best-effort. |
 | MCP server | Python MCP SDK | Installed with `agent-wiki-cli[mcp]`. |
 
 If a target repository contains TypeScript, Go, Rust, or Haskell files, prepare
@@ -78,7 +78,9 @@ installs or helper builds during `lint`, `ci-check`, `sync`, `bootstrap`,
 an actionable message. The Haskell helper emits syntax-only inventory without
 typechecking the target project and does not start Haskell Language Server.
 Cabal, Stack, and Nix dependency reconciliation are future Haskell features
-rather than first-milestone requirements.
+rather than first-milestone requirements. GHC 9.6.x is the supported Haskell
+helper toolchain for this release; newer GHC 9.x releases are best-effort, and
+older or malformed GHC version output fails during helper preparation.
 
 Helper cache location is resolved in this order:
 
