@@ -36,7 +36,9 @@ extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
 no longer appear under `unsupported_sources`. The prepared Haskell helper can
 emit syntax-only inventory during normal CLI extraction when the helper has
-been prepared explicitly.
+been prepared explicitly. Haskell internal dependency edges resolve through
+declared module names from inventory entries, which keeps nested package roots
+linked correctly.
 
 ## Python
 
