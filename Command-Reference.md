@@ -457,9 +457,11 @@ llm-wiki site check --out-dir site --output-format json
 ```
 
 MkDocs exports write page front matter plus `mkdocs.yml`. Docusaurus exports
-write Docusaurus page front matter plus `sidebars.json`. Plain exports can add
-`llm_wiki` page front matter with `--front-matter`. `site check` separates hard
-`issues` from non-failing `warnings` in JSON and text reports.
+write Docusaurus page front matter plus `sidebars.json`. Generated MkDocs and
+Docusaurus labels may include page-id context when duplicate Markdown headings
+would otherwise make navigation ambiguous. Plain exports can add `llm_wiki`
+page front matter with `--front-matter`. `site check` separates hard `issues`
+from non-failing `warnings` in JSON and text reports.
 
 See [[Static Site Distribution|Static-Site-Distribution]].
 

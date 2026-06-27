@@ -28,8 +28,11 @@ llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --d
 safe `llm_wiki` metadata front matter in each exported page and write a
 generated `mkdocs.yml` with registry-ordered navigation. Docusaurus exports
 include Docusaurus front matter in each exported page and write a generated
-`sidebars.json` with registry-ordered sidebar metadata. Add `--front-matter` to
-include `llm_wiki` metadata in plain exports.
+`sidebars.json` with registry-ordered sidebar metadata. When multiple pages
+share a Markdown heading, generated MkDocs and Docusaurus labels may include
+page-id context such as `agent / ArtifactStore` to keep navigation
+unambiguous. Add `--front-matter` to include `llm_wiki` metadata in plain
+exports.
 
 ## Check
 
