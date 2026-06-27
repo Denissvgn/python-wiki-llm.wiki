@@ -10,7 +10,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
-| Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary; Python wrapper integration pending |
+| Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary |
 
 Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
 
@@ -35,9 +35,8 @@ extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
 
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
 no longer appear under `unsupported_sources`. The prepared Haskell helper can
-emit syntax-only inventory for direct helper runs, but normal CLI extraction
-still routes Haskell files through the built-in extractor guard until Python
-wrapper integration lands.
+emit syntax-only inventory during normal CLI extraction when the helper has
+been prepared explicitly.
 
 ## Python
 
@@ -148,9 +147,8 @@ version.
 `prepare-extractors --language haskell` builds the packaged syntax-only helper
 into the helper cache. The helper parses `.hs` and `.lhs` source syntax without
 typechecking the target project, resolving Cabal/Stack/Nix dependencies, or
-starting Haskell Language Server. Normal extraction still reports pending
-wrapper support through the built-in Haskell extractor guard until Python
-wrapper integration lands.
+starting Haskell Language Server. Normal extraction invokes the prepared helper
+and reports a clear Haskell preparation message when the helper is missing.
 
 Supported file extensions include:
 

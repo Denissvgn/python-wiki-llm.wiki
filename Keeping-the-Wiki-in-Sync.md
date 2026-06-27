@@ -102,9 +102,8 @@ working directory; wiki writes remain constrained by `--wiki-dir`.
 Sync also reports known unsupported sources when a visible source extension has
 no active extractor, even when the supported-language wiki is up to date.
 Haskell `.hs` and `.lhs` files are now registered as built-in source files and
-the prepared helper can emit syntax-only inventory for direct helper runs.
-Normal sync still routes them through the Haskell extractor guard until Python
-wrapper integration lands.
+the prepared helper emits syntax-only inventory during normal sync when it has
+been prepared explicitly.
 
 ## Sync Safety
 
