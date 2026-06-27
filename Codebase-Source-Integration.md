@@ -45,6 +45,58 @@ The v1 contract preserves these rules:
 - Additive fields are allowed in v1; incompatible shape changes require a new schema version.
 - `--summary` keeps compact string arrays for `classes` and `functions`, while retaining useful metadata such as `language` and `package` when available.
 
+Haskell source inventory uses the same v1 contract without changing the schema
+version. A Haskell file entry includes `language`, `imports`, `classes`, and
+`functions`; `module` is present when the file declares a module:
+
+```json
+{
+  "schema_version": "llm-wiki-extract/v1",
+  "inventory": {
+    "hls-analysis/src/HLSAnalysis/API.hs": {
+      "language": "haskell",
+      "module": "HLSAnalysis.API",
+      "imports": [
+        {
+          "module": "Data.Text",
+          "qualified": false,
+          "alias": null,
+          "line": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "User",
+          "kind": "data",
+          "line": 8
+        }
+      ],
+      "functions": [
+        {
+          "name": "loadUser",
+          "kind": "signature",
+          "signature": "UserId -> Maybe User",
+          "line": 18
+        },
+        {
+          "name": "loadUser",
+          "kind": "function",
+          "line": 19
+        }
+      ],
+      "language_pragmas": ["FlexibleInstances"]
+    }
+  }
+}
+```
+
+Haskell import records use `module`, `qualified`, `alias`, and `line`.
+The `classes` bucket stores type-oriented declarations with `kind` values such
+as `data`, `newtype`, `type`, `class`, and `instance`. The `functions` bucket
+stores top-level signatures, functions, and values with `kind` values such as
+`signature`, `function`, and `value`. Haskell-specific fields such as
+`language_pragmas`, `exports`, and `deriving` are optional best-effort metadata.
+
 Write JSON directly without shell redirection:
 
 ```bash
