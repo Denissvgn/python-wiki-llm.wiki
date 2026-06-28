@@ -26,7 +26,7 @@ sections, custom `index.md` notes, and `log.md` summaries.
 | `modules/` | semantic | Pages for source files/modules, with generated local dependency maps when dependency analysis is enabled. |
 | `workflows/` | mixed | Pages for detected or manually maintained cross-module workflows. |
 | `flows/` | mixed | User-flow pages generated from detected entry points. |
-| `infrastructure/` | mixed | Pages for Dockerfiles and Compose files. |
+| `infrastructure/` | mixed | Pages for Dockerfiles, Compose files, GitHub Actions workflows, and Kubernetes manifests. |
 | `dependencies.md` | mixed | Optional dependency architecture summary. |
 | `load-order.md` | mixed | Optional load-order architecture notes. |
 | `.llm-wiki-manifest.json` | generated | Incremental sync state. |
@@ -51,10 +51,11 @@ pages, and renders bounded local dependency mini-maps on module pages when
 dependency analysis is enabled.
 
 The CLI builds a shared source snapshot so language extraction, Docker/Compose
-discovery, package stamping, and cache decisions use the same filtered view of
-the repository. `lint`, `sync`, and `ci-check` use a persistent deep-inventory
-cache by default when a Git directory is available. The cache reuses unchanged
-built-in extractor results, while changed files are still hashed and extracted.
+discovery, targeted infrastructure YAML discovery, package stamping, and cache
+decisions use the same filtered view of the repository. `lint`, `sync`, and
+`ci-check` use a persistent deep-inventory cache by default when a Git directory
+is available. The cache reuses unchanged built-in extractor results, while
+changed files are still hashed and extracted.
 
 TypeScript, Go, Rust, and Haskell extraction uses prepared helper assets.
 Prepare them explicitly before full validation or generation in projects that

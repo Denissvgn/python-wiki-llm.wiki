@@ -12,7 +12,8 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
 | Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary |
 
-Docker and Compose documentation is handled separately. See [[Docker and Compose Documentation|Docker-and-Compose-Documentation]].
+Infrastructure documentation for Docker, Compose, GitHub Actions, and
+Kubernetes is handled separately. See [[Infrastructure Documentation|Docker-and-Compose-Documentation]].
 
 ## Shared Inventory
 
@@ -25,7 +26,12 @@ Each extractor contributes file entries with compatible fields for:
 - Functions and methods.
 - Imports and references.
 
-Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt` consume this shared inventory. Modern inventory generation builds one filtered source snapshot and reuses it for built-in language extraction, Docker/Compose discovery, package stamping, and cache decisions. Deep extract, bootstrap, and sync also reuse resolved call edges and data-flow analysis indexes across generated user flows within a run.
+Commands such as `bootstrap`, `sync`, `lint`, `context`, and `generate-prompt`
+consume this shared inventory. Modern inventory generation builds one filtered
+source snapshot and reuses it for built-in language extraction, Docker/Compose
+discovery, targeted infrastructure YAML discovery, package stamping, and cache
+decisions. Deep extract, bootstrap, and sync also reuse resolved call edges and
+data-flow analysis indexes across generated user flows within a run.
 
 ## Unsupported Source Visibility
 

@@ -62,7 +62,8 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `io.py`: Markdown file read/write helpers and explicit output artifact writing.
 - `contracts.py`: stable machine-readable schema version constants for source-adapter outputs.
 - `source_snapshot.py`: one filtered source-tree walk shared by inventory,
-  Docker/Compose discovery, package stamping, and cache decisions.
+  Docker/Compose discovery, targeted infrastructure YAML discovery, package
+  stamping, and cache decisions.
 - `wiki_surface.py`: canonical page-kind registry for generated wiki root
   pages, directory-backed pages, architecture pages, MCP URI names, and mirror
   metadata.
@@ -144,8 +145,9 @@ The API routes through the same inventory, context, canonical surface registry, 
 The core flow is:
 
 1. Build a `SourceSnapshot` from one filtered source-tree walk.
-2. Reuse the snapshot for language files, Docker/Compose candidates, package
-   markers, and `.gitignore` fingerprinting.
+2. Reuse the snapshot for language files, Docker/Compose candidates, targeted
+   infrastructure YAML candidates, package markers, and `.gitignore`
+   fingerprinting.
 3. Load reusable built-in extractor entries from the inventory cache when the
    caller enables cache options.
 4. Run fresh built-in extractors, optionally in parallel for lint, sync, and

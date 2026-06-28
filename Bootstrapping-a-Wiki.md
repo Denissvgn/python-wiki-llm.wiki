@@ -20,7 +20,8 @@ By default, `bootstrap` uses full extraction and writes:
 - Workflow pages from the call graph when detected.
 - User-flow pages with bounded call-sequence diagrams, generated static
   `## Data flow`, boundary effects, and editable `## Behavior`.
-- Infrastructure pages for Dockerfiles and Compose files.
+- Infrastructure pages for Dockerfiles, Compose files, GitHub Actions workflows,
+  and Kubernetes manifests.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
   grouped links, dependency architecture links when present, and a log link.
@@ -143,7 +144,12 @@ llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --
 llm-wiki sync --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --allow-external-src
 ```
 
-`--format json` writes progress to stderr and prints a machine-readable summary to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"` and includes source counts, Docker and workflow counts, cross-reference count, created/updated/skipped file lists, the generated wiki path, and the manifest path. The surface index is written as a wiki artifact, not embedded in the bootstrap summary.
+`--format json` writes progress to stderr and prints a machine-readable summary
+to stdout. The summary uses `schema_version: "llm-wiki-bootstrap-summary/v1"`
+and includes source counts, Docker, GitHub Actions, Kubernetes, infrastructure,
+and workflow counts, cross-reference count, created/updated/skipped file lists,
+the generated wiki path, and the manifest path. The surface index is written as
+a wiki artifact, not embedded in the bootstrap summary.
 
 If `<repo>` is outside the current working directory, pass `--allow-external-src` to both `bootstrap` and follow-up `sync`; `--wiki-dir` still uses the normal project-root write guard.
 
@@ -166,7 +172,7 @@ The wiki uses collision-aware naming:
 | Module | `modules/<file_stem>.md` | `cli.md` |
 | Module collision | includes parent dirs | `pkg_a_cli.md` |
 | Workflow | `workflows/<name>.md` | `user_auth_flow.md` |
-| Infrastructure | transformed source path | `docker-compose_yml.md` |
+| Infrastructure | transformed source path | `docker-compose_yml.md`, `_github_workflows_ci_yml.md`, `k8s_service_yaml.md` |
 
 These names are generated and validated by the CLI.
 

@@ -12,7 +12,7 @@
 - [[Bootstrapping a Wiki|Bootstrapping-a-Wiki]]
 - [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
 - [[Multi-Language Extraction|Multi-Language-Extraction]]
-- [[Docker and Compose Documentation|Docker-and-Compose-Documentation]]
+- [[Infrastructure Documentation|Docker-and-Compose-Documentation]]
 - [[MCP Server|MCP-Server]]
 - [[Plugins and Skills|Plugins-and-Skills]]
 - [[Team Workflows|Team-Workflows]]

@@ -20,7 +20,7 @@ It exits `0` when the wiki is healthy and `1` when issues are found.
 - Stale entity pages.
 - Missing module pages.
 - Broken workflow links.
-- Undocumented Docker and Compose files.
+- Undocumented Docker, Compose, GitHub Actions, and Kubernetes infrastructure files.
 - Stale infrastructure pages.
 - Optional dependency architecture pages (`dependencies.md` and
   `load-order.md`) when they exist.
