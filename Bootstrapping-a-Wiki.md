@@ -106,8 +106,9 @@ methods, generated entity relationship diagrams/tables, and bounded per-module
 dependency mini-map summaries for generated module-page diagrams. Haskell
 module pages render declared module names, qualified imports, aliases,
 signatures, values, and type declarations on the same module/entity surfaces.
-Empty relationship or dependency maps render concise notes instead of blank
-Mermaid fences.
+Haskell declaration entity relationship summaries use declaration-kind wording
+instead of Python-oriented methods and attributes columns. Empty relationship
+or dependency maps render concise notes instead of blank Mermaid fences.
 
 Shallow mode creates lighter name-only pages:
 
