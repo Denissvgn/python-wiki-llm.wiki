@@ -47,8 +47,11 @@ rationale from the current source change.
 When `flows/*.md` pages already exist, `sync` also refreshes their generated
 call sequence and `## Data flow` sections from the current inventory. It reuses
 the run's inventory, resolved call edges, and data-flow context while updating
-those pages. The human-authored `## Behavior` section remains the semantic
-preservation boundary.
+those pages. Refreshed Python process flows also expand statically visible
+`__main__` wrappers such as `asyncio.run(main_entry())` and keep related
+internal import dependencies separate from the call-only modules touched list.
+The human-authored `## Behavior` section remains the semantic preservation
+boundary.
 
 When `sync` rebuilds `index.md`, it regenerates the registry-backed landing
 page with surface counts, grouped page links, dependency architecture links only

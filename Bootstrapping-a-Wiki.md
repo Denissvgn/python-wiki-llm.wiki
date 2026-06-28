@@ -21,6 +21,10 @@ By default, `bootstrap` uses full extraction and writes:
 - Workflow pages from the call graph when detected.
 - User-flow pages with bounded call-sequence diagrams, generated static
   `## Data flow`, boundary effects, and editable `## Behavior`.
+  Python process flows expand `if __name__ == "__main__"` wrappers such as
+  `asyncio.run(main_entry())` into the wrapped entrypoint when the call is
+  statically visible. Process-flow pages also show related internal modules for
+  import-only dependencies separately from the call-sequence diagram.
 - Infrastructure pages for Dockerfiles, Compose files, GitHub Actions workflows,
   and Kubernetes manifests.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.

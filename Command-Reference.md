@@ -63,7 +63,10 @@ Important flags:
 Full-depth bootstrap generates user-flow pages with `## Call sequence`,
 generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
 and editable `## Behavior`. Use `--skip-data-flow` when a project wants the
-call sequence and editable behavior notes without data-flow heuristics. Large
+call sequence and editable behavior notes without data-flow heuristics. Python
+process-flow pages expand statically visible `__main__` wrappers such as
+`asyncio.run(main_entry())` into the wrapped entrypoint and list related
+internal import dependencies separately from modules reached by calls. Large
 generated call-sequence diagrams are capped to the first 30 interactions and
 include an omitted-interaction note so Mermaid output stays readable on large
 repositories.
