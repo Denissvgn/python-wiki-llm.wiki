@@ -104,10 +104,18 @@ TypeScript preparation requires Node.js and npm. The package includes the
 extractor script and package metadata, and `prepare-extractors` installs the
 bundled dependencies in the packaged TypeScript script directory.
 
+Deep TypeScript extraction includes module pages for first-party entrypoint,
+service-client, barrel-export, declaration, and setup files even when they do
+not define classes or exported functions. These module-only entries can include
+imports, exports, top-level constants, and module-call signals. Empty or
+comment-only TypeScript files are skipped with an explicit diagnostic instead
+of disappearing silently.
+
 Supported file extensions include:
 
 - `.ts`
 - `.tsx`
+- `.d.ts`
 
 ## Go
 

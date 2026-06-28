@@ -15,8 +15,9 @@ By default, `bootstrap` uses full extraction and writes:
 
 - Entity pages for classes, interfaces, structs, and similar types, including
   generated `## Relationships` summaries when relationship metadata exists.
-- Module pages for source files, including generated `## Local dependency map`
-  summaries when dependency analysis is enabled.
+- Module pages for source files, including TypeScript module-only setup,
+  service-client, barrel, and declaration files plus generated
+  `## Local dependency map` summaries when dependency analysis is enabled.
 - Workflow pages from the call graph when detected.
 - User-flow pages with bounded call-sequence diagrams, generated static
   `## Data flow`, boundary effects, and editable `## Behavior`.
@@ -103,7 +104,8 @@ llm-wiki bootstrap --depth full
 ```
 
 Full mode includes richer structure such as docstrings, imports, attributes,
-methods, generated entity relationship diagrams/tables, and bounded per-module
+methods, TypeScript module signals for exports/constants/import-time calls,
+generated entity relationship diagrams/tables, and bounded per-module
 dependency mini-map summaries for generated module-page diagrams. Haskell
 module pages render declared module names, qualified imports, aliases,
 signatures, values, and type declarations on the same module/entity surfaces.
