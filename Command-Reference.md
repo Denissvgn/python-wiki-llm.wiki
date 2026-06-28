@@ -230,6 +230,7 @@ Validate wiki health.
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto --cache-stats
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --profile
 llm-wiki lint --no-cache
 llm-wiki lint --rebuild-cache
@@ -252,6 +253,9 @@ Important flags:
   separate cache directory.
 - `--include-tests go`: lint against an inventory that includes Go `_test.go`
   files.
+- `--allow-external-src`: allow `--src-dir` to point at a trusted source
+  tree outside the current working directory; `--wiki-dir` remains under
+  the project-root write guard.
 
 With `--profile`, stdout stays valid JSON even when a source extractor fails;
 the failure is reported as an `extractor_failure` issue and the process exits

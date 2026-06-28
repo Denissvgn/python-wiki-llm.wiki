@@ -9,6 +9,7 @@ Run incremental sync directly:
 ```bash
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
 ```
 
 `sync` compares the live source tree with `.llm-wiki-manifest.json`.
@@ -99,7 +100,9 @@ inventory.
 `--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh
 built-in language extraction. Plugin extractors stay sequential.
 Use `--allow-external-src` only for trusted source roots outside the current
-working directory; wiki writes remain constrained by `--wiki-dir`.
+working directory; pass it to `sync`, `lint`, and `ci-check` when a
+source-adapter wiki points at an external source root. Wiki writes remain
+constrained by `--wiki-dir`.
 Sync also reports known unsupported sources when a visible source extension has
 no active extractor, even when the supported-language wiki is up to date.
 Haskell `.hs` and `.lhs` files are now registered as built-in source files and

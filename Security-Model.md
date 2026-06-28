@@ -70,7 +70,7 @@ Inventory and helper caches are local runtime artifacts too:
 
 The CLI validates user-provided `--src-dir` and `--wiki-dir` values so they resolve inside the current project root by default.
 
-`extract`, `context`, `bootstrap`, `sync`, and `ci-check` have an explicit `--allow-external-src` opt-in for trusted source roots outside the current working directory. This relaxes only the source-read boundary: `--wiki-dir` and other write paths still use project-root validation, and explicit `--paths` are constrained to the selected source root. `ci-check --report` is an explicit caller-selected artifact path and may point outside the project root.
+`extract`, `context`, `bootstrap`, `sync`, `lint`, and `ci-check` have an explicit `--allow-external-src` opt-in for trusted source roots outside the current working directory. This relaxes only the source-read boundary: `--wiki-dir` and other write paths still use project-root validation, and explicit `--paths` are constrained to the selected source root. `ci-check --report` is an explicit caller-selected artifact path and may point outside the project root.
 
 `extract --read-only` and `context --read-only` are intended for source-adapter integrations. They do not write wiki files, hooks, manifests, local config, helper-preparation output, or cache state. They may still read source files, `.gitignore`, package markers, prepared helper metadata, and Git metadata; an explicit `--output` path is the caller-requested exception.
 

@@ -74,6 +74,7 @@ llm-wiki lint --no-cache
 llm-wiki lint --cache-dir .cache/llm-wiki-inventory
 llm-wiki lint --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
 llm-wiki lint --include-tests go
+llm-wiki lint --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 ```
 
 Use `--jobs auto` or a positive integer to run fresh built-in extractor work in
@@ -82,6 +83,8 @@ parallel. Cached entries and plugin extractors remain deterministic.
 separate from the inventory cache controlled by `--cache-dir`.
 Use `--include-tests go` when the wiki intentionally documents Go `_test.go`
 files; otherwise lint uses the default production-source inventory.
+Use `--allow-external-src` only for trusted source roots outside the current
+working directory; `--wiki-dir` remains constrained to the runner project.
 
 ## CI Reports
 
