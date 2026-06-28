@@ -33,6 +33,12 @@ discovery, targeted infrastructure YAML discovery, package stamping, and cache
 decisions. Deep extract, bootstrap, and sync also reuse resolved call edges and
 data-flow analysis indexes across generated user flows within a run.
 
+`.gitignore` filtering is applied before extractors run. A root, unanchored
+`lib/` rule is treated as a generic build-output pattern for TypeScript
+projects, so `.ts` and `.tsx` files under `src/lib/` remain first-party source.
+Top-level `lib/`, dependency/build directories, and explicit nested
+`.gitignore` rules still stay excluded.
+
 ## Unsupported Source Visibility
 
 The shared source snapshot also records known source extensions that do not
