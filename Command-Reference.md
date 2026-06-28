@@ -265,6 +265,9 @@ When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
 analysis. Import cycles, undeclared dependencies, and unused declared
 dependencies are warning diagnostics and do not make the command fail by
 themselves; stale architecture pages with no current source modules are issues.
+Nested Python and TypeScript/JavaScript manifests are scoped to their directory
+subtrees, and TypeScript path aliases from the nearest `tsconfig.json` are
+resolved before imports are classified as external packages.
 When generated entity/module diagram sections exist, lint validates Mermaid
 `click` links as hard broken-link issues and reports over-large generated
 diagrams as warning diagnostics with page and section targets.
