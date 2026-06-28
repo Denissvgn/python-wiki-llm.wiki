@@ -123,6 +123,8 @@ Extractors are registered by language:
 extractors and aggregates their results.
 
 Built-in extractors can receive precomputed source files from a `SourceSnapshot`.
+The snapshot excludes generated agent worktree copies such as `.claude/worktrees/**`
+from default scans while still allowing exact explicit path selection.
 Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
 API for compatibility. Persistent inventory caching applies to built-in
 extractor output only; plugin extractors run fresh.

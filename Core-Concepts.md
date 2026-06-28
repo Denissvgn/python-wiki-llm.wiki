@@ -52,7 +52,9 @@ dependency analysis is enabled.
 
 The CLI builds a shared source snapshot so language extraction, Docker/Compose
 discovery, targeted infrastructure YAML discovery, package stamping, and cache
-decisions use the same filtered view of the repository. `lint`, `sync`, and
+decisions use the same filtered view of the repository. Generated agent worktree
+copies such as `.claude/worktrees/**` are excluded from default snapshots, and
+an exact explicit path can opt into one file when needed. `lint`, `sync`, and
 `ci-check` use a persistent deep-inventory cache by default when a Git directory
 is available. The cache reuses unchanged built-in extractor results, while
 changed files are still hashed and extracted.
@@ -74,7 +76,7 @@ llm-wiki extract --src-dir <repo> --summary --read-only
 llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
 ```
 
-`extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+`extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory. Exact `--paths` entries can select a file under an otherwise excluded generated agent worktree.
 
 ## Bootstrap
 
