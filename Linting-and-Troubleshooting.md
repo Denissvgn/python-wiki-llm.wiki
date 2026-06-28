@@ -42,9 +42,9 @@ For monorepos, Python `requirements*.txt` and TypeScript/JavaScript
 imports are resolved through the nearest `tsconfig.json` `baseUrl`/`paths`
 aliases before dependency reconciliation. Generic internal import matching is
 scoped by the importer's language before external dependency reconciliation, so
-same-stem files in other languages do not consume external imports. Python
-manifests inside generated agent worktree copies are ignored during
-reconciliation, matching the default source snapshot policy. Go `// indirect`
+same-stem files in other languages do not consume external imports. Python and
+TypeScript/JavaScript manifests inside generated agent worktree copies are
+ignored during reconciliation, matching the default source snapshot policy. Go `// indirect`
 requirements are treated as transitive dependencies rather than unused direct
 imports.
 
