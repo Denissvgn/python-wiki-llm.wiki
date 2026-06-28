@@ -109,7 +109,7 @@ The test suite covers:
 - Programmatic API/MCP/context additive contracts, including old-client payload projections and structured error envelopes.
 - Navigation regressions across legacy and M4 wiki layouts for MCP, Obsidian, status, lint, and sync.
 - Full-repo M4 dogfood coverage for bootstrap, sync, surface indexes, bounded Mermaid diagrams, and static-site export/check.
-- Python, TypeScript, Go, Rust, Docker, and Compose extraction.
+- Python, TypeScript/JavaScript, Go, Rust, Docker, and Compose extraction.
 - Collision-aware naming and path validation.
 
 ## Development Constraints

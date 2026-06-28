@@ -44,7 +44,7 @@ Generated Mermaid diagrams, generated tables, canonical links, headings, and fil
 
 Lint reports import cycles, undeclared dependencies, and unused declared dependencies as warning diagnostics. Agents should review and document intentional findings, even though those warnings do not fail `lint --strict` by themselves.
 
-For TypeScript, Go, Rust, or Haskell repositories, agents are also instructed to prepare helpers when extraction reports a missing prepared helper:
+For TypeScript/JavaScript, Go, Rust, or Haskell repositories, agents are also instructed to prepare helpers when extraction reports a missing prepared helper:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .

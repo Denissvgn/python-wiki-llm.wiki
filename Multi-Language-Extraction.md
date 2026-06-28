@@ -7,7 +7,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | Language | Extractor | Requirements |
 |---|---|---|
 | Python | stdlib `ast` | Python 3.9+ |
-| TypeScript/TSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
+| TypeScript/JavaScript/TSX/JSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
 | Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary |
@@ -35,9 +35,9 @@ data-flow analysis indexes across generated user flows within a run.
 
 `.gitignore` filtering is applied before extractors run. A root, unanchored
 `lib/` rule is treated as a generic build-output pattern for TypeScript
-projects, so `.ts` and `.tsx` files under `src/lib/` remain first-party source.
-Top-level `lib/`, dependency/build directories, and explicit nested
-`.gitignore` rules still stay excluded.
+projects, so `.ts`, `.tsx`, `.js`, and `.jsx` files under `src/lib/` remain
+first-party source. Top-level `lib/`, dependency/build directories, and
+explicit nested `.gitignore` rules still stay excluded.
 
 ## Unsupported Source Visibility
 
@@ -72,8 +72,8 @@ Deep extraction includes:
 
 ## Prepared Helper Extractors
 
-TypeScript, Go, Rust, and Haskell extraction use helper assets that must be
-prepared explicitly:
+TypeScript/JavaScript, Go, Rust, and Haskell extraction use helper assets that
+must be prepared explicitly:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -104,24 +104,29 @@ llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/llm-wiki-helpers
 ```
 
-## TypeScript and TSX
+## TypeScript, JavaScript, TSX, and JSX
 
-TypeScript preparation requires Node.js and npm. The package includes the
-extractor script and package metadata, and `prepare-extractors` installs the
-bundled dependencies in the packaged TypeScript script directory.
+TypeScript/JavaScript preparation requires Node.js and npm. The package
+includes the extractor script and package metadata, and `prepare-extractors`
+installs the bundled dependencies in the packaged TypeScript script directory.
 
-Deep TypeScript extraction includes module pages for first-party entrypoint,
-service-client, barrel-export, declaration, and setup files even when they do
-not define classes or exported functions. These module-only entries can include
-imports, exports, top-level constants, and module-call signals. Empty or
-comment-only TypeScript files are skipped with an explicit diagnostic instead
-of disappearing silently.
+Deep TypeScript/JavaScript extraction includes module pages for first-party
+entrypoint, service-client, barrel-export, declaration, and setup files even
+when they do not define classes or exported functions. These module-only entries
+can include imports, exports, top-level constants, and module-call signals.
+Empty or comment-only TypeScript/JavaScript files are skipped with an explicit
+diagnostic instead of disappearing silently.
 
 Supported file extensions include:
 
 - `.ts`
 - `.tsx`
 - `.d.ts`
+- `.js`
+- `.jsx`
+
+JavaScript entries use `language: "javascript"` in inventory output while
+sharing the TypeScript helper and dependency reconciliation path.
 
 ## Go
 

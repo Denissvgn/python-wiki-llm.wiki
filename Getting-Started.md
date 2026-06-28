@@ -33,8 +33,8 @@ Choose the agent you actually use:
 
 ## 3. Bootstrap the Wiki
 
-If the project contains TypeScript, Go, Rust, or Haskell sources, prepare helper
-extractors first:
+If the project contains TypeScript/JavaScript, Go, Rust, or Haskell sources,
+prepare helper extractors first:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .

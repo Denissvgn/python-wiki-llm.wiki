@@ -79,7 +79,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `inventory_cache.py`: persistent built-in extractor cache used by lint, sync,
   and CI validation.
 - `extractor_helpers.py`: explicit helper preparation and prepared-helper
-  resolution for TypeScript, Go, Rust, and Haskell extraction.
+  resolution for TypeScript/JavaScript, Go, Rust, and Haskell extraction.
 - `lockfile.py`: cross-platform sync lock.
 - `circuit_breaker.py`: manual trigger-agent failure breaker.
 - `paths.py`: source path normalization and shell quoting.
@@ -114,7 +114,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 Extractors are registered by language:
 
 - Python: `llm_wiki_cli.extractors.python_extractor:PythonExtractor`
-- TypeScript: `llm_wiki_cli.extractors.ts_extractor:TypeScriptExtractor`
+- TypeScript/JavaScript: `llm_wiki_cli.extractors.ts_extractor:TypeScriptExtractor`
 - Go: `llm_wiki_cli.extractors.go_extractor:GoExtractor`
 - Rust: `llm_wiki_cli.extractors.rust_extractor:RustExtractor`
 - Haskell: `llm_wiki_cli.extractors.haskell_extractor:HaskellExtractor`
@@ -129,12 +129,13 @@ Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
 API for compatibility. Persistent inventory caching applies to built-in
 extractor output only; plugin extractors run fresh.
 
-TypeScript, Go, Rust, and Haskell helpers are prepared by `prepare-extractors`.
-Normal lint, CI, sync, bootstrap, migrate, and extract paths use prepared
-helper assets only and do not run package installs, helper builds, `ghc`, or
-Haskell Language Server. The Haskell helper emits syntax-only inventory without
-typechecking the target project; Cabal, Stack, and Nix dependency reconciliation
-are future Haskell features rather than first-milestone requirements.
+TypeScript/JavaScript, Go, Rust, and Haskell helpers are prepared by
+`prepare-extractors`. Normal lint, CI, sync, bootstrap, migrate, and extract
+paths use prepared helper assets only and do not run package installs, helper
+builds, `ghc`, or Haskell Language Server. The Haskell helper emits syntax-only
+inventory without typechecking the target project; Cabal, Stack, and Nix
+dependency reconciliation are future Haskell features rather than
+first-milestone requirements.
 
 ## Source Adapter API
 

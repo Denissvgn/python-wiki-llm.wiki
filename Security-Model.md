@@ -11,7 +11,7 @@ The security policy identifies these high-risk areas:
 - Manual CLI-agent execution through `trigger-agent`.
 - Prompt files generated from git diffs and source inventory.
 - Path handling for `--src-dir`, `--wiki-dir`, and generated page links.
-- Subprocess execution for TypeScript, Go, Rust, and Haskell extractors.
+- Subprocess execution for TypeScript/JavaScript, Go, Rust, and Haskell extractors.
 - Local plugin entry points and lint rules.
 - Local MCP HTTP exposure.
 - Preservation and migration of existing wiki content.
@@ -78,7 +78,7 @@ This reduces accidental writes outside the repository, but it is not a sandbox f
 
 ## Subprocess Extractors
 
-TypeScript, Go, Rust, and Haskell support uses bundled subprocess extractors and external toolchains.
+TypeScript/JavaScript, Go, Rust, and Haskell support uses bundled subprocess extractors and external toolchains.
 
 Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
 

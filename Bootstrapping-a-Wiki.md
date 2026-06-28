@@ -65,7 +65,7 @@ Run from the root of the target project.
 
 Install any language toolchains used by that repository:
 
-- Node.js and npm for TypeScript/TSX.
+- Node.js and npm for TypeScript/JavaScript/TSX/JSX.
 - Go for Go.
 - Cargo/Rust for Rust.
 
@@ -94,8 +94,8 @@ llm-wiki extract --src-dir . --summary
 ```
 
 `bootstrap` does not install npm dependencies or build Go/Rust/Haskell helpers
-itself. If matching TypeScript, Go, Rust, or Haskell files exist and the helper
-is missing, extraction fails with guidance to run `prepare-extractors`.
+itself. If matching TypeScript/JavaScript, Go, Rust, or Haskell files exist and
+the helper is missing, extraction fails with guidance to run `prepare-extractors`.
 When helpers were prepared with `llm-wiki prepare-extractors --cache-dir PATH`,
 pass the same base directory to bootstrap with `--helper-cache-dir PATH`.
 

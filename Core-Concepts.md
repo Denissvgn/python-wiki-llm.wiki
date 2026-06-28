@@ -59,9 +59,9 @@ an exact explicit path can opt into one file when needed. `lint`, `sync`, and
 is available. The cache reuses unchanged built-in extractor results, while
 changed files are still hashed and extracted.
 
-TypeScript, Go, Rust, and Haskell extraction uses prepared helper assets.
-Prepare them explicitly before full validation or generation in projects that
-use those languages:
+TypeScript/JavaScript, Go, Rust, and Haskell extraction uses prepared helper
+assets. Prepare them explicitly before full validation or generation in
+projects that use those languages:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .

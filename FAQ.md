@@ -63,9 +63,9 @@ Run helper preparation from the project root:
 llm-wiki prepare-extractors --src-dir .
 ```
 
-This prepares TypeScript, Go, Rust, and Haskell helpers needed by the current source
-tree. Normal lint, CI, sync, bootstrap, migrate, and extract runs do not install
-dependencies or build helpers.
+This prepares TypeScript/JavaScript, Go, Rust, and Haskell helpers needed by the
+current source tree. Normal lint, CI, sync, bootstrap, migrate, and extract runs
+do not install dependencies or build helpers.
 
 ## Go is installed. Why does helper preparation still fail?
 

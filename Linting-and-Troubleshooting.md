@@ -140,7 +140,7 @@ bootstrap.
 
 Examples:
 
-- Node.js and npm for TypeScript.
+- Node.js and npm for TypeScript/JavaScript.
 - Go for Go projects.
 - Cargo/Rust for Rust projects.
 - GHC for Haskell projects.
@@ -165,9 +165,9 @@ LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskel
 
 Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
 npm dependencies or build Go/Rust/Haskell helpers. They require prepared helpers
-when matching TypeScript, Go, Rust, or Haskell files exist. The prepared
-Haskell helper emits syntax-only inventory without typechecking the target
-project and does not start Haskell Language Server; if it is missing, commands
+when matching TypeScript/JavaScript, Go, Rust, or Haskell files exist. The
+prepared Haskell helper emits syntax-only inventory without typechecking the
+target project and does not start Haskell Language Server; if it is missing, commands
 report the Haskell preparation command. Cabal, Stack, and Nix dependency
 reconciliation are future Haskell features rather than first-milestone
 requirements. GHC 9.6.x is the supported Haskell helper toolchain for this
