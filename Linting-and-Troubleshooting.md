@@ -40,8 +40,13 @@ page issue.
 For monorepos, Python `requirements*.txt` and TypeScript/JavaScript
 `package.json` manifests are scoped to their directory subtree. TypeScript
 imports are resolved through the nearest `tsconfig.json` `baseUrl`/`paths`
-aliases before dependency reconciliation, while Go `// indirect` requirements
-are treated as transitive dependencies rather than unused direct imports.
+aliases before dependency reconciliation. Generic internal import matching is
+scoped by the importer's language before external dependency reconciliation, so
+same-stem files in other languages do not consume external imports. Python
+manifests inside generated agent worktree copies are ignored during
+reconciliation, matching the default source snapshot policy. Go `// indirect`
+requirements are treated as transitive dependencies rather than unused direct
+imports.
 
 Known but unsupported source files are diagnostics with info severity. These
 notices mean the wiki is complete for active extractors only; they do not fail

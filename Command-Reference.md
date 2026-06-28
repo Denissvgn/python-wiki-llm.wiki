@@ -270,7 +270,11 @@ dependencies are warning diagnostics and do not make the command fail by
 themselves; stale architecture pages with no current source modules are issues.
 Nested Python and TypeScript/JavaScript manifests are scoped to their directory
 subtrees, and TypeScript path aliases from the nearest `tsconfig.json` are
-resolved before imports are classified as external packages.
+resolved before imports are classified as external packages. Generic internal
+import matching is scoped by the importer's language before external dependency
+reconciliation, so same-stem files in other languages do not consume external
+imports. Python manifests inside generated agent worktree copies are ignored
+during reconciliation, matching the default source snapshot policy.
 When generated entity/module diagram sections exist, lint validates Mermaid
 `click` links as hard broken-link issues and reports over-large generated
 diagrams as warning diagnostics with page and section targets.
