@@ -112,11 +112,12 @@ If no cache location can be found, preparation fails with a clear message.
 Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
 do not run `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language
 Server. The Haskell helper emits syntax-only inventory without typechecking the
-target project. Cabal, Stack, and Nix dependency reconciliation are future
-Haskell features rather than first-milestone requirements. GHC 9.6.x is the
-supported Haskell helper toolchain for this release; newer GHC 9.x releases are
-best-effort, and older or malformed GHC version output fails during helper
-preparation.
+target project. Haskell dependency reconciliation is static: Cabal
+`build-depends` are parsed without running Cabal, Stack `extra-deps` and Nix
+hints are optional advisory metadata, and unknown imports are ignored rather
+than guessed. GHC 9.6.x is the supported Haskell helper toolchain for this
+release; newer GHC 9.x releases are best-effort, and older or malformed GHC
+version output fails during helper preparation.
 Pass the same base directory to consuming commands with `--helper-cache-dir`:
 
 ```bash
@@ -275,7 +276,9 @@ import matching is scoped by the importer's language before external dependency
 reconciliation, so same-stem files in other languages do not consume external
 imports. Python and TypeScript/JavaScript manifests inside generated agent
 worktree copies are ignored during reconciliation, matching the default source
-snapshot policy.
+snapshot policy. Haskell Cabal manifests are scoped by nearest manifest
+directory; Stack `extra-deps` and Nix hints are optional only, and the Haskell
+classifier reports only explicit known module-prefix mappings.
 When generated entity/module diagram sections exist, lint validates Mermaid
 `click` links as hard broken-link issues and reports over-large generated
 diagrams as warning diagnostics with page and section targets.

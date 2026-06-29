@@ -44,9 +44,11 @@ aliases before dependency reconciliation. Generic internal import matching is
 scoped by the importer's language before external dependency reconciliation, so
 same-stem files in other languages do not consume external imports. Python and
 TypeScript/JavaScript manifests inside generated agent worktree copies are
-ignored during reconciliation, matching the default source snapshot policy. Go `// indirect`
-requirements are treated as transitive dependencies rather than unused direct
-imports.
+ignored during reconciliation, matching the default source snapshot policy.
+Haskell Cabal manifests are scoped by nearest manifest directory; Stack
+`extra-deps` and Nix hints are optional only, and the Haskell classifier reports
+only explicit known module-prefix mappings. Go `// indirect` requirements are
+treated as transitive dependencies rather than unused direct imports.
 
 Known but unsupported source files are diagnostics with info severity. These
 notices mean the wiki is complete for active extractors only; they do not fail
@@ -167,12 +169,13 @@ Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
 npm dependencies or build Go/Rust/Haskell helpers. They require prepared helpers
 when matching TypeScript/JavaScript, Go, Rust, or Haskell files exist. The
 prepared Haskell helper emits syntax-only inventory without typechecking the
-target project and does not start Haskell Language Server; if it is missing, commands
-report the Haskell preparation command. Cabal, Stack, and Nix dependency
-reconciliation are future Haskell features rather than first-milestone
-requirements. GHC 9.6.x is the supported Haskell helper toolchain for this
-release; newer GHC 9.x releases are best-effort, and older or malformed GHC
-version output fails during helper preparation.
+target project and does not start Haskell Language Server; if it is missing,
+commands report the Haskell preparation command. Haskell dependency
+reconciliation parses Cabal metadata statically, treats Stack `extra-deps` and
+Nix hints as optional advisory metadata, and ignores unknown import prefixes
+rather than guessing package names. GHC 9.6.x is the supported Haskell helper
+toolchain for this release; newer GHC 9.x releases are best-effort, and older
+or malformed GHC version output fails during helper preparation.
 
 ### Sync stopped on a large diff
 

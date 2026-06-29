@@ -133,9 +133,10 @@ TypeScript/JavaScript, Go, Rust, and Haskell helpers are prepared by
 `prepare-extractors`. Normal lint, CI, sync, bootstrap, migrate, and extract
 paths use prepared helper assets only and do not run package installs, helper
 builds, `ghc`, or Haskell Language Server. The Haskell helper emits syntax-only
-inventory without typechecking the target project; Cabal, Stack, and Nix
-dependency reconciliation are future Haskell features rather than
-first-milestone requirements.
+inventory without typechecking the target project. Haskell dependency
+reconciliation is a static advisory pass: Cabal manifests are parsed without
+running Cabal, Stack `extra-deps` and Nix package hints are optional metadata,
+and unknown imports are ignored rather than guessed.
 
 ## Source Adapter API
 

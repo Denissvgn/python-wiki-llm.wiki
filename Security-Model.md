@@ -87,9 +87,10 @@ Helper installation and compilation happen only during explicit
 and extract commands use already-prepared helper assets and do not run
 `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language Server.
 The Haskell helper emits syntax-only inventory without typechecking the target
-project. Cabal, Stack, and Nix dependency reconciliation are future Haskell
-features rather than first-milestone requirements. GHC 9.6.x is the supported
-Haskell helper toolchain for this release; newer GHC 9.x releases are
+project. Haskell dependency reconciliation parses local metadata only: Cabal
+manifests are read statically, Stack `extra-deps` and Nix hints are optional
+advisory metadata, and no package manager is executed. GHC 9.6.x is the
+supported Haskell helper toolchain for this release; newer GHC 9.x releases are
 best-effort, and older or malformed GHC version output fails during helper
 preparation.
 

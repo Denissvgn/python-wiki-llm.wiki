@@ -176,10 +176,12 @@ for malformed or older GHC version output.
 `prepare-extractors --language haskell` builds the packaged syntax-only helper
 into the helper cache. The helper emits syntax-only Haskell inventory without
 typechecking the target project and does not start Haskell Language Server.
-Cabal, Stack, and Nix dependency reconciliation are future Haskell features
-rather than first-milestone requirements. Normal extraction invokes the
-prepared helper and reports a clear Haskell preparation message when the helper
-is missing. Generated Haskell module pages display declared module names,
+Haskell dependency reconciliation parses Cabal `build-depends` statically,
+scopes nested Cabal packages by nearest manifest directory, treats Stack
+`extra-deps` and Nix hints as optional, and ignores unknown imports rather than
+guessing package names. Normal extraction invokes the prepared helper and
+reports a clear Haskell preparation message when the helper is missing.
+Generated Haskell module pages display declared module names,
 import qualification and aliases, top-level signatures and values, and
 type-oriented declarations such as data, newtype, type alias, type class,
 and instance entries.
@@ -237,8 +239,10 @@ llm-wiki extract --src-dir . --deep
 Deep output adds detected entry points, per-flow static data-flow summaries, and
 cross-module dependency data to the top-level payload: `entrypoints`,
 `data_flows`, `dependencies.edges`, `dependencies.cycles`, per-language
-`dependencies.external`, and `dependencies.load_order`. With partial extract
-flags, those blocks describe the emitted inventory rather than hidden files.
+`dependencies.external`, and `dependencies.load_order`. Haskell appears under
+`dependencies.external.haskell` when static reconciliation recognizes external
+imports. With partial extract flags, those blocks describe the emitted inventory
+rather than hidden files.
 The data-flow fields are optional additions under `llm-wiki-extract/v1`; the
 schema version changes only for incompatible changes to existing field shapes.
 

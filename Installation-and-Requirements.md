@@ -78,10 +78,12 @@ installs or helper builds during `lint`, `ci-check`, `sync`, `bootstrap`,
 `migrate`, or `extract`. If a required helper is missing, extraction fails with
 an actionable message. The Haskell helper emits syntax-only inventory without
 typechecking the target project and does not start Haskell Language Server.
-Cabal, Stack, and Nix dependency reconciliation are future Haskell features
-rather than first-milestone requirements. GHC 9.6.x is the supported Haskell
-helper toolchain for this release; newer GHC 9.x releases are best-effort, and
-older or malformed GHC version output fails during helper preparation.
+Haskell dependency reconciliation parses Cabal metadata statically, treats Stack
+`extra-deps` and Nix hints as optional advisory metadata, and ignores unknown
+import prefixes rather than guessing package names. GHC 9.6.x is the supported
+Haskell helper toolchain for this release; newer GHC 9.x releases are
+best-effort, and older or malformed GHC version output fails during helper
+preparation.
 
 Helper cache location is resolved in this order:
 
