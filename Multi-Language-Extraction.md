@@ -127,6 +127,13 @@ Supported file extensions include:
 
 JavaScript entries use `language: "javascript"` in inventory output while
 sharing the TypeScript helper and dependency reconciliation path.
+Plain `.js` files include named top-level function declarations in their
+`functions` list even when those declarations are local CommonJS helpers. Those
+functions render on module pages only; entity pages remain scoped to
+class/type/declaration-style records. Node `http.createServer` flow discovery is
+currently advisory-only, so lint and CI emit a non-blocking
+`javascript_flow_unsupported` diagnostic when a JavaScript server file has no
+entry-point detector coverage.
 
 ## Go
 
