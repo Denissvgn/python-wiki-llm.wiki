@@ -274,9 +274,10 @@ subtrees, and TypeScript path aliases from the nearest `tsconfig.json` are
 resolved before imports are classified as external packages. Generic internal
 import matching is scoped by the importer's language before external dependency
 reconciliation, so same-stem files in other languages do not consume external
-imports. Python and TypeScript/JavaScript manifests inside generated agent
-worktree copies are ignored during reconciliation, matching the default source
-snapshot policy. Haskell Cabal manifests are scoped by nearest manifest
+imports. Dependency manifests inside generated agent worktree copies,
+gitignored directories, and other paths outside the default source snapshot
+boundary are ignored during reconciliation. Haskell Cabal manifests are scoped
+by nearest manifest
 directory; Stack `extra-deps` and Nix hints are optional only, and the Haskell
 classifier reports only explicit known module-prefix mappings.
 When generated entity/module diagram sections exist, lint validates Mermaid

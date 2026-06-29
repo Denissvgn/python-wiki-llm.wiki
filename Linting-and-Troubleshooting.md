@@ -42,10 +42,11 @@ For monorepos, Python `requirements*.txt` and TypeScript/JavaScript
 imports are resolved through the nearest `tsconfig.json` `baseUrl`/`paths`
 aliases before dependency reconciliation. Generic internal import matching is
 scoped by the importer's language before external dependency reconciliation, so
-same-stem files in other languages do not consume external imports. Python and
-TypeScript/JavaScript manifests inside generated agent worktree copies are
-ignored during reconciliation, matching the default source snapshot policy.
-Haskell Cabal manifests are scoped by nearest manifest directory; Stack
+same-stem files in other languages do not consume external imports. Dependency
+manifests inside generated agent worktree copies, gitignored directories, and
+other paths outside the default source snapshot boundary are ignored during
+reconciliation. Haskell Cabal manifests are scoped by nearest manifest
+directory; Stack
 `extra-deps` and Nix hints are optional only, and the Haskell classifier reports
 only explicit known module-prefix mappings. Go `// indirect` requirements are
 treated as transitive dependencies rather than unused direct imports.
