@@ -43,7 +43,10 @@ The v1 contract preserves these rules:
   the emitted inventory before any `--summary` collapse.
 - Inventory keys are POSIX paths relative to `--src-dir`, never absolute source paths.
 - Additive fields are allowed in v1; incompatible shape changes require a new schema version.
-- `--summary` keeps compact string arrays for `classes` and `functions`, while retaining useful metadata such as `language` and `package` when available.
+- `--summary` keeps compact string arrays for `classes`, `functions`, and
+  module-level JavaScript/TypeScript metadata such as `imports`, `exports`,
+  `constants`, and `module_calls`, while retaining useful metadata such as
+  `language` and `package` when available.
 
 Haskell source inventory uses the same v1 contract without changing the schema
 version. A Haskell file entry includes `language`, `imports`, `classes`, and
