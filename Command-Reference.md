@@ -269,8 +269,11 @@ When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
 analysis. Import cycles, undeclared dependencies, and unused declared
 dependencies are warning diagnostics and do not make the command fail by
 themselves; stale architecture pages with no current source modules are issues.
-Nested Python and TypeScript/JavaScript manifests are scoped to their directory
-subtrees, and TypeScript path aliases from the nearest `tsconfig.json` are
+Nested Python `pyproject.toml` and `requirements*.txt` manifests plus
+TypeScript/JavaScript manifests are scoped to their directory subtrees. Python
+import/distribution aliases such as `grpc` -> `grpcio` and local monorepo
+distributions discovered from package manifests participate in dependency
+reconciliation. TypeScript path aliases from the nearest `tsconfig.json` are
 resolved before imports are classified as external packages. Generic internal
 import matching is scoped by the importer's language before external dependency
 reconciliation, so same-stem files in other languages do not consume external
