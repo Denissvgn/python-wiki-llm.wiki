@@ -38,12 +38,19 @@ data-flow analysis indexes across generated user flows within a run.
 projects, so `.ts`, `.tsx`, `.js`, and `.jsx` files under `src/lib/` remain
 first-party source. Top-level `lib/`, dependency/build directories, and
 explicit nested `.gitignore` rules still stay excluded.
+Checked-in hashed or minified JavaScript static bundles under asset output
+directories such as `static/assets`, `public/assets`, `static/js`, and
+`public/js` are excluded from default source snapshots and reported as advisory
+generated JavaScript bundle entries.
 
 ## Unsupported Source Visibility
 
 The shared source snapshot also records known source extensions that do not
 have an active extractor. Those files appear under `unsupported_sources` in
 extract/bootstrap JSON and as non-blocking diagnostics in lint and CI.
+Generated JavaScript static bundles use the same advisory channel with the
+`generated_javascript_bundle` key so source-adapter callers can see what was
+omitted without polluting module or entity navigation.
 
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
 no longer appear under `unsupported_sources`. The prepared Haskell helper can
@@ -216,6 +223,9 @@ Source scans skip common generated, dependency, cache, environment, and build di
 - `target`
 
 `.gitignore` filtering is also applied before subprocess extractors run.
+Generated hashed or minified JavaScript bundles under static asset output
+directories are skipped by default. Use an exact `--paths` entry when a bundle
+file should be documented intentionally.
 
 ## Inventory Cache and Parallelism
 
