@@ -12,8 +12,8 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
 | Haskell | Bundled GHC parser helper for syntax-only inventory | Prepared helper binary |
 
-Infrastructure documentation for Docker, Compose, GitHub Actions, and
-Kubernetes is handled separately. See [[Infrastructure Documentation|Docker-and-Compose-Documentation]].
+Infrastructure documentation for Docker, Compose, GitHub Actions, Kubernetes,
+and targeted runtime/config YAML is handled separately. See [[Infrastructure Documentation|Docker-and-Compose-Documentation]].
 
 ## Shared Inventory
 

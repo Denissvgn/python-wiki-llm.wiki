@@ -1,7 +1,8 @@
 # Infrastructure Documentation
 
 LLM Wiki CLI can document Dockerfiles, Docker Compose files, GitHub Actions
-workflows, and Kubernetes manifests as generated infrastructure pages.
+workflows, Kubernetes manifests, and targeted runtime/config YAML as generated
+infrastructure pages.
 
 ## Where Pages Go
 
@@ -13,7 +14,7 @@ docs/llm_wiki/infrastructure/
 
 They are also indexed by `index.md` and checked by `lint`.
 
-Generic YAML files outside `.github/workflows/` and `k8s/` are not documented
+Generic YAML files outside targeted infrastructure families are not documented
 unless they are detected as Compose files.
 
 ## Dockerfile Discovery
@@ -101,6 +102,23 @@ Kubernetes pages summarize:
 When a targeted YAML file uses a shape outside the lightweight parser, the
 generated page includes an advisory instead of silently omitting the file.
 
+## Runtime/Config YAML Discovery
+
+The CLI also documents selected operational YAML families as infrastructure
+pages when their paths and content match known runtime configuration patterns:
+
+- Prometheus scrape config and recording/alerting rules.
+- Grafana provisioning files for datasources and dashboards.
+- Promtail and Loki service configuration.
+- Envoy proxy configuration.
+- Buf module and generation configuration.
+- `services/llm_*/config.yml` or `services/llm_*/config.yaml` model-service
+  runtime configuration.
+
+These pages stay conservative: arbitrary application data, prompts, and policy
+YAML are not documented unless they match one of the supported runtime/config
+families.
+
 ## Commands That Include Infrastructure
 
 Infrastructure inventory is used by:
@@ -118,6 +136,8 @@ llm-wiki generate-prompt
 
 - Docker or Compose files in source that do not have infrastructure pages.
 - GitHub Actions or Kubernetes files in source that do not have infrastructure pages.
+- Recognized runtime/config YAML files in source that do not have
+  infrastructure pages.
 - Stale infrastructure pages for files that no longer exist.
 - Broken Markdown links from generated infrastructure pages.
 

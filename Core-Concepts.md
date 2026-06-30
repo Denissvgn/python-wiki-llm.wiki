@@ -26,7 +26,7 @@ sections, custom `index.md` notes, and `log.md` summaries.
 | `modules/` | semantic | Pages for source files/modules, with generated local dependency maps when dependency analysis is enabled. |
 | `workflows/` | mixed | Pages for detected or manually maintained cross-module workflows. |
 | `flows/` | mixed | User-flow pages generated from detected entry points. |
-| `infrastructure/` | mixed | Pages for Dockerfiles, Compose files, GitHub Actions workflows, and Kubernetes manifests. |
+| `infrastructure/` | mixed | Pages for Dockerfiles, Compose files, GitHub Actions workflows, Kubernetes manifests, and targeted runtime/config YAML. |
 | `dependencies.md` | mixed | Optional dependency architecture summary. |
 | `load-order.md` | mixed | Optional load-order architecture notes. |
 | `.llm-wiki-manifest.json` | generated | Incremental sync state. |

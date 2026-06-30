@@ -11,7 +11,8 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 
 - Creates a local project wiki, usually at `docs/llm_wiki/`.
 - Extracts structure from Python, TypeScript/JavaScript/TSX/JSX, Go, Rust,
-  Dockerfiles, Compose files, GitHub Actions workflows, and Kubernetes manifests.
+  Dockerfiles, Compose files, GitHub Actions workflows, Kubernetes manifests,
+  and targeted runtime/config YAML.
 - Generates registry-backed entity, module, workflow, user-flow,
   infrastructure, dependency, and load-order surfaces.
 - Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `AGENTS.md`.

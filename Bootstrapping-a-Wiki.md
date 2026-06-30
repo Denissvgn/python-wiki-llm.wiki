@@ -26,7 +26,7 @@ By default, `bootstrap` uses full extraction and writes:
   statically visible. Process-flow pages also show related internal modules for
   import-only dependencies separately from the call-sequence diagram.
 - Infrastructure pages for Dockerfiles, Compose files, GitHub Actions workflows,
-  and Kubernetes manifests.
+  Kubernetes manifests, and targeted runtime/config YAML.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
   grouped links, dependency architecture links when present, and a log link.
