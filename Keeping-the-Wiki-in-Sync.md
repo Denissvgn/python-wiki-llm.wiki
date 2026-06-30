@@ -140,7 +140,8 @@ entities/types_gantt_GanttResponse.md
 
 Module links and `index.md` are regenerated against the same canonical page map
 so adding a frontend/backend entity with the same name does not turn the older
-entity into a stale or moved page.
+entity into a stale or moved page. If one source file contains duplicate class
+names, later occurrences use stable suffixes such as `TestErrorHandling_2.md`.
 
 ## IDE Agent Prompt Workflow
 

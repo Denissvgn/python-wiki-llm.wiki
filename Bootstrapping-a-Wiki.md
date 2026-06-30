@@ -175,8 +175,9 @@ The wiki uses collision-aware naming:
 |---|---|---|
 | Entity | `entities/<ClassName>.md` | `User.md` |
 | Entity collision | includes module context | `pkg_a_cli_Parser.md` |
+| Entity duplicate in one file | occurrence suffix | `Parser_2.md` |
 | Module | `modules/<file_stem>.md` | `cli.md` |
-| Module collision | includes parent dirs | `pkg_a_cli.md` |
+| Module collision | includes parent dirs, then source-path context if needed | `pkg_a_cli.md`, `scripts_compliance_report.md` |
 | Workflow | `workflows/<name>.md` | `user_auth_flow.md` |
 | Infrastructure | transformed source path | `docker-compose_yml.md`, `_github_workflows_ci_yml.md`, `k8s_service_yaml.md` |
 
