@@ -159,11 +159,13 @@ production source. Pass `--include-tests go` to `extract`, `bootstrap`, `sync`,
 `lint`, or `ci-check` when behavior-spec or integration-test files should be
 part of the inventory and generated module pages.
 
-Dependency maps for Go projects use the module path from `go.mod` to resolve
-same-module imports such as `github.com/org/project/internal/pkg`. Standard
-library and external imports are not matched through local file stems, so a
-stdlib import such as `context` will not create a false edge to a local
-`context.go` file.
+Dependency maps for Go projects use the nearest `go.mod` module path to resolve
+same-module imports, including nested module roots in monorepos. For example,
+a file under `libs/client/example/` that imports the module path declared by
+`libs/client/go.mod` links to source files in that nested module instead of
+reporting the import as an undeclared external package. Standard library and
+external imports are not matched through local file stems, so a stdlib import
+such as `context` will not create a false edge to a local `context.go` file.
 
 Supported file extensions include:
 

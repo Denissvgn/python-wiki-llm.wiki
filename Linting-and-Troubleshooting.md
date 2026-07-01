@@ -37,16 +37,17 @@ severity; they are visible in human output and profile JSON but do not make
 `lint` or `ci-check` fail by themselves. If one of those pages exists but the
 current analysis finds no source modules, lint reports a stale architecture
 page issue.
-For monorepos, Python `requirements*.txt` and TypeScript/JavaScript
-`package.json` manifests are scoped to their directory subtree. TypeScript
-imports are resolved through the nearest `tsconfig.json` `baseUrl`/`paths`
-aliases before dependency reconciliation. Generic internal import matching is
-scoped by the importer's language before external dependency reconciliation, so
-same-stem files in other languages do not consume external imports. Dependency
-manifests inside generated agent worktree copies, gitignored directories, and
-other paths outside the default source snapshot boundary are ignored during
-reconciliation. Haskell Cabal manifests are scoped by nearest manifest
-directory; Stack
+For monorepos, Python `requirements*.txt`, TypeScript/JavaScript
+`package.json`, and Go `go.mod` manifests are scoped to their directory subtree.
+Go imports matching the nearest module path, including nested module roots, are
+treated as internal before undeclared/unused reconciliation. TypeScript imports
+are resolved through the nearest `tsconfig.json` `baseUrl`/`paths` aliases before
+dependency reconciliation. Generic internal import matching is scoped by the
+importer's language before external dependency reconciliation, so same-stem
+files in other languages do not consume external imports. Dependency manifests
+inside generated agent worktree copies, gitignored directories, and other paths
+outside the default source snapshot boundary are ignored during reconciliation.
+Haskell Cabal manifests are scoped by nearest manifest directory; Stack
 `extra-deps` and Nix hints are optional only, and the Haskell classifier reports
 only explicit known module-prefix mappings. Go `// indirect` requirements are
 treated as transitive dependencies rather than unused direct imports.
