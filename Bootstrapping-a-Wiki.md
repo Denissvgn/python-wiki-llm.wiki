@@ -19,6 +19,8 @@ By default, `bootstrap` uses full extraction and writes:
   service-client, barrel, and declaration files plus generated
   `## Local dependency map` summaries when dependency analysis is enabled.
 - Workflow pages from the call graph when detected.
+- The `guides/` directory scaffold for agent-authored onboarding, operator,
+  and contributor guides; bootstrap does not generate guide page bodies.
 - User-flow pages with bounded call-sequence diagrams, generated static
   `## Data flow`, boundary effects, and editable `## Behavior`.
   Python process flows expand `if __name__ == "__main__"` wrappers such as
@@ -29,7 +31,7 @@ By default, `bootstrap` uses full extraction and writes:
   Kubernetes manifests, and targeted runtime/config YAML.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
-  grouped links, dependency architecture links when present, and a log link.
+  grouped links, guide links when guide pages exist, dependency architecture links when present, and a log link.
 - `log.md`.
 - `.llm-wiki-manifest.json`.
 - `.llm-wiki-surface.json`, a deterministic machine-readable index of
@@ -179,6 +181,7 @@ The wiki uses collision-aware naming:
 | Module | `modules/<file_stem>.md` | `cli.md` |
 | Module collision | includes parent dirs, then source-path context if needed | `pkg_a_cli.md`, `scripts_compliance_report.md` |
 | Workflow | `workflows/<name>.md` | `user_auth_flow.md` |
+| Guide | `guides/<name>.md` | `operator_onboarding.md` |
 | Infrastructure | transformed source path | `docker-compose_yml.md`, `_github_workflows_ci_yml.md`, `k8s_service_yaml.md` |
 
 These names are generated and validated by the CLI.

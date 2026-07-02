@@ -15,8 +15,9 @@ That generated wiki belongs to the project being documented. It is different fro
 The wiki surface registry defines the canonical Markdown pages and directories.
 Generated diagrams, tables, links, headings, and canonical filenames are
 CLI-owned structure. Agents keep semantic prose current in descriptions,
-workflow notes, `flows/*` `## Behavior` sections, architecture-page `## Notes`
-sections, custom `index.md` notes, and `log.md` summaries.
+workflow notes, guide prose, `flows/*` `## Behavior` sections,
+architecture-page `## Notes` sections, custom `index.md` notes, and `log.md`
+summaries.
 
 | Path | Role | Purpose |
 |---|---|---|
@@ -25,6 +26,7 @@ sections, custom `index.md` notes, and `log.md` summaries.
 | `entities/` | semantic | Pages for classes, interfaces, structs, and similar entities, with generated relationship summaries. |
 | `modules/` | semantic | Pages for source files/modules, with generated local dependency maps when dependency analysis is enabled. |
 | `workflows/` | mixed | Pages for detected or manually maintained cross-module workflows. |
+| `guides/` | semantic | Agent-authored onboarding, operator, and contributor guides. |
 | `flows/` | mixed | User-flow pages generated from detected entry points. |
 | `infrastructure/` | mixed | Pages for Dockerfiles, Compose files, GitHub Actions workflows, Kubernetes manifests, and targeted runtime/config YAML. |
 | `dependencies.md` | mixed | Optional dependency architecture summary. |

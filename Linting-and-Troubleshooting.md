@@ -44,7 +44,9 @@ treated as internal before undeclared/unused reconciliation. TypeScript imports
 are resolved through the nearest `tsconfig.json` `baseUrl`/`paths` aliases before
 dependency reconciliation. Generic internal import matching is scoped by the
 importer's language before external dependency reconciliation, so same-stem
-files in other languages do not consume external imports. Dependency manifests
+files in other languages do not consume external imports. Supported lockfiles
+and exact pins may add optional dependency `versions` metadata, but malformed
+or missing lockfiles do not change lint pass/fail behavior. Dependency manifests
 inside generated agent worktree copies, gitignored directories, and other paths
 outside the default source snapshot boundary are ignored during reconciliation.
 Haskell Cabal manifests are scoped by nearest manifest directory; Stack

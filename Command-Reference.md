@@ -145,7 +145,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. JavaScript `.js` and `.jsx` files use the TypeScript extractor helper and appear in inventory with `language: "javascript"`, including module-only files whose useful signals are imports, exports, constants, or module calls. Unsupported sources are known source extensions without an active extractor. Checked-in hashed or minified JavaScript static bundles under asset output directories are excluded by default and reported under `unsupported_sources.generated_javascript_bundle`; exact `--paths` entries can opt into one bundle file intentionally. Haskell `.hs` and `.lhs` files are registered as built-in source files, so they no longer appear under `unsupported_sources`; normal CLI extraction invokes the prepared Haskell helper and reports the Haskell preparation command if it is missing. Generated agent worktree copies such as `.claude/worktrees/**` are excluded from default snapshots. With `--summary`, JavaScript/TypeScript module metadata is collapsed to compact string arrays for `imports`, `exports`, `constants`, and `module_calls`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`; exact `--paths` entries can opt into one file under an otherwise excluded generated agent worktree. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. JavaScript `.js` and `.jsx` files use the TypeScript extractor helper and appear in inventory with `language: "javascript"`, including module-only files whose useful signals are imports, exports, constants, or module calls. Raw Node `http.createServer` and `https.createServer` calls create HTTP entry points for supported module-level server patterns. Unsupported sources are known source extensions without an active extractor. Checked-in hashed or minified JavaScript static bundles under asset output directories are excluded by default and reported under `unsupported_sources.generated_javascript_bundle`; exact `--paths` entries can opt into one bundle file intentionally. Haskell `.hs` and `.lhs` files are registered as built-in source files, so they no longer appear under `unsupported_sources`; normal CLI extraction invokes the prepared Haskell helper and reports the Haskell preparation command if it is missing. Generated agent worktree copies such as `.claude/worktrees/**` are excluded from default snapshots. With `--summary`, JavaScript/TypeScript module metadata is collapsed to compact string arrays for `imports`, `exports`, `constants`, and `module_calls`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, optional lockfile-backed dependency `versions`, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`; exact `--paths` entries can opt into one file under an otherwise excluded generated agent worktree. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -425,8 +425,8 @@ llm-wiki mcp --transport http --allowed-origin http://127.0.0.1:3000
 
 HTTP mode defaults to `/mcp` and loopback-only access. Use `--allowed-origin` only for trusted local browser-based clients.
 The server exposes registry-backed read-only resources, search, and status
-counts for index, log, entities, modules, workflows, flows, infrastructure,
-dependencies, and load order. It also exposes `get_flow(flow_id)`,
+counts for index, log, entities, modules, workflows, guides, flows,
+infrastructure, dependencies, and load order. It also exposes `get_flow(flow_id)`,
 `get_architecture_page(page)`, and structured graph queries such as
 `query_graph({"type": "callers", "value": "run", "limit": 20})`.
 
@@ -490,7 +490,10 @@ Export and check a static-site-friendly mirror of the canonical wiki.
 ```bash
 llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs
 llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --dry-run --output-format json
+llm-wiki site export --wiki-root sources/code_wikis --out-dir site --format docusaurus
+llm-wiki site export --wiki sources/code_wikis/api --wiki sources/code_wikis/web --out-dir site
 llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
+llm-wiki site check --wiki-root sources/code_wikis --out-dir site
 llm-wiki site check --out-dir site --output-format json
 ```
 
@@ -498,8 +501,11 @@ MkDocs exports write page front matter plus `mkdocs.yml`. Docusaurus exports
 write Docusaurus page front matter plus `sidebars.json`. Generated MkDocs and
 Docusaurus labels may include page-id context when duplicate Markdown headings
 would otherwise make navigation ambiguous. Plain exports can add `llm_wiki`
-page front matter with `--front-matter`. `site check` separates hard `issues`
-from non-failing `warnings` in JSON and text reports.
+page front matter with `--front-matter`. `--wiki-root` and repeated `--wiki`
+enable opt-in hub export/check for multiple source wikis, namespacing output
+under `<out-dir>/<source_id>/` and grouping generated navigation by source ID.
+`site check` separates hard `issues` from non-failing `warnings` in JSON and
+text reports.
 
 See [[Static Site Distribution|Static-Site-Distribution]].
 
@@ -553,8 +559,8 @@ llm-wiki upgrade --force
 ```
 
 `upgrade` maintains the same registry-standard directory set as `init`, adding
-missing directories such as `flows/` idempotently without creating optional
-architecture page placeholders. Existing index, log, semantic wiki pages, and
+missing directories such as `guides/` and `flows/` idempotently without creating
+optional guide pages or architecture page placeholders. Existing index, log, semantic wiki pages, and
 optional architecture pages are preserved. Use `bootstrap` or `sync` when the
 wiki should generate user-flow or dependency architecture pages; `site export`
 and MCP flow resources pick up those pages after they exist.
@@ -569,7 +575,7 @@ llm-wiki status --wiki-dir docs/llm_wiki
 ```
 
 Shows registry-backed wiki page counts for `Entities`, `Modules`,
-`Workflows`, `Flows`, `Infrastructure`, and `Architecture pages`, plus
+`Workflows`, `Guides`, `Flows`, `Infrastructure`, and `Architecture pages`, plus
 configured agent, hook status, quality hints, and circuit breaker state. Missing
 optional flow or architecture surfaces are counted as zero, so older wikis
 remain valid.

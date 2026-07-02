@@ -53,6 +53,10 @@ internal import dependencies separate from the call-only modules touched list.
 The human-authored `## Behavior` section remains the semantic preservation
 boundary.
 
+When existing `guides/*.md` pages are present, `sync` links and counts them
+from `index.md` for discoverability but does not create guide pages or rewrite
+guide bodies.
+
 When `sync` rebuilds `index.md`, it regenerates the registry-backed landing
 page with surface counts, grouped page links, dependency architecture links only
 when those pages exist, and a log link. With semantic preservation enabled, old

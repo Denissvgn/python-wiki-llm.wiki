@@ -137,10 +137,12 @@ sharing the TypeScript helper and dependency reconciliation path.
 Plain `.js` files include named top-level function declarations in their
 `functions` list even when those declarations are local CommonJS helpers. Those
 functions render on module pages only; entity pages remain scoped to
-class/type/declaration-style records. Node `http.createServer` flow discovery is
-currently advisory-only, so lint and CI emit a non-blocking
-`javascript_flow_unsupported` diagnostic when a JavaScript server file has no
-entry-point detector coverage.
+class/type/declaration-style records. Raw Node `http.createServer` and
+`https.createServer` calls create HTTP entry points for deep extraction,
+flow pages, and data-flow summaries. Named handler arguments resolve to the
+handler symbol when available; inline callbacks use a stable module-level
+fallback. Lint and CI keep `javascript_flow_unsupported` only for uncovered
+`createServer` patterns outside the supported raw Node `http`/`https` shape.
 
 ## Go
 
@@ -258,10 +260,13 @@ llm-wiki extract --src-dir . --deep
 Deep output adds detected entry points, per-flow static data-flow summaries, and
 cross-module dependency data to the top-level payload: `entrypoints`,
 `data_flows`, `dependencies.edges`, `dependencies.cycles`, per-language
-`dependencies.external`, and `dependencies.load_order`. Haskell appears under
-`dependencies.external.haskell` when static reconciliation recognizes external
-imports. With partial extract flags, those blocks describe the emitted inventory
-rather than hidden files.
+`dependencies.external`, optional per-language `versions` metadata, and
+`dependencies.load_order`. Version metadata is best-effort from supported
+lockfiles or exact pins and is omitted when unavailable or malformed. Haskell
+appears under `dependencies.external.haskell` when static reconciliation
+recognizes external imports, but Haskell lockfile pinning is out of scope for
+this metadata. With partial extract flags, those blocks describe the emitted
+inventory rather than hidden files.
 The data-flow fields are optional additions under `llm-wiki-extract/v1`; the
 schema version changes only for incompatible changes to existing field shapes.
 

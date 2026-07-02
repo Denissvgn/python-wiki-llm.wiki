@@ -24,6 +24,17 @@ Use JSON output for automation:
 llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --dry-run --output-format json
 ```
 
+Export a multi-wiki hub from source-adapter wikis:
+
+```bash
+llm-wiki site export --wiki-root sources/code_wikis --out-dir site --format docusaurus
+llm-wiki site export --wiki sources/code_wikis/api --wiki sources/code_wikis/web --out-dir site
+```
+
+Hub exports namespace each source wiki under `<out-dir>/<source_id>/`, write a
+top-level hub `index.md`, group MkDocs and Docusaurus navigation by source ID,
+and namespace Docusaurus document IDs to avoid cross-wiki collisions.
+
 `--format` supports `plain`, `mkdocs`, and `docusaurus`. MkDocs exports include
 safe `llm_wiki` metadata front matter in each exported page and write a
 generated `mkdocs.yml` with registry-ordered navigation. Docusaurus exports
@@ -40,6 +51,7 @@ Validate an existing mirror:
 
 ```bash
 llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
+llm-wiki site check --wiki-root sources/code_wikis --out-dir site
 ```
 
 `check` reports hard `issues` for missing mirror pages, broken or unsafe local

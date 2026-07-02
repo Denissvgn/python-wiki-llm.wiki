@@ -155,6 +155,7 @@ llm-wiki ci-check --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --a
   "functions": 31,
   "docker_files": 1,
   "workflows": 2,
+  "guides": 0,
   "cross_references": 14,
   "created_files": ["sources/code_wikis/repo/index.md"],
   "updated_files": [],

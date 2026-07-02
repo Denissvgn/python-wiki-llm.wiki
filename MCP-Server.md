@@ -30,12 +30,12 @@ trusted local clients.
 
 The MCP server exposes read-only tools and resources for:
 
-- wiki search across all registry-backed surfaces, including flows and dependency architecture pages;
+- wiki search across all registry-backed surfaces, including guides, flows, and dependency architecture pages;
 - entity and module page fetches;
 - flow page fetches through `get_flow(flow_id)`;
 - dependency architecture fetches through `get_architecture_page(page)`, where `page` is `dependencies` or `load-order`;
 - bounded documentation graph queries through `query_graph(query)`, with structured requests such as `{"type": "callers", "value": "run", "limit": 20}`;
-- direct resources for index, log, entities, modules, workflows, flows, infrastructure, dependencies, and load order;
+- direct resources for index, log, entities, modules, workflows, guides, flows, infrastructure, dependencies, and load order;
 - token-budgeted context payloads;
 - lint summaries;
 - status information with registry-backed page counts.
@@ -46,7 +46,8 @@ results are read-only JSON-compatible answers from the same documentation graph
 service used by the Python API.
 
 The `get_status` tool returns counts under `pages` for `entities`, `modules`,
-`workflows`, `flows`, `infrastructure`, `dependencies`, and `load-order`.
+`workflows`, `guides`, `flows`, `infrastructure`, `dependencies`, and
+`load-order`.
 It also includes `architecture_pages`, the aggregate count of existing
 dependency architecture pages. Missing optional flow and architecture surfaces
 are reported as zero counts.
