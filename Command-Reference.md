@@ -509,6 +509,27 @@ text reports.
 
 See [[Static Site Distribution|Static-Site-Distribution]].
 
+## `skills`
+
+List, export, and install bundled agent skills — `SKILL.md` workflow
+directories (Claude Code-compatible) shipped inside the package under
+`llm_wiki_cli/skills/`. The first bundled skill is `wiki-sync`, the
+post-change documentation loop: deterministic `sync`, semantic-only prose
+pass, `lint --strict` validation loop, separate `docs(wiki):` commit.
+
+```bash
+llm-wiki skills list
+llm-wiki skills install                          # into ./.claude/skills/
+llm-wiki skills install --skill wiki-sync --force
+llm-wiki skills export --dest ~/.claude/skills
+llm-wiki skills export --dest exported --format json
+```
+
+`install` targets the current project (default `.claude/skills/`, must stay
+inside the project root); `export` accepts any destination. Both keep
+identical existing files and refuse to overwrite locally edited skill files
+without `--force` (reported as `existing_file_differs`, non-zero exit).
+
 ## `metrics`
 
 Show local quality and automation metrics.

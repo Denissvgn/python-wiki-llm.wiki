@@ -68,6 +68,24 @@ You can generate the prompt manually:
 llm-wiki generate-prompt --print
 ```
 
+## Bundled Agent Skills
+
+The package ships reusable agent skills — `SKILL.md` workflow directories
+(Claude Code-compatible) — under `llm_wiki_cli/skills/`. The first bundled
+skill is `wiki-sync`: the post-change documentation loop (deterministic
+`sync`, semantic-only prose pass, `lint --strict` validation loop, separate
+`docs(wiki):` commit) plus a guardrail reference describing which wiki
+surfaces an agent may edit.
+
+```bash
+llm-wiki skills list
+llm-wiki skills install                        # into ./.claude/skills/
+llm-wiki skills export --dest ~/.claude/skills # personal skills directory
+```
+
+Locally edited skill files are never overwritten without `--force`. See
+[[Command Reference|Command-Reference]] for details.
+
 ## Choosing an Agent
 
 Use a prompt-only workflow when:
