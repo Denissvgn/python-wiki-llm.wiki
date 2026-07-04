@@ -43,7 +43,10 @@ The MCP server exposes read-only tools and resources for:
 `query_graph` supports `flow_for_entrypoint`, `data_flow_for_entrypoint`,
 `callers`, `callees`, `dependency_neighborhood`, and `pages_for_symbol`. Query
 results are read-only JSON-compatible answers from the same documentation graph
-service used by the Python API.
+service used by the Python API. Caller and callee results are bounded from raw
+call edges and set `truncated: true` when the requested limit hides additional
+edges. Page mappings are bounded as well, so use the selected file path or
+module page when a complete owner-page answer matters.
 
 The `get_status` tool returns counts under `pages` for `entities`, `modules`,
 `workflows`, `guides`, `flows`, `infrastructure`, `dependencies`, and

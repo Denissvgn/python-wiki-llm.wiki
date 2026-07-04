@@ -45,6 +45,14 @@ page-id context such as `agent / ArtifactStore` to keep navigation
 unambiguous. Add `--front-matter` to include `llm_wiki` metadata in plain
 exports.
 
+MkDocs exports set `docs_dir: "."` and `site_dir: "../_site"` in the generated
+config. Run `mkdocs build --strict -f site/mkdocs.yml` from the project root or
+with an explicit config path; the built site is written to `_site` next to the
+export directory, not inside `site/`. Docusaurus exports are content-only: they
+include Markdown pages and `sidebars.json`, but not `package.json` or
+`docusaurus.config.js`, so build them from an existing Docusaurus app that owns
+the exported docs directory.
+
 ## Check
 
 Validate an existing mirror:

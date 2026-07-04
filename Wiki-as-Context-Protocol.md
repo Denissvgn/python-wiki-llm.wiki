@@ -56,6 +56,12 @@ Successful responses include:
 
 The token budget and `used_tokens` apply to the file-priority payload. Graph and surface sections are separately bounded so agents can request graph-relevant context without displacing changed-file context.
 
+Symbol graph queries report bounded raw call-edge data for `callers` and
+`callees`. If more raw results exist than the query limit, the corresponding
+result sets `truncated: true`; do not treat the returned list as the complete
+blast radius. `pages_for_symbol` is also bounded, so a truncated page list can
+omit an otherwise valid owner page that should be checked directly.
+
 Invalid requests return `ok: false` with an `invalid_request` error payload and
 exit code `1`. Extractor failures are reported the same way with `field: src_dir`, so protocol and MCP callers receive structured errors instead of having the process terminated by an internal `sys.exit`.
 
