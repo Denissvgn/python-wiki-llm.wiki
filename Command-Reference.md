@@ -96,10 +96,16 @@ lint, CI, and extraction hot path.
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
+llm-wiki prepare-extractors --src-dir /path/to/repo --allow-external-src --cache-dir .cache/llm-wiki-helpers
 llm-wiki prepare-extractors --language typescript --language go --language rust
 llm-wiki prepare-extractors --language haskell
 llm-wiki prepare-extractors --cache-dir .cache/llm-wiki-helpers
 ```
+
+Pass `--allow-external-src` only when `--src-dir` points to a trusted source
+root outside the current project. The flag relaxes source reads only; helper
+cache paths remain explicit caller-selected outputs, and wiki/output write
+paths keep their normal project-root guards.
 
 When `--language` is omitted, the command prepares only helpers needed by the
 current source tree. The helper cache root is resolved in this order:
@@ -145,7 +151,7 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. JavaScript `.js` and `.jsx` files use the TypeScript extractor helper and appear in inventory with `language: "javascript"`, including module-only files whose useful signals are imports, exports, constants, or module calls. Raw Node `http.createServer` and `https.createServer` calls create HTTP entry points for supported module-level server patterns. Unsupported sources are known source extensions without an active extractor. Checked-in hashed or minified JavaScript static bundles under asset output directories are excluded by default and reported under `unsupported_sources.generated_javascript_bundle`; exact `--paths` entries can opt into one bundle file intentionally. Haskell `.hs` and `.lhs` files are registered as built-in source files, so they no longer appear under `unsupported_sources`; normal CLI extraction invokes the prepared Haskell helper and reports the Haskell preparation command if it is missing. Generated agent worktree copies such as `.claude/worktrees/**` are excluded from default snapshots. With `--summary`, JavaScript/TypeScript module metadata is collapsed to compact string arrays for `imports`, `exports`, `constants`, and `module_calls`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, optional lockfile-backed dependency `versions`, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`; exact `--paths` entries can opt into one file under an otherwise excluded generated agent worktree. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. JavaScript `.js` and `.jsx` files use the TypeScript extractor helper and appear in inventory with `language: "javascript"`, including module-only files whose useful signals are imports, exports, constants, or module calls. Raw Node `http.createServer` and `https.createServer` calls create HTTP entry points for supported module-level server patterns. Go `net/http` server patterns such as `http.HandleFunc`, `http.Server`, and `ListenAndServe` create HTTP entry points, and Haskell Servant/Warp patterns such as `Application`, `serve`, and `run` create HTTP entry points when the source inventory is available. Unsupported sources are known source extensions without an active extractor. Checked-in hashed or minified JavaScript static bundles under asset output directories are excluded by default and reported under `unsupported_sources.generated_javascript_bundle`; exact `--paths` entries can opt into one bundle file intentionally. Haskell `.hs` and `.lhs` files are registered as built-in source files, so they no longer appear under `unsupported_sources`; normal CLI extraction invokes the prepared Haskell helper and reports the Haskell preparation command if it is missing. Generated agent worktree copies such as `.claude/worktrees/**` are excluded from default snapshots. With `--summary`, JavaScript/TypeScript module metadata is collapsed to compact string arrays for `imports`, `exports`, `constants`, and `module_calls`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, optional lockfile-backed dependency `versions`, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`; exact `--paths` entries can opt into one file under an otherwise excluded generated agent worktree. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
 
 ## `sync`
 
@@ -465,9 +471,14 @@ Manage shared team policy and generated-wiki conflict resolution.
 ```bash
 llm-wiki team init --wiki-dir docs/llm_wiki
 llm-wiki team check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki team check --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 llm-wiki team resolve-conflicts --wiki-dir docs/llm_wiki
 llm-wiki team resolve-conflicts --write --wiki-dir docs/llm_wiki
 ```
+
+`team check --allow-external-src` permits trusted source reads outside the
+current project. `team resolve-conflicts` remains wiki-write scoped and does not
+need the source-read flag.
 
 See [[Team Workflows|Team-Workflows]].
 
@@ -513,9 +524,8 @@ See [[Static Site Distribution|Static-Site-Distribution]].
 
 List, export, and install bundled agent skills — `SKILL.md` workflow
 directories (Claude Code-compatible) shipped inside the package under
-`llm_wiki_cli/skills/`. The first bundled skill is `wiki-sync`, the
-post-change documentation loop: deterministic `sync`, semantic-only prose
-pass, `lint --strict` validation loop, separate `docs(wiki):` commit.
+`llm_wiki_cli/skills/`. Bundled skills include `wiki-sync`, `wiki-bootstrap`,
+`attack-surface`, `dep-audit`, and `doc-review`.
 
 ```bash
 llm-wiki skills list

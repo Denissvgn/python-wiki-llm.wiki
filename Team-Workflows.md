@@ -16,9 +16,15 @@ Commit `.llm-wiki/team.json` when the policy should apply to everyone.
 
 ```bash
 llm-wiki team check --src-dir . --wiki-dir docs/llm_wiki
+llm-wiki team check --src-dir /path/to/repo --allow-external-src --wiki-dir docs/llm_wiki
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 ```
+
+Use `--allow-external-src` only for trusted source roots outside the current
+project. The flag changes the source-read boundary for `team check`; wiki write
+paths and conflict-resolution writes remain constrained by the normal wiki-dir
+rules.
 
 `lint` and `ci-check` include team issues when a team config is present.
 

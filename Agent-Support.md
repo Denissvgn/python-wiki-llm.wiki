@@ -71,11 +71,18 @@ llm-wiki generate-prompt --print
 ## Bundled Agent Skills
 
 The package ships reusable agent skills — `SKILL.md` workflow directories
-(Claude Code-compatible) — under `llm_wiki_cli/skills/`. The first bundled
-skill is `wiki-sync`: the post-change documentation loop (deterministic
-`sync`, semantic-only prose pass, `lint --strict` validation loop, separate
-`docs(wiki):` commit) plus a guardrail reference describing which wiki
-surfaces an agent may edit.
+(Claude Code-compatible) — under `llm_wiki_cli/skills/`. Bundled skills include:
+
+- `wiki-sync`: post-change documentation sync with deterministic updates,
+  semantic-only prose edits, strict lint, and a separate wiki commit.
+- `wiki-bootstrap`: first-time wiki creation with deterministic bootstrap,
+  centrality-ranked semantic follow-through, and a resumable remainder backlog.
+- `attack-surface`: deep read-only extraction, security-model discovery,
+  data-flow gap/truncation review, and prioritized exposure reporting.
+- `dep-audit`: dependency diagnostic triage for cycles, undeclared,
+  unused, visibility, and documentation-drift findings.
+- `doc-review`: documentation finding triage from review JSON, branch diffs,
+  lint reports, or sync diagnostics.
 
 ```bash
 llm-wiki skills list

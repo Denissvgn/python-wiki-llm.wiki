@@ -161,6 +161,10 @@ production source. Pass `--include-tests go` to `extract`, `bootstrap`, `sync`,
 `lint`, or `ci-check` when behavior-spec or integration-test files should be
 part of the inventory and generated module pages.
 
+Deep extraction promotes common Go `net/http` server surfaces to HTTP entry
+points when source inventory is available. Supported hints include
+`http.HandleFunc`, `http.Server`, and `ListenAndServe`.
+
 Dependency maps for Go projects use the nearest `go.mod` module path to resolve
 same-module imports, including nested module roots in monorepos. For example,
 a file under `libs/client/example/` that imports the module path declared by
@@ -203,6 +207,10 @@ Generated Haskell module pages display declared module names,
 import qualification and aliases, top-level signatures and values, and
 type-oriented declarations such as data, newtype, type alias, type class,
 and instance entries.
+
+Deep extraction promotes common Haskell Servant/Warp surfaces to HTTP entry
+points when source inventory is available. Supported hints include
+`Application`, `serve`, and `run` patterns.
 
 Supported file extensions include:
 
