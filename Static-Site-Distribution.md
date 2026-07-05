@@ -30,6 +30,12 @@ reference material, and moves the exhaustive generated index to
 default site names, missing guides, oversized landing pages, and placeholder
 text in primary human docs.
 
+When the user profile fails because guides or narrative docs are missing, run
+the bundled `user-docs-author` skill before publishing. That workflow starts
+from deterministic `sync`, `lint`, `site export --profile user`, and
+`site check` output, then writes only evidence-linked semantic wiki prose and
+rechecks the exported site before handoff.
+
 MkDocs defaults are suitable for hosted docs. For a static handoff opened
 directly from disk, opt into file-friendly output:
 

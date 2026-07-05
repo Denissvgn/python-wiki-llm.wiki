@@ -83,6 +83,9 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
   unused, visibility, and documentation-drift findings.
 - `doc-review`: documentation finding triage from review JSON, branch diffs,
   lint reports, or sync diagnostics.
+- `user-docs-author`: full user documentation authoring from deterministic
+  `sync`/`lint`/`site export --profile user`/`site check` evidence, with
+  semantic guide prose and validation-backed adjustment.
 
 ```bash
 llm-wiki skills list
