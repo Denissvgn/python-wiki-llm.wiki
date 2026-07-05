@@ -9,8 +9,37 @@ output; keep semantic edits in the canonical wiki and regenerate the mirror.
 Write a MkDocs-compatible Markdown mirror:
 
 ```bash
-llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile reference
 ```
+
+`--profile reference` is the default agent/reference mirror. It keeps the
+canonical wiki shape and exposes generated entities, modules, workflows, and
+architecture pages as the primary navigation.
+
+For a human-facing documentation site, publish the user profile with a real site
+name:
+
+```bash
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile user --site-name "Project Docs"
+```
+
+The user profile writes a concise root landing page, expects at least one
+authored guide page, groups product and operations surfaces ahead of generated
+reference material, and moves the exhaustive generated index to
+`generated-reference.md`. `site check --profile user --site-name ...` fails on
+default site names, missing guides, oversized landing pages, and placeholder
+text in primary human docs.
+
+MkDocs defaults are suitable for hosted docs. For a static handoff opened
+directly from disk, opt into file-friendly output:
+
+```bash
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile user --site-name "Project Docs" --file-friendly
+```
+
+`--file-friendly` is MkDocs-only. It writes `use_directory_urls: false`, a small
+MkDocs theme override for file-safe home links, and reports
+`distribution_mode: "file"` in JSON and text output.
 
 Preview planned writes without changing files:
 
@@ -60,6 +89,7 @@ Validate an existing mirror:
 ```bash
 llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
 llm-wiki site check --wiki-root sources/code_wikis --out-dir site
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --profile user --site-name "Project Docs"
 ```
 
 `check` reports hard `issues` for missing mirror pages, broken or unsafe local
@@ -73,8 +103,18 @@ nonzero only when hard issues are present:
 llm-wiki site check --out-dir site --output-format json
 ```
 
-The command does not run MkDocs, Docusaurus, Node, Mermaid CLI, or network
-calls. The generated MkDocs config includes comments noting that Mermaid fences
-are preserved and need a site-side Mermaid plugin to render diagrams.
-Docusaurus exports escape MDX-sensitive text outside inline code and fenced code
-while preserving Mermaid fences.
+The source mirror check does not run MkDocs, Docusaurus, Node, Mermaid CLI, or
+network calls. After an external builder writes HTML, validate built links with
+the distribution contract that matches the generated config:
+
+```bash
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --built-site-dir _site --link-mode http
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --built-site-dir _site --link-mode file --profile user --site-name "Project Docs"
+```
+
+`--link-mode http` accepts MkDocs directory URLs that resolve to `index.html`.
+`--link-mode file` requires concrete `.html` targets and reports
+directory-style links as hard issues. The generated MkDocs config includes
+comments noting that Mermaid fences are preserved and need a site-side Mermaid
+plugin to render diagrams. Docusaurus exports escape MDX-sensitive text outside
+inline code and fenced code while preserving Mermaid fences.

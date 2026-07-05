@@ -499,11 +499,16 @@ See [[Obsidian Integration|Obsidian-Integration]].
 Export and check a static-site-friendly mirror of the canonical wiki.
 
 ```bash
-llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile reference
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile user --site-name "Project Docs"
+llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --profile user --site-name "Project Docs" --file-friendly
 llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --dry-run --output-format json
 llm-wiki site export --wiki-root sources/code_wikis --out-dir site --format docusaurus
 llm-wiki site export --wiki sources/code_wikis/api --wiki sources/code_wikis/web --out-dir site
 llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --profile user --site-name "Project Docs"
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --built-site-dir _site --link-mode http
+llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --built-site-dir _site --link-mode file --profile user --site-name "Project Docs"
 llm-wiki site check --wiki-root sources/code_wikis --out-dir site
 llm-wiki site check --out-dir site --output-format json
 ```
@@ -512,11 +517,20 @@ MkDocs exports write page front matter plus `mkdocs.yml`. Docusaurus exports
 write Docusaurus page front matter plus `sidebars.json`. Generated MkDocs and
 Docusaurus labels may include page-id context when duplicate Markdown headings
 would otherwise make navigation ambiguous. Plain exports can add `llm_wiki`
-page front matter with `--front-matter`. `--wiki-root` and repeated `--wiki`
-enable opt-in hub export/check for multiple source wikis, namespacing output
-under `<out-dir>/<source_id>/` and grouping generated navigation by source ID.
-`site check` separates hard `issues` from non-failing `warnings` in JSON and
-text reports.
+page front matter with `--front-matter`. `--profile reference` is the default
+agent/reference mirror. `--profile user --site-name ...` writes a concise human
+landing page, expects guide pages, and moves the generated inventory to
+`generated-reference.md`; user-profile checks add quality gates for missing
+guides, default site names, oversized landing pages, and placeholder text in
+primary docs. `--file-friendly` is MkDocs-only and targets direct disk
+handoffs by writing direct-file-safe configuration. After a builder writes
+HTML, `site check --built-site-dir _site --link-mode http|file` validates
+built links; `http` accepts hosted MkDocs directory URLs, while `file` requires
+concrete `.html` targets. `--wiki-root` and repeated `--wiki` enable opt-in
+hub export/check for multiple source wikis, namespacing output under
+`<out-dir>/<source_id>/` and grouping generated navigation by source ID. `site
+check` separates hard `issues` from non-failing `warnings` in JSON and text
+reports.
 
 See [[Static Site Distribution|Static-Site-Distribution]].
 
