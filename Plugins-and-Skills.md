@@ -78,6 +78,24 @@ so install plugins only from paths you control.
 Installed skill blocks are refreshed by `init`, `install`, and `upgrade`, and
 are removed when the plugin is removed.
 
+## Bundled Skills
+
+The package also ships bundled skills that can be listed, installed, or
+exported without writing a plugin:
+
+```bash
+llm-wiki skills list
+llm-wiki skills install
+llm-wiki skills export --dest exported-skills
+```
+
+Bundled documentation skills include `wiki-sync`, `wiki-bootstrap`,
+`user-docs-author`, `publish-docs`, `doc-review`, `onboarding-guide`, and
+`usage-examples`. The `usage-examples` skill captures real command output,
+screenshots, or recordings into `assets/<surface>/<page-stem>/`, validates
+media links, and records deferred capture blockers instead of staging fake
+captures.
+
 ## Safety Rules
 
 Plugin manifests are validated before install. Component paths cannot escape the

@@ -15,6 +15,7 @@ It exits `0` when the wiki is healthy and `1` when issues are found.
 `lint` checks for:
 
 - Broken local Markdown links.
+- Broken local media links for image and video usage assets.
 - Orphan pages.
 - Undocumented classes.
 - Stale entity pages.
@@ -62,6 +63,15 @@ syntax-only inventory during normal lint and CI runs when it has been prepared
 explicitly.
 
 Archived legacy pages under `legacy/` are ignored by lint.
+
+Media files under `assets/` are semantic, agent-owned documentation assets.
+Markdown image embeds and raw `<img>`, `<video>`, and `<source>` tags are
+recognized for `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.mp4`, and
+`.webm` files. Missing referenced media is a hard `media_link_broken` issue.
+Missing image alt text, media files above the default 2 MB threshold, and
+unreferenced media files are warning diagnostics:
+`media_missing_alt_text`, `media_oversize`, and `media_orphan`. Tune the size
+warning with `--media-size-warn-bytes`.
 
 ## Profile and Cache Diagnostics
 

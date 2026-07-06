@@ -83,6 +83,13 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
   unused, visibility, and documentation-drift findings.
 - `doc-review`: documentation finding triage from review JSON, branch diffs,
   lint reports, or sync diagnostics.
+- `onboarding-guide`: persona-scoped "start here" guide authoring from current
+  wiki evidence.
+- `publish-docs`: static-site export/check plus real builder handoff when the
+  builder is installed.
+- `usage-examples`: evidence-linked screenshots, recordings, and command
+  output attached under `assets/<surface>/<page-stem>/` with lint and built
+  media checks.
 - `user-docs-author`: full user documentation authoring from deterministic
   `sync`/`lint`/`site export --profile user`/`site check` evidence, with
   semantic guide prose and validation-backed adjustment.

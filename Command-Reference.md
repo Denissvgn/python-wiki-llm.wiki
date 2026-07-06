@@ -244,6 +244,7 @@ llm-wiki lint --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --profile
 llm-wiki lint --no-cache
 llm-wiki lint --rebuild-cache
+llm-wiki lint --media-size-warn-bytes 4194304
 ```
 
 Returns exit code `1` when issues are found, so it can be used in CI.
@@ -266,6 +267,8 @@ Important flags:
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source
   tree outside the current working directory; `--wiki-dir` remains under
   the project-root write guard.
+- `--media-size-warn-bytes`: warning threshold for referenced media assets
+  under `assets/`; default is 2 MB.
 
 With `--profile`, stdout stays valid JSON even when a source extractor fails;
 the failure is reported as an `extractor_failure` issue and the process exits
@@ -294,6 +297,11 @@ as info diagnostics, not failures.
 When generated entity/module diagram sections exist, lint validates Mermaid
 `click` links as hard broken-link issues and reports over-large generated
 diagrams as warning diagnostics with page and section targets.
+When semantic wiki pages embed local image or video files, lint validates those
+targets separately from Markdown page links. Missing media is a hard
+`media_link_broken` issue. Missing image alt text, media over the configured
+size threshold, and unreferenced files under `assets/` are warning diagnostics:
+`media_missing_alt_text`, `media_oversize`, and `media_orphan`.
 When flow pages exist, lint also reports generated data-flow gaps, such as
 unresolved calls that static analysis cannot classify, as warning diagnostics.
 
@@ -522,11 +530,15 @@ agent/reference mirror. `--profile user --site-name ...` writes a concise human
 landing page, expects guide pages, and moves the generated inventory to
 `generated-reference.md`; user-profile checks add quality gates for missing
 guides, default site names, oversized landing pages, and placeholder text in
-primary docs. `--file-friendly` is MkDocs-only and targets direct disk
-handoffs by writing direct-file-safe configuration. After a builder writes
-HTML, `site check --built-site-dir _site --link-mode http|file` validates
-built links; `http` accepts hosted MkDocs directory URLs, while `file` requires
-concrete `.html` targets. `--wiki-root` and repeated `--wiki` enable opt-in
+primary docs. Usage media should live under
+`assets/<surface>/<page-stem>/<name>.<ext>`; `site export` copies referenced
+media assets into the mirror and reports asset operations separately from page
+operations. `--file-friendly` is MkDocs-only and targets direct disk handoffs
+by writing direct-file-safe configuration. After a builder writes HTML,
+`site check --built-site-dir _site --link-mode http|file` validates built links
+and built media targets from `<img>`, `<video>`, and `<source>` tags; `http`
+accepts hosted MkDocs directory URLs, while `file` requires concrete `.html`
+targets. `--wiki-root` and repeated `--wiki` enable opt-in
 hub export/check for multiple source wikis, namespacing output under
 `<out-dir>/<source_id>/` and grouping generated navigation by source ID. `site
 check` separates hard `issues` from non-failing `warnings` in JSON and text
@@ -540,7 +552,7 @@ List, export, and install bundled agent skills — `SKILL.md` workflow
 directories (Claude Code-compatible) shipped inside the package under
 `llm_wiki_cli/skills/`. Bundled skills include `wiki-sync`, `wiki-bootstrap`,
 `attack-surface`, `dep-audit`, `doc-review`, `onboarding-guide`,
-`publish-docs`, and `user-docs-author`.
+`publish-docs`, `usage-examples`, and `user-docs-author`.
 
 ```bash
 llm-wiki skills list
