@@ -83,6 +83,9 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
   unused, visibility, and documentation-drift findings.
 - `doc-review`: documentation finding triage from review JSON, branch diffs,
   lint reports, or sync diagnostics.
+- `usage-examples`: real usage evidence capture, media attachment under
+  `assets/<surface>/<page-stem>/`, media validation cleanup, and honest
+  capture-blocker reporting.
 - `onboarding-guide`: persona-scoped "start here" guide authoring from current
   wiki evidence.
 - `publish-docs`: static-site export/check plus real builder handoff when the

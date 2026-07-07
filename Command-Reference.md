@@ -298,10 +298,16 @@ When generated entity/module diagram sections exist, lint validates Mermaid
 `click` links as hard broken-link issues and reports over-large generated
 diagrams as warning diagnostics with page and section targets.
 When semantic wiki pages embed local image or video files, lint validates those
-targets separately from Markdown page links. Missing media is a hard
-`media_link_broken` issue. Missing image alt text, media over the configured
-size threshold, and unreferenced files under `assets/` are warning diagnostics:
-`media_missing_alt_text`, `media_oversize`, and `media_orphan`.
+targets separately from Markdown page links. Inline media links,
+reference-style images, raw media HTML, and local `srcset` candidates are
+recognized; fenced examples are ignored by the media pass. Missing media is a
+hard `media_link_broken` issue. Missing image alt text, media over the
+configured size threshold, unreferenced files under `assets/`, media outside
+the preferred `assets/` convention, unrecognized non-hidden files under
+`assets/`, and symlinked media that resolves outside the wiki root are warning
+diagnostics: `media_missing_alt_text`, `media_oversize`, `media_orphan`,
+`media_outside_assets`, `asset_unrecognized_type`, and
+`media_symlink_escape`.
 When flow pages exist, lint also reports generated data-flow gaps, such as
 unresolved calls that static analysis cannot classify, as warning diagnostics.
 
@@ -532,11 +538,14 @@ landing page, expects guide pages, and moves the generated inventory to
 guides, default site names, oversized landing pages, and placeholder text in
 primary docs. Usage media should live under
 `assets/<surface>/<page-stem>/<name>.<ext>`; `site export` copies referenced
-media assets into the mirror and reports asset operations separately from page
-operations. `--file-friendly` is MkDocs-only and targets direct disk handoffs
-by writing direct-file-safe configuration. After a builder writes HTML,
+media into the mirror, including page-local media outside `assets/` when it
+resolves inside the wiki root, and reports asset operations separately from
+page operations. Local `srcset` candidates are mirrored and checked too.
+`--file-friendly` is MkDocs-only and targets direct disk handoffs by writing
+direct-file-safe configuration. After a builder writes HTML,
 `site check --built-site-dir _site --link-mode http|file` validates built links
-and built media targets from `<img>`, `<video>`, and `<source>` tags; `http`
+and built media targets from `<img>`, `<video>`, `<source>`, and local
+`srcset` attributes; `http`
 accepts hosted MkDocs directory URLs, while `file` requires concrete `.html`
 targets. `--wiki-root` and repeated `--wiki` enable opt-in
 hub export/check for multiple source wikis, namespacing output under

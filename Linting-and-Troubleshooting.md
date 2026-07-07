@@ -65,13 +65,18 @@ explicitly.
 Archived legacy pages under `legacy/` are ignored by lint.
 
 Media files under `assets/` are semantic, agent-owned documentation assets.
-Markdown image embeds and raw `<img>`, `<video>`, and `<source>` tags are
+Markdown image embeds and media links, same-page reference-style images, raw
+`<img>`, `<video>`, and `<source>` tags, and local `srcset` candidates are
 recognized for `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.mp4`, and
-`.webm` files. Missing referenced media is a hard `media_link_broken` issue.
-Missing image alt text, media files above the default 2 MB threshold, and
-unreferenced media files are warning diagnostics:
-`media_missing_alt_text`, `media_oversize`, and `media_orphan`. Tune the size
-warning with `--media-size-warn-bytes`.
+`.webm` files. Fenced examples are ignored by media lint. Missing referenced
+media is a hard `media_link_broken` issue. Missing image alt text, media files
+above the default 2 MB threshold, unreferenced media files, page-local media
+outside `assets/`, unrecognized non-hidden files under `assets/`, and
+symlinked media that resolves outside the wiki root are warning diagnostics:
+`media_missing_alt_text`, `media_oversize`, `media_orphan`,
+`media_outside_assets`, `asset_unrecognized_type`, and
+`media_symlink_escape`. Tune the size warning with
+`--media-size-warn-bytes`.
 
 ## Profile and Cache Diagnostics
 

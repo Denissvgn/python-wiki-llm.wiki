@@ -47,13 +47,16 @@ llm-wiki site export --wiki-dir docs/llm_wiki --out-dir site --format mkdocs --p
 MkDocs theme override for file-safe home links, and reports
 `distribution_mode: "file"` in JSON and text output.
 
-Usage screenshots, recordings, and other authored media belong in the
+Usage screenshots, recordings, and other authored media should live in the
 agent-owned `assets/` surface. Use the mirrored path convention
 `assets/<surface>/<page-stem>/<name>.<ext>`, for example
 `assets/guides/site-export/export-result.svg` for
 `guides/site-export.md`. `site export` copies referenced `.png`, `.jpg`,
-`.jpeg`, `.webp`, `.gif`, `.svg`, `.mp4`, and `.webm` assets into the mirror
-and reports asset operations separately from page operations.
+`.jpeg`, `.webp`, `.gif`, `.svg`, `.mp4`, and `.webm` media into the mirror,
+including media stored beside a page outside `assets/` when it resolves inside
+the wiki root. Local `srcset` candidates are mirrored too. Symlinked media
+that resolves outside the wiki root is warning-visible and is not mirrored.
+Asset operations are reported separately from page operations.
 
 Preview planned writes without changing files:
 
@@ -129,8 +132,9 @@ llm-wiki site check --wiki-dir docs/llm_wiki --out-dir site --built-site-dir _si
 `--link-mode http` accepts MkDocs directory URLs that resolve to `index.html`.
 `--link-mode file` requires concrete `.html` targets and reports
 directory-style links as hard issues. Built-site checks also validate media
-targets from `<img>`, `<video>`, and `<source>` tags, so copied usage assets
-are checked after the real builder has produced HTML. The generated MkDocs
+targets and local `srcset` candidates from `<img>`, `<video>`, and `<source>`
+tags, so copied usage assets are checked after the real builder has produced
+HTML. The generated MkDocs
 config includes comments noting that Mermaid fences are preserved and need a
 site-side Mermaid plugin to render diagrams. Docusaurus exports escape
 MDX-sensitive text outside inline code and fenced code while preserving Mermaid

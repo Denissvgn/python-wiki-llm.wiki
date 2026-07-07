@@ -93,8 +93,9 @@ Bundled documentation skills include `wiki-sync`, `wiki-bootstrap`,
 `user-docs-author`, `publish-docs`, `doc-review`, `onboarding-guide`, and
 `usage-examples`. The `usage-examples` skill captures real command output,
 screenshots, or recordings into `assets/<surface>/<page-stem>/`, validates
-media links, and records deferred capture blockers instead of staging fake
-captures.
+media links and local `srcset` candidates, treats page-local media outside
+`assets/` as cleanup work even though export mirrors it, and records deferred
+capture blockers instead of staging fake captures.
 
 ## Safety Rules
 
