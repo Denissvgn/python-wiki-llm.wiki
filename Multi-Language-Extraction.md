@@ -6,7 +6,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 
 | Language | Extractor | Requirements |
 |---|---|---|
-| Python | stdlib `ast` | Python 3.9+ |
+| Python | stdlib `ast` | Python 3.10+ |
 | TypeScript/JavaScript/TSX/JSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |

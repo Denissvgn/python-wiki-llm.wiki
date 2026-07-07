@@ -36,7 +36,7 @@ The Python import package remains `llm_wiki_cli`; only the PyPI distribution nam
 
 ## Python Version
 
-The package requires Python 3.9 or newer. The project CI currently tests Python 3.9, 3.12, and 3.13 on Ubuntu, macOS, and Windows.
+The package requires Python 3.10 or newer. The project CI currently tests Python 3.10 and 3.13 on Ubuntu, macOS, and Windows.
 
 ## Runtime Dependencies
 
@@ -57,7 +57,7 @@ Optional package extras are declared for language groups, but non-Python extract
 
 | Language | Required toolchain | Notes |
 |---|---|---|
-| Python | Python 3.9+ | Included through stdlib `ast`. |
+| Python | Python 3.10+ | Included through stdlib `ast`. |
 | TypeScript/JavaScript/TSX/JSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
 | Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
 | Rust | Cargo/Rust toolchain | Required by `prepare-extractors` for the Rust helper. |

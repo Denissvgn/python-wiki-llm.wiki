@@ -3,7 +3,7 @@
 `llm-wiki mcp` runs a local, read-only MCP server for agents and editor tools
 that need structured access to the wiki and source inventory.
 
-Install the optional dependency first. MCP support requires Python 3.10 or newer because the official MCP Python SDK does not support Python 3.9:
+Install the optional dependency first. MCP support requires Python 3.10 or newer:
 
 ```bash
 pip install "agent-wiki-cli[mcp]"

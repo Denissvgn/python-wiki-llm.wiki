@@ -10,14 +10,18 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 0.6.1
+version = 1.2.0
 ```
 
-The latest stamped release documented in `CHANGELOG.md` is `0.6.1` (2026-06-14).
+The latest stamped release documented in `CHANGELOG.md` is `1.2.0` (2026-07-08).
 
 ## Current Release
 
-Version `0.6.1` fixes extractor inventory loader return annotations and adds contract coverage for empty-dict fallback behavior. The current `[Unreleased]` section contains the Milestone 4 documentation-surface work, including registry-backed wiki surfaces, static-site export/check, MCP graph resources, Python API graph wrappers, context filters, plugin component types, migration closure, and the M4 dogfood smoke.
+Version `1.2.0` raises the supported Python floor to 3.10, reduces CI to
+Python 3.10 and 3.13 across Ubuntu, macOS, and Windows, stabilizes
+cross-platform extractor tests, and ships the M4 sample plugin consistently in
+source checkouts, sdists, and wheels. Installed packages can export the bundled
+sample with `llm-wiki plugins samples export m4-documentation-hooks`.
 
 ## Manual Version Bump
 
@@ -46,7 +50,10 @@ llm-wiki release --changelog CHANGELOG.md
 llm-wiki release --stage
 ```
 
-The changelog follows Keep a Changelog and Semantic Versioning. The current `[Unreleased]` section compares `v0.6.1...HEAD`.
+The changelog follows Keep a Changelog and Semantic Versioning. For release
+prep, verify the current `[Unreleased]` section is empty or contains only
+post-release notes, and verify the latest stamped section matches
+`pyproject.toml`.
 
 ## Build Locally
 
@@ -84,19 +91,11 @@ Review:
 - `CHANGELOG.md`.
 - GitHub Actions CI status.
 - Package metadata and README rendering.
-- `M4_RELEASE_READINESS.md` for the documentation-surface verification matrix
-  when closing M4 work.
 
-## M4 Release Readiness
-
-`M4_RELEASE_READINESS.md` is the durable matrix for the Milestone 4
-documentation-surface closure. It records the canonical wiki surface registry,
-landing page, surface index, `flows/`, `dependencies.md`, `load-order.md`,
-static-site export/check, Obsidian mirror, MCP graph tools, Python API wrappers,
-context filters, plugin component types, migration/upgrade compatibility, and
-dogfood evidence. It also records local `.venv` verification commands and the
-compatible CI matrix for Ubuntu, macOS, and Windows on Python 3.9, 3.12, and
-3.13.
+For the 1.2.x release line, run the focused release/package tests, the full
+pytest suite, Ruff, Pyright, `compileall`, package build, artifact inspection,
+CLI smoke checks, and `git diff --check`. Record any local blockers directly in
+the release PR body instead of implying skipped commands passed.
 
 ## After Publishing
 

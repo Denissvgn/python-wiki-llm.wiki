@@ -45,11 +45,11 @@ checks the mirror, and verifies generated Mermaid output stays bounded:
 .venv/bin/pytest tests/test_bootstrap.py::TestGenerateFlowMd tests/test_m4_dogfood.py -q
 ```
 
-For M4 release-readiness closure, also run the matrix recorded in
-`M4_RELEASE_READINESS.md`: focused metadata/release tests, MCP/API/context/site
-export/plugin tests, `compileall`, package build, broad `.venv/bin/pytest -q`,
-and `git diff --check`. Record any local blockers plainly in the matrix instead
-of implying skipped commands passed.
+For release-readiness closure, also run the focused metadata/release tests,
+MCP/API/context/site export/plugin tests, `compileall`, package build, the full
+pytest suite, Ruff, Pyright, CLI smoke checks, artifact inspection, and
+`git diff --check`. Record any local blockers plainly in the release PR body
+instead of implying skipped commands passed.
 
 ## ctx Pilot Documentation Creation Tests
 
@@ -80,8 +80,7 @@ GitHub Actions runs tests and package build checks on:
 - Ubuntu latest.
 - macOS latest.
 - Windows latest.
-- Python 3.9.
-- Python 3.12.
+- Python 3.10.
 - Python 3.13.
 
 The CI workflow installs the project with:

@@ -9,6 +9,7 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/repo
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --dependency-graph-detail package
 ```
 
 By default, `bootstrap` uses full extraction and writes:
@@ -43,6 +44,9 @@ sections while omitting generated static data-flow heuristics. Use
 `--skip-flows` when the wiki should not contain user-flow pages at all.
 Use `--skip-dependencies` when the wiki should not contain dependency or
 load-order architecture pages.
+Use `--dependency-graph-detail module|package|auto` to choose full module
+graphs, top-level package graphs, or automatic large-graph collapse. The
+default is `auto`.
 Go `_test.go` files are excluded by default. Use `--include-tests go` when
 behavior-spec or integration-test modules should appear in generated module
 pages and the sync manifest.
