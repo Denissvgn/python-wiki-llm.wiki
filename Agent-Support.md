@@ -81,8 +81,16 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
   data-flow gap/truncation review, and prioritized exposure reporting.
 - `dep-audit`: dependency diagnostic triage for cycles, undeclared,
   unused, visibility, and documentation-drift findings.
+- `dep-vuln-triage`: vulnerable-dependency exposure triage using lockfile
+  versions, advisory lookup, and import-site reachability.
+- `doc-hub`: multi-repo documentation hub aggregation with
+  `site export --wiki-root` and `site check`.
 - `doc-review`: documentation finding triage from review JSON, branch diffs,
   lint reports, or sync diagnostics.
+- `impact-analysis`: read-only blast-radius tracing through graph queries and a
+  docs-to-update checklist.
+- `infra-review`: deployment-surface review for Docker, Compose, Kubernetes,
+  and GitHub Actions infrastructure pages.
 - `usage-examples`: real usage evidence capture, media attachment under
   `assets/<surface>/<page-stem>/`, media validation cleanup, and honest
   capture-blocker reporting.
@@ -90,9 +98,6 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
   wiki evidence.
 - `publish-docs`: static-site export/check plus real builder handoff when the
   builder is installed.
-- `usage-examples`: evidence-linked screenshots, recordings, and command
-  output attached under `assets/<surface>/<page-stem>/` with lint and built
-  media checks.
 - `user-docs-author`: full user documentation authoring from deterministic
   `sync`/`lint`/`site export --profile user`/`site check` evidence, with
   semantic guide prose and validation-backed adjustment.

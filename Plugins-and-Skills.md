@@ -18,11 +18,20 @@ Plugin references resolve from project-local paths or `.llm-wiki/catalog.json`.
 Direct plugin paths must stay inside the project root.
 
 The repository includes a tested M4 sample plugin at
-`examples/plugins/m4-documentation-hooks`:
+`examples/plugins/m4-documentation-hooks` in source checkouts:
 
 ```bash
 llm-wiki plugins validate examples/plugins/m4-documentation-hooks
 llm-wiki install examples/plugins/m4-documentation-hooks --yes
+```
+
+Installed packages can export the same bundled sample before installing it:
+
+```bash
+llm-wiki plugins samples list
+llm-wiki plugins samples export m4-documentation-hooks --dest vendor/m4-documentation-hooks
+llm-wiki plugins validate vendor/m4-documentation-hooks
+llm-wiki install vendor/m4-documentation-hooks --yes
 ```
 
 Its manifest declares `m4-documentation-hooks/worker-tasks`
@@ -89,13 +98,34 @@ llm-wiki skills install
 llm-wiki skills export --dest exported-skills
 ```
 
-Bundled documentation skills include `wiki-sync`, `wiki-bootstrap`,
-`user-docs-author`, `publish-docs`, `doc-review`, `onboarding-guide`, and
-`usage-examples`. The `usage-examples` skill captures real command output,
-screenshots, or recordings into `assets/<surface>/<page-stem>/`, validates
-media links and local `srcset` candidates, treats page-local media outside
-`assets/` as cleanup work even though export mirrors it, and records deferred
-capture blockers instead of staging fake captures.
+Thirteen bundled skills ship with the package:
+
+- `attack-surface`: defensive security-review preparation from deep read-only
+  extraction and boundary/gap analysis.
+- `dep-audit`: dependency diagnostics triage for cycles, undeclared
+  dependencies, unused dependencies, and documentation drift.
+- `dep-vuln-triage`: vulnerable-dependency exposure triage using lockfile
+  versions, advisory lookup, and import-site reachability.
+- `doc-hub`: multi-repo documentation hub aggregation with
+  `site export --wiki-root` and `site check`.
+- `doc-review`: documentation review follow-through from review JSON, branch
+  diffs, lint, sync diagnostics, or patch findings.
+- `impact-analysis`: read-only blast-radius tracing through graph queries and a
+  docs-to-update checklist.
+- `infra-review`: deployment-surface review for Docker, Compose, Kubernetes,
+  and GitHub Actions infrastructure pages.
+- `onboarding-guide`: persona-scoped "start here" guide authoring from current
+  wiki evidence.
+- `publish-docs`: static-site export/check plus real builder handoff when the
+  builder is installed.
+- `usage-examples`: evidence-linked command output, screenshots, or recordings
+  under `assets/<surface>/<page-stem>/` with media validation.
+- `user-docs-author`: deterministic-first user documentation authoring with
+  user-profile site export/check feedback.
+- `wiki-bootstrap`: first-adoption bootstrap with centrality-ranked semantic
+  follow-through and a remainder backlog.
+- `wiki-sync`: post-change deterministic sync, semantic prose pass, strict lint,
+  and a separate wiki commit.
 
 ## Safety Rules
 

@@ -461,6 +461,8 @@ llm-wiki install ./vendor/my-plugin --yes
 llm-wiki install ./vendor/my-plugin --dry-run
 llm-wiki plugins list
 llm-wiki plugins validate ./vendor/my-plugin
+llm-wiki plugins samples list
+llm-wiki plugins samples export m4-documentation-hooks --dest vendor/m4-documentation-hooks
 llm-wiki plugins remove my-plugin
 ```
 
@@ -559,9 +561,10 @@ See [[Static Site Distribution|Static-Site-Distribution]].
 
 List, export, and install bundled agent skills — `SKILL.md` workflow
 directories (Claude Code-compatible) shipped inside the package under
-`llm_wiki_cli/skills/`. Bundled skills include `wiki-sync`, `wiki-bootstrap`,
-`attack-surface`, `dep-audit`, `doc-review`, `onboarding-guide`,
-`publish-docs`, `usage-examples`, and `user-docs-author`.
+`llm_wiki_cli/skills/`. Thirteen bundled skills are available:
+`attack-surface`, `dep-audit`, `dep-vuln-triage`, `doc-hub`, `doc-review`,
+`impact-analysis`, `infra-review`, `onboarding-guide`, `publish-docs`,
+`usage-examples`, `user-docs-author`, `wiki-bootstrap`, and `wiki-sync`.
 
 ```bash
 llm-wiki skills list
