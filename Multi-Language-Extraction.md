@@ -68,7 +68,12 @@ Deep extraction includes:
 - Module docstrings.
 - Class docstrings.
 - Function signatures.
+- Declaration-order parameter kinds, including positional-only, variadic,
+  keyword-only, and variadic-keyword parameters.
 - Attributes with annotations and defaults.
+- Normalized Pydantic v1/v2 fields with independent required/nullability state,
+  aliases, factories, constraints, descriptions/examples, `Annotated`
+  metadata, validators/config, enums, literals, and type aliases.
 - Decorators.
 - Imports, including relative import levels.
 - Optional function/method `data_effects` records with bounded inputs, selected
@@ -76,6 +81,23 @@ Deep extraction includes:
   filesystem, environment, process, network, output, and logging calls.
 - Optional function/method `calls` records with compact `args` and `kwargs`
   expression summaries for Python call sites.
+
+### FastAPI and OpenAPI contracts
+
+Deep extraction records syntax-only FastAPI applications, routers,
+`include_router` edges, and route decorators under each Python file's
+`frameworks.fastapi`. The top-level `api_contracts` block composes nested
+prefixes, emits every method/path operation, normalizes Path/Query/Body/Form/
+File/Header/Cookie wire fields and declared responses, excludes test-source and
+`include_in_schema=False` production operations, and reports dynamic values as
+unknowns or diagnostics. FastAPI, Pydantic, and target modules are never
+imported.
+
+Add `--openapi-file PATH` to `extract --deep`, bootstrap, or sync to use a
+source-contained OpenAPI 3.0/3.1 JSON/YAML export authoritatively. Local
+component references are resolved; external references are diagnosed and never
+fetched. Static handlers are linked by exact method/path and then unique
+explicit `operation_id`, with mismatches retained as diagnostics.
 
 ## Prepared Helper Extractors
 
@@ -263,6 +285,7 @@ Use deep output:
 
 ```bash
 llm-wiki extract --src-dir . --deep
+llm-wiki extract --src-dir . --deep --openapi-file openapi.yaml
 ```
 
 Deep output adds detected entry points, per-flow static data-flow summaries, and
@@ -277,6 +300,8 @@ this metadata. With partial extract flags, those blocks describe the emitted
 inventory rather than hidden files.
 The data-flow fields are optional additions under `llm-wiki-extract/v1`; the
 schema version changes only for incompatible changes to existing field shapes.
+Python `frameworks.fastapi`, entry-point `routes`, and top-level
+`api_contracts` are also optional additive fields under that same v1 contract.
 
 Inspect specific files:
 

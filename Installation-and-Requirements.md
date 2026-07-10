@@ -40,9 +40,14 @@ The package requires Python 3.10 or newer. The project CI currently tests Python
 
 ## Runtime Dependencies
 
-The core Python extractor uses the Python standard library. The package has no heavy runtime dependency stack.
+The core package depends on `PyYAML>=6` so source-contained OpenAPI 3.0/3.1
+JSON or YAML exports can be loaded with `yaml.safe_load`. For Python versions
+older than 3.11, `tomli` is also used for TOML parsing.
 
-For Python versions older than 3.11, `tomli` is used for TOML parsing.
+Python extraction itself still uses the standard-library `ast` module. FastAPI,
+Pydantic, and the target application are not runtime dependencies: their
+declarations are inspected as syntax and target modules are never imported or
+executed.
 
 The optional MCP server uses the official Python MCP SDK and requires Python
 3.10 or newer:
@@ -57,7 +62,8 @@ Optional package extras are declared for language groups, but non-Python extract
 
 | Language | Required toolchain | Notes |
 |---|---|---|
-| Python | Python 3.10+ | Included through stdlib `ast`. |
+| Python | Python 3.10+ | Included through stdlib `ast`; FastAPI/Pydantic metadata is syntax-only. |
+| OpenAPI input | `PyYAML>=6` | OpenAPI 3.0/3.1 JSON or safely loaded YAML; external `$ref` targets are never fetched. |
 | TypeScript/JavaScript/TSX/JSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
 | Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
 | Rust | Cargo/Rust toolchain | Required by `prepare-extractors` for the Rust helper. |

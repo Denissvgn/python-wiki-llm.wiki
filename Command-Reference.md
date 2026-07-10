@@ -38,6 +38,8 @@ llm-wiki bootstrap --skip-workflows
 llm-wiki bootstrap --skip-flows
 llm-wiki bootstrap --skip-data-flow
 llm-wiki bootstrap --skip-dependencies
+llm-wiki bootstrap --api-contracts
+llm-wiki bootstrap --openapi-file openapi.yaml
 llm-wiki bootstrap --dependency-graph-detail package
 llm-wiki bootstrap --include-tests go
 llm-wiki bootstrap --helper-cache-dir .cache/llm-wiki-helpers
@@ -55,6 +57,10 @@ Important flags:
 - `--skip-flows`: skip user-flow pages.
 - `--skip-data-flow`: keep user-flow pages but omit the generated `## Data flow` section.
 - `--skip-dependencies`: skip `dependencies.md` and `load-order.md` architecture pages.
+- `--api-contracts`: generate the optional static FastAPI contract inventory at
+  `api-contracts.md` and concise contract sections on matching HTTP flows.
+- `--openapi-file PATH`: use a source-root-contained OpenAPI 3.0/3.1 JSON or
+  YAML export authoritatively; implies `--api-contracts` and full depth.
 - `--dependency-graph-detail module|package|auto`: choose full module graphs,
   top-level package graphs, or automatic large-graph collapse; default is
   `auto`.
@@ -83,7 +89,8 @@ exists. Module pages include generated `## Local dependency map` mini-maps when
 dependency analysis is enabled.
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned structure; edit semantic sections such as descriptions,
-`## Behavior`, `## Notes`, custom `index.md` notes, and `log.md` summaries.
+`## Behavior`, `api-contracts.md` `## Notes`, custom `index.md` notes, and
+`log.md` summaries. Static analysis never imports the FastAPI application.
 
 For repositories with TypeScript/JavaScript, Go, Rust, or Haskell sources,
 prepare helper extractors before bootstrapping so extraction does not fail on a
@@ -148,6 +155,7 @@ llm-wiki extract --src-dir . --changed
 llm-wiki extract --src-dir . --summary
 llm-wiki extract --src-dir . --paths src/example.py
 llm-wiki extract --src-dir . --deep
+llm-wiki extract --src-dir . --deep --openapi-file openapi.json
 llm-wiki extract --src-dir . --package my_package
 llm-wiki extract --src-dir . --include-empty
 llm-wiki extract --src-dir . --include-tests go
@@ -155,7 +163,42 @@ llm-wiki extract --src-dir . --summary --read-only --output sources/code.json
 llm-wiki extract --src-dir /path/to/repo --allow-external-src --summary
 ```
 
-Use this to inspect what the CLI can see before bootstrapping or syncing. The JSON output includes `schema_version: "llm-wiki-extract/v1"`, `inventory`, and optional `docker` and `unsupported_sources`. Go `_test.go` files are excluded by default; pass `--include-tests go` to include Go behavior-spec or integration-test files intentionally. Python test files remain part of normal Python extraction. JavaScript `.js` and `.jsx` files use the TypeScript extractor helper and appear in inventory with `language: "javascript"`, including module-only files whose useful signals are imports, exports, constants, or module calls. Raw Node `http.createServer` and `https.createServer` calls create HTTP entry points for supported module-level server patterns. Go `net/http` server patterns such as `http.HandleFunc`, `http.Server`, and `ListenAndServe` create HTTP entry points, and Haskell Servant/Warp patterns such as `Application`, `serve`, and `run` create HTTP entry points when the source inventory is available. Unsupported sources are known source extensions without an active extractor. Checked-in hashed or minified JavaScript static bundles under asset output directories are excluded by default and reported under `unsupported_sources.generated_javascript_bundle`; exact `--paths` entries can opt into one bundle file intentionally. Haskell `.hs` and `.lhs` files are registered as built-in source files, so they no longer appear under `unsupported_sources`; normal CLI extraction invokes the prepared Haskell helper and reports the Haskell preparation command if it is missing. Generated agent worktree copies such as `.claude/worktrees/**` are excluded from default snapshots. With `--summary`, JavaScript/TypeScript module metadata is collapsed to compact string arrays for `imports`, `exports`, `constants`, and `module_calls`. With `--deep`, Python function entries may include optional `data_effects` blocks for inputs, selected global/attribute reads, writes, returns, and boundary effects such as filesystem, environment, process, network, output, and logging calls, and may include optional `calls` records with compact argument summaries. The payload also includes an optional `entrypoints` array, a `data_flows` list for detected user flows, and a `dependencies` block with internal edges, cycles, per-language external dependency reconciliation, optional lockfile-backed dependency `versions`, and load order. Installed `entrypoint_detector` plugins contribute to the same `entrypoints` array; detector failures are isolated as warning diagnostics, and JSON includes top-level `warnings` only when warnings exist. When `--deep` is combined with `--changed`, `--paths`, `--package`, or `--summary`, `data_flows` and `dependencies` describe the emitted inventory before summary collapse. Inventory keys are POSIX paths relative to `--src-dir`; exact `--paths` entries can opt into one file under an otherwise excluded generated agent worktree. `--output PATH` writes the generated JSON directly, `--read-only` documents source-adapter mode, and `--allow-external-src` opts into trusted source roots outside the current working directory.
+Use this to inspect what the CLI can see before bootstrapping or syncing. The
+JSON output keeps `schema_version: "llm-wiki-extract/v1"`. Deep Python
+functions expose every declaration-order parameter kind, while model/type
+records may include Pydantic required/nullability/default/factory state,
+aliases, constraints, descriptions/examples, `Annotated` metadata,
+validators/config, enums, literals, and type aliases. Per-file
+`frameworks.fastapi` declarations and top-level `api_contracts` are optional
+additions; uncertainty is reported as `unknowns` or diagnostics. HTTP entry
+points retain one flow per handler and may add a `routes` list.
+
+`--openapi-file` requires `--deep`, resolves relative to `--src-dir`, must stay
+inside that root, and accepts OpenAPI 3.0/3.1 JSON or YAML. OpenAPI operations
+and wire fields are authoritative; static analysis supplies source/module/
+entity/flow links and mismatch diagnostics. Local component references are
+resolved, while external references are diagnosed and never fetched.
+
+The payload also includes `inventory` plus optional `docker`,
+`unsupported_sources`, `entrypoints`, `data_flows`, and `dependencies` blocks.
+Deep callable records may carry bounded `data_effects` and `calls` argument
+summaries. Installed entry-point detector plugins contribute to the same flow
+inventory, with isolated failures reported under top-level `warnings`.
+
+Go `_test.go` files remain excluded unless `--include-tests go` is supplied.
+JavaScript uses the prepared TypeScript helper and retains module-only signals;
+supported Node `createServer`, Go `net/http`, and Haskell Servant/Warp patterns
+can create HTTP entry points. Generated/minified JavaScript bundles and agent
+worktree copies stay excluded by default, while exact `--paths` can opt into a
+specific file. Haskell uses its prepared helper and no longer appears as an
+unsupported source when that helper is available.
+
+With `--changed`, `--paths`, `--package`, or `--summary`, top-level flow and
+dependency blocks describe the emitted inventory before summary collapse.
+Inventory keys remain POSIX paths relative to `--src-dir`; `--output` writes
+the JSON directly, `--read-only` documents source-adapter use, and
+`--allow-external-src` opts into a trusted source root outside the current
+working directory.
 
 ## `sync`
 
@@ -172,6 +215,9 @@ llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/ll
 llm-wiki sync --include-tests go
 llm-wiki sync --force
 llm-wiki sync --no-preserve-semantic
+llm-wiki sync --initialize-surfaces flows,dependencies --flow-category http --exclude-tests --dry-run
+llm-wiki sync --initialize-surfaces api-contracts --openapi-file openapi.yaml --dry-run
+llm-wiki sync --clear-openapi-file
 ```
 
 `sync` requires a manifest from `bootstrap` or a pre-existing wiki that can be seeded.
@@ -192,6 +238,19 @@ Important flags:
   outside the current working directory; `--wiki-dir` still uses the
   project-root write guard.
 - `--force`: bypass only the large-diff safety stop.
+- `--initialize-surfaces flows,dependencies,api-contracts`: selectively create
+  missing optional surfaces and persist their policy; comma-separated values
+  and repeated uses are accepted.
+- `--flow-category CATEGORY`: repeatable flow filter used only with explicit
+  flow initialization.
+- `--exclude-tests`: exclude common cross-platform test paths from requested
+  flow/dependency analysis.
+- `--dry-run`: preview initialization with no wiki, manifest, surface-index,
+  log, or cache writes; requires `--initialize-surfaces`.
+- `--openapi-file PATH`: enable API contracts and persist the relative
+  OpenAPI path/hash/format in manifest v4.
+- `--clear-openapi-file`: clear persisted OpenAPI authority and regenerate
+  from static declarations; mutually exclusive with `--openapi-file`.
 - `--no-preserve-semantic`: regenerate semantic descriptions from the current
   extractor output instead of preserving user-authored descriptions.
 
@@ -217,6 +276,12 @@ unchanged.
 When existing `flows/*.md` pages are present, `sync` refreshes their generated
 call-sequence and `## Data flow` sections from current source while preserving
 the human-authored `## Behavior` section by default.
+
+Initialization is surface-only: ordinary entity/module changes are counted and
+deferred, while only missing requested pages plus index/log/surface-index and
+manifest policy are written. Persisted category policy prevents a later sync
+from broadening an HTTP-only backfill. API contracts preserve `## Notes`; a
+specification-only hash change bypasses the source-clean early return.
 
 When `sync` rebuilds `index.md`, it regenerates the landing-page overview and
 per-surface links from the registry and current inventory. With semantic

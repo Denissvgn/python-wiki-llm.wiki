@@ -10,6 +10,7 @@ Run incremental sync directly:
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
+llm-wiki sync --initialize-surfaces flows --flow-category http --exclude-tests --dry-run
 ```
 
 `sync` compares the live source tree with `.llm-wiki-manifest.json`.
@@ -52,6 +53,39 @@ those pages. Refreshed Python process flows also expand statically visible
 internal import dependencies separate from the call-only modules touched list.
 The human-authored `## Behavior` section remains the semantic preservation
 boundary.
+
+When `api-contracts.md` exists, sync refreshes its generated operation,
+parameter, response, source-link, and diagnostic content while preserving
+`## Notes`. Matching HTTP flows receive refreshed contract summaries without
+changing their preserved `## Behavior` sections.
+
+### Selective Surface Initialization
+
+Older or intentionally minimal wikis can backfill only selected optional
+surfaces:
+
+```bash
+llm-wiki sync --initialize-surfaces flows,dependencies --flow-category http --exclude-tests --dry-run
+llm-wiki sync --initialize-surfaces flows,dependencies --flow-category http --exclude-tests
+llm-wiki sync --initialize-surfaces api-contracts --openapi-file openapi.yaml --dry-run
+```
+
+This is a surface-only mode: ordinary entity/module source changes are reported
+and deferred. Only missing requested pages and the necessary index, log,
+`.llm-wiki-surface.json`, and manifest policy are written. Flow category and
+test-exclusion choices persist in manifest v4, including a zero-candidate
+policy, so later source additions follow the same scope. Existing pages outside
+the filter are never deleted.
+
+`--dry-run` requires initialization and performs no writes, including cache
+writes. More than 50 planned pages, or more than 30% of a canonical wiki with
+at least 10 pages, requires `--force` after reviewing the preview.
+
+An explicit `--openapi-file` enables the API-contract surface and persists its
+source-relative path, SHA-256, and format. A spec-only change refreshes the page
+even when source hashes are clean. A missing or malformed persisted spec fails
+before writes. Use `--clear-openapi-file` to return deliberately to static
+authority.
 
 When existing `guides/*.md` pages are present, `sync` links and counts them
 from `index.md` for discoverability but does not create guide pages or rewrite
@@ -126,6 +160,8 @@ been prepared explicitly.
 - If the source diff affects more than `50` files or more than `30%` of the
   tracked manifest sources, `sync` stops before changing pages. Rerun with
   `--force` only when the broad update is intentional.
+- Explicit surface creation has its own 50-page/30% guard and a no-write
+  `--dry-run` preview.
 - Generated entity pages, module pages, `index.md`, and deprecation updates are
   content-aware. If regenerated Markdown is identical, the file is not rewritten
   or counted as updated.

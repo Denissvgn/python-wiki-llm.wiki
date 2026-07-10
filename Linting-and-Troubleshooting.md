@@ -216,6 +216,30 @@ repairs the manifest from the current inventory and exits without modifying
 entity, module, index, or log pages. Run `sync` again after reviewing the
 manifest repair.
 
+### OpenAPI input rejected or persisted contracts cannot refresh
+
+`--openapi-file` must resolve inside `--src-dir` and contain UTF-8 OpenAPI
+3.0.x or 3.1.x JSON/YAML no larger than 16 MiB. The CLI safely loads YAML and
+never fetches external `$ref` targets. Missing or malformed persisted
+`generation_inputs.openapi` state fails before sync writes; restore the recorded
+file or run:
+
+```bash
+llm-wiki sync --clear-openapi-file
+```
+
+Unresolved local/external references, dynamic router prefixes, dependency
+parameters, and static/OpenAPI mismatches remain explicit diagnostics. Test
+sources and `include_in_schema=False` routes are intentionally excluded from
+the production operation inventory while raw declarations remain extractable.
+
+### Surface initialization requires preview or force
+
+`--dry-run` is available only with `--initialize-surfaces`. Review its category,
+exclusion, deferred-source, policy, and page counts. If creation exceeds 50
+pages or 30% of an existing wiki with at least 10 pages, rerun with `--force`
+only after confirming the scope.
+
 ### Existing unrelated hook
 
 `install-hook` refuses to replace a post-commit hook that does not look like an LLM Wiki hook.
@@ -281,6 +305,13 @@ Inspect one file:
 
 ```bash
 llm-wiki extract --src-dir . --paths src/example.py --deep
+```
+
+Inspect authoritative API reconciliation or preview a backfill:
+
+```bash
+llm-wiki extract --src-dir . --deep --openapi-file openapi.yaml
+llm-wiki sync --initialize-surfaces api-contracts --openapi-file openapi.yaml --dry-run
 ```
 
 Prepare helpers for non-Python extraction:

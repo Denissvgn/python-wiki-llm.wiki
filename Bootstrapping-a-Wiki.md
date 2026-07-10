@@ -10,6 +10,8 @@ llm-wiki bootstrap --format json --source-adapter --wiki-dir sources/code_wikis/
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --dependency-graph-detail package
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --api-contracts
+llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --openapi-file openapi.yaml
 ```
 
 By default, `bootstrap` uses full extraction and writes:
@@ -31,6 +33,8 @@ By default, `bootstrap` uses full extraction and writes:
 - Infrastructure pages for Dockerfiles, Compose files, GitHub Actions workflows,
   Kubernetes manifests, and targeted runtime/config YAML.
 - Dependency architecture pages: `dependencies.md` and `load-order.md`.
+- Optional `api-contracts.md` when `--api-contracts` or `--openapi-file` is
+  supplied, plus concise generated contract sections on matching HTTP flows.
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
   grouped links, guide links when guide pages exist, dependency architecture links when present, and a log link.
 - `log.md`.
@@ -44,6 +48,11 @@ sections while omitting generated static data-flow heuristics. Use
 `--skip-flows` when the wiki should not contain user-flow pages at all.
 Use `--skip-dependencies` when the wiki should not contain dependency or
 load-order architecture pages.
+Use `--api-contracts` to opt into syntax-only FastAPI contracts. Use
+`--openapi-file PATH` when an exported OpenAPI 3.0/3.1 JSON/YAML document should
+own the operation and wire contract; it implies full extraction and API-page
+generation. The path is resolved inside `--src-dir`, and the application is
+never imported or executed.
 Use `--dependency-graph-detail module|package|auto` to choose full module
 graphs, top-level package graphs, or automatic large-graph collapse. The
 default is `auto`.
@@ -63,7 +72,9 @@ large repositories.
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned. Agents should edit semantic prose such as page
 descriptions, workflow notes, user-flow `## Behavior`, architecture-page
-`## Notes`, custom `index.md` notes, and `log.md` summaries.
+`## Notes`, `api-contracts.md` `## Notes`, custom `index.md` notes, and `log.md`
+summaries. Contract unknowns and reconciliation diagnostics remain generated
+evidence rather than asserted runtime facts.
 
 ## Before Bootstrapping
 
@@ -122,6 +133,9 @@ signatures, values, and type declarations on the same module/entity surfaces.
 Haskell declaration entity relationship summaries use declaration-kind wording
 instead of Python-oriented methods and attributes columns. Empty relationship
 or dependency maps render concise notes instead of blank Mermaid fences.
+For Python it also reconstructs complete signatures and normalized
+Pydantic/enum/type-alias metadata. FastAPI/OpenAPI contract generation always
+uses full mode.
 
 Shallow mode creates lighter name-only pages:
 
@@ -187,6 +201,7 @@ The wiki uses collision-aware naming:
 | Workflow | `workflows/<name>.md` | `user_auth_flow.md` |
 | Guide | `guides/<name>.md` | `operator_onboarding.md` |
 | Infrastructure | transformed source path | `docker-compose_yml.md`, `_github_workflows_ci_yml.md`, `k8s_service_yaml.md` |
+| API contracts | root singleton | `api-contracts.md` |
 
 These names are generated and validated by the CLI.
 

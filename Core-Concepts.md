@@ -29,6 +29,7 @@ summaries.
 | `guides/` | semantic | Agent-authored onboarding, operator, and contributor guides. |
 | `flows/` | mixed | User-flow pages generated from detected entry points. |
 | `infrastructure/` | mixed | Pages for Dockerfiles, Compose files, GitHub Actions workflows, Kubernetes manifests, and targeted runtime/config YAML. |
+| `api-contracts.md` | mixed | Optional static FastAPI or authoritative OpenAPI production HTTP inventory; `## Notes` is semantic. |
 | `dependencies.md` | mixed | Optional dependency architecture summary. |
 | `load-order.md` | mixed | Optional load-order architecture notes. |
 | `.llm-wiki-manifest.json` | generated | Incremental sync state. |
@@ -51,6 +52,13 @@ docstrings/comments, and relationships where supported. Full bootstrap renders
 those relationships as generated Mermaid diagrams and compact tables on entity
 pages, and renders bounded local dependency mini-maps on module pages when
 dependency analysis is enabled.
+
+Deep Python inventory reconstructs parameter kinds and model/type declarations
+without importing target code. FastAPI applications, routers, inclusions, and
+routes appear under per-file `frameworks.fastapi`; assembled production
+operations appear under optional top-level `api_contracts`. An exported
+source-contained OpenAPI document can authoritatively replace wire fields while
+static source links and mismatches remain available.
 
 The CLI builds a shared source snapshot so language extraction, Docker/Compose
 discovery, targeted infrastructure YAML discovery, package stamping, and cache
@@ -89,6 +97,8 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 ```
 
 It performs a deep extraction by default and writes the sync manifest for later incremental updates.
+`--api-contracts` opts into the canonical API page, and `--openapi-file` implies
+that surface plus full depth.
 
 ## Sync
 
@@ -99,6 +109,10 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
 It uses `.llm-wiki-manifest.json` to compare source file hashes.
+
+Manifest v4 also persists optional surface policy and generation inputs. This
+allows previewable, category-filtered surface initialization and lets an
+OpenAPI-only change refresh contracts without pretending source files changed.
 
 `sync` preserves user-authored semantic descriptions by default, using manifest
 semantic hashes and generated semantic snapshots to distinguish metadata-only
