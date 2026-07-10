@@ -101,8 +101,8 @@ Use this path when another system needs source evidence or architecture records 
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `1.2.0`
-- Latest documented release: `1.2.0` (2026-07-08)
+- Current source metadata version: `1.3.0`
+- Latest documented release: `1.3.0` (2026-07-11)
 - Python support in CI: Python 3.10 and 3.13 on Ubuntu, macOS, and Windows
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 
