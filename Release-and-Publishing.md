@@ -10,36 +10,30 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 1.3.0
+version = 1.3.1
 ```
 
-The latest stamped release documented in `CHANGELOG.md` is `1.3.0` (2026-07-11).
+The latest stamped release documented in `CHANGELOG.md` is `1.3.1` (2026-07-11).
 
 ## Current Release
 
-Version `1.3.0` adds reconstructable, syntax-only Python and HTTP API contracts
-without importing or executing target applications. Deep Python inventory now
-preserves complete parameter kinds and normalizes Pydantic field metadata,
-validators, configuration, enums, literals, and type aliases.
+Version `1.3.1` makes the generated instructions for reporting `llm-wiki` tool
+issues opt-in. New projects omit the guidance by default; use
+`init --issue-reporting` to include it, or
+`upgrade --issue-reporting` / `--no-issue-reporting` to change the persisted
+choice. The guidance only creates local Markdown files under
+`llm-wiki-issues/`; it never uploads reports, submits issues, or enables
+telemetry.
 
-FastAPI analysis composes router graphs into operation-level contracts with
-wire parameter locations, aliases, responses, schemas, and content types.
-Projects can opt into the canonical `api-contracts.md` surface with
-`bootstrap --api-contracts`; an exported OpenAPI 3.0/3.1 JSON or YAML file can
-instead provide the authoritative wire contract through `--openapi-file`.
-OpenAPI files must remain inside the source root, are loaded safely, and never
-cause external references to be fetched.
+Instruction refreshes now preserve the configured agent and other stored
+preferences when their flags are omitted. The effective issue-reporting choice
+is visible through both `llm-wiki status` and MCP status responses, while older
+configurations without the preference migrate to the disabled default.
 
-Existing wikis can preview and selectively initialize missing flow, dependency,
-and API-contract pages with `sync --initialize-surfaces ... --dry-run`.
-Manifest v4 persists category, test-exclusion, and OpenAPI policies so later
-syncs do not unexpectedly expand an intentionally narrow backfill. Broad
-initializations require `--force`, and existing semantic `## Behavior` and
-`## Notes` content remains preserved.
-
-See [GitHub issue #10: reconstructable Python/FastAPI API contracts and
-explicit surface backfill](https://github.com/Denissvgn/python-wiki-llm/issues/10)
-for the originating feature request and acceptance scope.
+Source discovery also matches Git's trailing-space rules for `.gitignore`:
+unescaped trailing ASCII spaces are ignored, while an escaped `\ ` remains a
+literal final space. Extract and source-snapshot paths therefore stay aligned
+with the files Git considers ignored.
 
 ## Manual Version Bump
 
