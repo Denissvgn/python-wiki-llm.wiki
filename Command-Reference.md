@@ -212,7 +212,7 @@ Incrementally update generated pages for changed source files.
 
 ```bash
 llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki sync --cache-stats
 llm-wiki sync --rebuild-cache
@@ -230,8 +230,9 @@ llm-wiki sync --clear-openapi-file
 
 Important flags:
 
-- `--jobs JOBS`: run fresh built-in extractor work with a positive integer
-  concurrency limit, or `auto`.
+- `--jobs JOBS`: run sequentially with `1` for interactive/unknown-capacity
+  environments, or opt into a positive concurrency limit or `auto` only with
+  isolated or explicitly reserved capacity.
 - `--no-cache`: disable inventory cache load and save for this run.
 - `--rebuild-cache`: ignore any existing inventory cache and write a fresh one.
 - `--cache-stats`: print human-readable cache diagnostics after sync output.
@@ -265,6 +266,11 @@ directory is available. It also preserves user-authored semantic descriptions
 while refreshing generated metadata, repairs manifests with invalid source
 hashes without modifying wiki pages, stops broad diffs unless `--force` is
 provided, and skips page rewrites when generated Markdown is unchanged.
+
+After absent and warm-cache work is removed, sync writes one flushed
+`Extractor plan:` line to stderr before extraction. It reports the raw requested
+jobs value, resolved integer limit, eligible parallel-plan count, effective
+workers, and deterministic parallel, sequential, and cache-elided plan ids.
 
 For entity and module pages, `sync` keeps generated `## Relationships` and
 `## Local dependency map` sections current when another changed source file
@@ -314,7 +320,7 @@ Validate wiki health.
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir .
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto --cache-stats
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1 --cache-stats
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --profile
 llm-wiki lint --no-cache
@@ -328,9 +334,12 @@ Important flags:
 
 - `--strict`: include manifest freshness and generated-wiki structure checks.
 - `--jobs JOBS`: run fresh built-in extractor work sequentially by default,
-  with `auto` or a positive integer for opt-in parallelism.
+  with `auto` or a positive integer for opt-in parallelism only in an isolated
+  terminal or explicitly capacity-reserved CI runner.
 - `--profile`: print one JSON object to stdout containing lint results,
-  diagnostics, and phase timings, including dependency architecture timing.
+  diagnostics, phase timings, and additive `execution.extractor_jobs` metadata
+  with requested/resolved jobs, eligible/effective counts, and deterministic
+  parallel/sequential/cache-elided plan ids.
 - `--cache-stats`: include cache diagnostics in human output, or a top-level
   `cache` object when combined with `--profile`.
 - `--no-cache`, `--rebuild-cache`, `--cache-dir PATH`: control the persistent
@@ -347,7 +356,8 @@ Important flags:
 
 With `--profile`, stdout stays valid JSON even when a source extractor fails;
 the failure is reported as an `extractor_failure` issue and the process exits
-`1`.
+`1`. The pre-execution `Extractor plan:` diagnostic is written only to stderr.
+Default report serialization and MCP lint responses omit execution metadata.
 
 When `dependencies.md` or `load-order.md` exists, lint also reruns dependency
 analysis. Import cycles, undeclared dependencies, and unused declared
@@ -392,7 +402,7 @@ Run strict validation and write a CI report.
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
@@ -406,6 +416,9 @@ available. `--report` is an explicit output path: relative paths resolve from
 the current working directory, absolute paths are allowed, and parent
 directories are created. Local metrics writes are best-effort and never change
 the validation exit code.
+`--format json` adds the same `execution.extractor_jobs` object as lint profile
+output while its pre-execution plan line stays on stderr. Text and Markdown
+reports omit that object.
 For trusted source roots outside the runner workspace, pass
 `--allow-external-src`; `--wiki-dir` remains constrained to the current project
 root.
@@ -477,6 +490,14 @@ llm-wiki context --src-dir /path/to/repo --allow-external-src --budget 12000 --f
 
 Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
 `format`, and optional `filters`. `filters.language` and `filters.module` scope the budgeted `files` payload; `filters.symbol`, `filters.entrypoint`, and `filters.surface` add bounded `graphs` or `surface` sections. `--wiki-dir PATH` selects the canonical wiki surface metadata for those graph and surface filters. `--output PATH` writes JSON or Markdown directly. `--read-only` guarantees no wiki, hook, manifest, local config, helper-preparation, or cache writes except an explicit `--output` artifact.
+
+Budget, focus, and filters bound the payload after a full deep source inventory;
+they do not make context a partial or computationally cheap scan. Broad work
+should run one serialized `--budget 8000 --focus changed --read-only` context
+command, then read only selected pages. Narrow supplied-diff/file work should
+skip context and use the wiki index for navigation. Context emits a fixed
+sequential `Extractor plan:` line to stderr without changing stdout, output
+files, Python API results, or the `llm-wiki-context/v1` response shape.
 
 ## Python API
 
@@ -636,10 +657,11 @@ See [[Static Site Distribution|Static-Site-Distribution]].
 
 List, export, and install bundled agent skills — `SKILL.md` workflow
 directories (Claude Code-compatible) shipped inside the package under
-`llm_wiki_cli/skills/`. Thirteen bundled skills are available:
+`llm_wiki_cli/skills/`. Fourteen bundled skills are available:
 `attack-surface`, `dep-audit`, `dep-vuln-triage`, `doc-hub`, `doc-review`,
 `impact-analysis`, `infra-review`, `onboarding-guide`, `publish-docs`,
-`usage-examples`, `user-docs-author`, `wiki-bootstrap`, and `wiki-sync`.
+`usage-examples`, `user-docs-author`, `wiki-bootstrap`, `wiki-reference`, and
+`wiki-sync`.
 
 ```bash
 llm-wiki skills list

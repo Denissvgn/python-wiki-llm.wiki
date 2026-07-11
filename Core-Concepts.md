@@ -83,10 +83,10 @@ llm-wiki prepare-extractors --src-dir .
 
 ```bash
 llm-wiki extract --src-dir <repo> --summary --read-only
-llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
+llm-wiki context --src-dir <repo> --budget 8000 --format json --focus changed --read-only
 ```
 
-`extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory. Exact `--paths` entries can select a file under an otherwise excluded generated agent worktree.
+`extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory. Exact `--paths` entries can select a file under an otherwise excluded generated agent worktree. A context token budget and focus constrain output only after a full deep inventory scan, so run context as a serialized heavy gate.
 
 ## Bootstrap
 
@@ -105,7 +105,7 @@ that surface plus full depth.
 `sync` updates generated pages for files that changed since the previous bootstrap or sync:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
 
 It uses `.llm-wiki-manifest.json` to compare source file hashes.
@@ -140,7 +140,7 @@ Those instructions tell the agent to consult and maintain the generated wiki. Fo
 `lint` validates the generated wiki against source structure:
 
 ```bash
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 ```
 
 It reports broken links, orphan pages, missing modules, stale entities, undocumented classes, broken workflow links, and undocumented infrastructure files.

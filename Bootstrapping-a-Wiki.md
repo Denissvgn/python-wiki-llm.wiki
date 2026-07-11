@@ -212,7 +212,7 @@ Workflow pages also use collision-aware module links. If a project has multiple 
 Always lint:
 
 ```bash
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 ```
 
 Then commit the generated wiki only after reviewing the files.

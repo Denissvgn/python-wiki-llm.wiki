@@ -7,11 +7,26 @@ After the first bootstrap, keep the generated wiki aligned with code changes usi
 Run incremental sync directly:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
 llm-wiki sync --initialize-surfaces flows --flow-category http --exclude-tests --dry-run
 ```
+
+For an agent-driven incremental update, keep discovery narrow before the two
+heavy validation commands:
+
+```bash
+llm-wiki extract --src-dir . --changed --summary
+git diff --stat
+git diff -- path/to/changed/file
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
+```
+
+The supervising agent owns this sequence. Do not run unrelated context scans,
+full tests, coverage, builds, browser suites, sync, lint, or CI alongside it in
+an interactive or capacity-unknown environment.
 
 `sync` compares the live source tree with `.llm-wiki-manifest.json`.
 
@@ -121,7 +136,7 @@ Warm `sync` runs reuse unchanged built-in extractor results from
 new or changed files are extracted before the manifest is updated.
 
 ```bash
-llm-wiki sync --jobs auto --cache-stats
+llm-wiki sync --jobs 1 --cache-stats
 llm-wiki sync --rebuild-cache
 llm-wiki sync --no-cache
 llm-wiki sync --cache-dir .cache/llm-wiki-inventory
@@ -131,6 +146,13 @@ llm-wiki sync --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-
 llm-wiki sync --no-preserve-semantic
 ```
 
+Only when the command has an isolated terminal or explicitly reserved capacity,
+opt into uncapped logical-CPU resolution:
+
+```bash
+llm-wiki sync --jobs auto --cache-stats
+```
+
 `--cache-dir` controls only `llm-wiki-inventory-cache.json`. Use
 `--helper-cache-dir` when Go/Rust/Haskell helpers were prepared in a separate
 cache with `llm-wiki prepare-extractors --cache-dir`.
@@ -138,8 +160,13 @@ cache with `llm-wiki prepare-extractors --cache-dir`.
 module pages, and sync manifest. Omit it to keep the default production-source
 inventory.
 
-`--jobs` accepts a positive integer or `auto`. Parallelism applies only to fresh
-built-in language extraction. Plugin extractors stay sequential.
+`--jobs` accepts a positive integer or `auto`. Use `1` for interactive and
+capacity-unknown runs. Fresh built-in language plans and plugin extractors that
+declare `parallel_safe` can run concurrently; other plugin plans stay
+sequential. The CLI writes one flushed `Extractor plan:` line to stderr after
+absent and warm-cache work is removed and before extraction begins. See
+[[Multi-Language Extraction|Multi-Language-Extraction]] for requested, resolved,
+and effective concurrency semantics.
 Use `--allow-external-src` only for trusted source roots outside the current
 working directory; pass it to `sync`, `lint`, and `ci-check` when a
 source-adapter wiki points at an external source root. Wiki writes remain
@@ -262,8 +289,8 @@ LLM_WIKI_AUTO_COMMIT=1 git commit -m "docs(wiki): auto-update [bot]"
 
 A sync is complete when:
 
-- `llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto` exits `0`.
-- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto` exits `0` when strict validation is required.
+- `llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1` exits `0`.
+- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1` exits `0` when strict validation is required.
 - Only pages affected by the code change are modified.
 - `log.md` has a concise entry.
 - Generated prompt files and logs remain uncommitted.

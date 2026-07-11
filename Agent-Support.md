@@ -32,9 +32,38 @@ CLI agents must already be installed on `PATH`. `init` warns when a selected CLI
 Generated instructions tell agents to use the current safe command flow:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
-llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
+
+## Resource-Aware Agent Execution
+
+Generated instructions distinguish broad review from a narrow, supplied scope.
+For broad repository work, the supervising agent runs one serialized context
+scan before selecting source and wiki pages:
+
+```bash
+llm-wiki context --src-dir . --budget 8000 --focus changed --read-only
+```
+
+`--budget` and `--focus` bound the emitted payload after a full deep inventory;
+they do not make context computationally cheap. For a narrow supplied diff or
+file list, skip that full context scan and use `index.md` only for navigation.
+
+In an interactive IDE or an environment with unknown capacity, the supervisor
+owns all heavy-gate scheduling and runs at most one of context, full tests,
+coverage, builds, browser suites, sync, lint, or CI at a time. Subagents may do
+bounded read-only inspection, but they must not start a heavy gate unless the
+supervisor explicitly assigns it. Generated incremental-sync prompts begin with
+`llm-wiki extract --changed --summary`, inspect `git diff --stat`, and then read
+only targeted diffs before running serialized sync and lint commands with
+`--jobs 1`.
+
+If a run reports `ENOSPC`, file-descriptor exhaustion, memory exhaustion,
+executor-start failure, severe swapping, or editor unresponsiveness, stop
+launching work. Preserve the evidence, mark unfinished gates inconclusive, and
+recover capacity before at most one manual `--jobs 1` retry. Do not replay the
+same parallel burst automatically.
 
 Tool-issue reporting instructions are optional. Enable them during initialization
 with `llm-wiki init --issue-reporting`, or toggle an existing installation with
@@ -108,6 +137,8 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
 - `user-docs-author`: full user documentation authoring from deterministic
   `sync`/`lint`/`site export --profile user`/`site check` evidence, with
   semantic guide prose and validation-backed adjustment.
+- `wiki-reference`: environment-aware command selection, context-cost guidance,
+  extractor execution-plan semantics, and safe validation orchestration.
 
 ```bash
 llm-wiki skills list
@@ -151,6 +182,11 @@ llm-wiki install-hook --agent aider
 Manual trigger-agent sync grants substantial local authority to the external agent process. Treat it like any other automation that can edit files and run commands in your repository.
 
 Do not use manual trigger-agent sync in untrusted repositories.
+
+Watcher-limit or inotify symptoms are evidence of host or IDE resource pressure.
+They are not, by themselves, proof that `llm-wiki` leaked watchers or caused an
+editor restart; preserve them as non-causal evidence and investigate the host
+and integration separately.
 
 `sync` also has built-in safety behavior that generated instructions expect agents to respect:
 

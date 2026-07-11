@@ -270,9 +270,40 @@ built-in extractor results and skip helper startup for those files. New or
 changed files are still hashed and extracted, so cache use does not reduce lint
 or sync quality.
 
-Use `--jobs auto` or a positive integer on `lint`, `sync`, or `ci-check` to run
-fresh built-in language extraction concurrently. Plugin extractors stay
-sequential and compatible with the existing plugin API.
+Choose concurrency by environment:
+
+| Environment | Job setting | Orchestration |
+|---|---|---|
+| Interactive IDE or unknown capacity | `--jobs 1` | The supervisor runs one heavy gate at a time. |
+| Isolated terminal | `auto` only when no other repository-wide gate is running | Keep tests, builds, context, sync, lint, and CI serialized. |
+| Controlled CI | `auto` only with explicitly reserved capacity | Do not add nested test/build/extractor fan-out in the same pool. |
+
+For example, the opt-in form below is for an isolated terminal, not an
+interactive IDE session:
+
+```bash
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+```
+
+Before extraction, `lint`, `sync`, and `ci-check` emit one flushed stderr line:
+
+```text
+Extractor plan: requested=auto resolved=20 eligible_parallel=2 effective_workers=2 parallel=python,typescript sequential=- cache_elided=-
+```
+
+`requested` preserves the CLI value; `resolved` is the positive integer limit
+after resolving `auto`; `eligible_parallel` counts fresh parallel-safe plans;
+and `effective_workers` is the maximum simultaneous extraction work (`0` when
+there is no work and `1` for sequential-only work). The deterministic plan-id
+lists separate parallel-safe, sequential, and warm-cache-elided work. Planning
+happens after absent languages and warm-cache hits have been removed. Built-in
+language plans and plugin extractors declaring `"parallel_safe": true` may join
+the parallel set; other plugins remain sequential.
+
+`llm-wiki context` uses a fixed sequential plan and prints the same kind of
+stderr diagnostic. Its token budget and focus bound emitted output only after a
+full deep inventory, so context remains a heavy gate and must be serialized with
+other repository-wide work.
 
 ## Inspecting Extraction
 

@@ -7,13 +7,23 @@ event when possible, and exits nonzero when validation fails.
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
 llm-wiki ci-check --format json
 ```
+
+On a controlled CI runner with explicitly reserved CPU and no competing
+repository-wide gates, parallel resolution can be enabled deliberately:
+
+```bash
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+```
+
+Do not combine that setting with nested test, build, coverage, browser, sync, or
+lint fan-out in the same capacity pool.
 
 Strict validation includes:
 
@@ -29,15 +39,37 @@ Strict validation includes:
 `ci-check` uses the persistent inventory cache by default when a Git directory
 is available. `--jobs` accepts a positive integer or `auto` and parallelizes
 fresh built-in extractor work plus plugin extractors whose manifests set
-`"parallel_safe": true`. Other plugin extractors remain sequential.
+`"parallel_safe": true`. Other plugin extractors remain sequential. Use `1`
+when runner capacity is not explicitly reserved.
 Use `--include-tests go` when CI validates a wiki that intentionally includes
 Go `_test.go` files. Without it, CI uses the default production Go inventory.
 Use `--allow-external-src` only for trusted source roots outside the runner
 workspace; `--wiki-dir` still uses the normal project-root write guard.
 
-The JSON format is unchanged by cache and jobs support except for additive
-diagnostics. It is intended for CI parsing and exits `1` when validation issues
-exist.
+Every `ci-check` CLI run emits one flushed `Extractor plan:` line to stderr
+after absent and cache-elided work is removed and before extraction begins. JSON
+stdout stays parseable. `--format json` adds execution metadata under
+`execution.extractor_jobs`, including the raw request, resolved limit, eligible
+parallel-plan count, effective worker count, and deterministic parallel,
+sequential, and cache-elided plan-id lists. Text and Markdown reports, default
+lint serialization, MCP responses, sync state, and manifests omit this object.
+The command exits `1` when validation issues exist.
+
+```json
+{
+  "execution": {
+    "extractor_jobs": {
+      "requested_jobs": "auto",
+      "resolved_jobs": 20,
+      "eligible_parallel_plans": 2,
+      "effective_workers": 2,
+      "parallel_plan_ids": ["python", "typescript"],
+      "sequential_plan_ids": [],
+      "cache_elided_plan_ids": []
+    }
+  }
+}
+```
 
 Dependency cycles, undeclared dependencies, and unused declared dependencies
 are warning diagnostics, not validation failures. Unsupported sources are info

@@ -43,7 +43,7 @@ pip install agent-wiki-cli
 llm-wiki init --agent copilot
 llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 ```
 
 ### Existing codebase bootstrap
@@ -52,7 +52,7 @@ llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
 llm-wiki init --agent claude
 llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --depth full
-llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki install-hook
 ```
 
@@ -78,7 +78,7 @@ This explicit command delegates the last commit diff to a CLI agent.
 pip install "agent-wiki-cli[mcp]"
 llm-wiki mcp --wiki-dir docs/llm_wiki --src-dir .
 llm-wiki team init
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
 
 Use MCP for read-only agent access to the wiki, `team` for shared policy, and
@@ -88,11 +88,11 @@ Use MCP for read-only agent access to the wiki, `team` for shared policy, and
 
 ```bash
 llm-wiki extract --src-dir <repo> --summary --read-only
-llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
+llm-wiki context --src-dir <repo> --budget 8000 --format json --focus changed --read-only
 llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --format json --source-adapter
 ```
 
-Use this path when another system needs source evidence or architecture records without making LLM Wiki the maintained documentation format.
+Use this path when another system needs source evidence or architecture records without making LLM Wiki the maintained documentation format. The context budget and focus bound the emitted payload after a full deep source inventory; they do not make the scan computationally cheap, so serialize it with other repository-wide work.
 
 ## Project Facts
 

@@ -52,7 +52,11 @@ direction, class, and color hints for generated flowcharts.
 
 Extractor components may set `"parallel_safe": true` to opt into `--jobs`
 parallel execution. Leave it omitted or `false` unless the extractor is safe to
-run concurrently in a fresh instance.
+run concurrently in a fresh instance. Interactive and capacity-unknown runs
+should still use `--jobs 1`; parallel-safe only makes a fresh plugin plan
+eligible when the caller deliberately selects greater concurrency in an
+isolated or capacity-reserved environment. The pre-execution `Extractor plan:`
+diagnostic identifies parallel, sequential, and cache-elided plan ids.
 
 Entry-point detector hooks are called with the plain extracted inventory and
 return records shaped as `{category, file, symbol, label}`. `file` can be
@@ -98,7 +102,7 @@ llm-wiki skills install
 llm-wiki skills export --dest exported-skills
 ```
 
-Thirteen bundled skills ship with the package:
+Fourteen bundled skills ship with the package:
 
 - `attack-surface`: defensive security-review preparation from deep read-only
   extraction and boundary/gap analysis.
@@ -124,6 +128,8 @@ Thirteen bundled skills ship with the package:
   user-profile site export/check feedback.
 - `wiki-bootstrap`: first-adoption bootstrap with centrality-ranked semantic
   follow-through and a remainder backlog.
+- `wiki-reference`: environment-aware command selection, context scan-cost
+  guidance, extractor job-plan semantics, and serialized heavy-gate ownership.
 - `wiki-sync`: post-change deterministic sync, semantic prose pass, strict lint,
   and a separate wiki commit.
 

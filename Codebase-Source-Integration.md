@@ -10,10 +10,17 @@ Use `extract` and `context` for the default source-adapter path:
 
 ```bash
 llm-wiki extract --src-dir <repo> --summary --read-only
-llm-wiki context --src-dir <repo> --budget 12000 --format json --focus all --read-only
+llm-wiki context --src-dir <repo> --budget 8000 --format json --focus changed --read-only
 ```
 
 These commands do not write wiki pages, hooks, manifests, local config, helper preparation output, or cache state. They may read source files, `.gitignore`, package markers, prepared helper metadata, and Git metadata. If `--output PATH` is supplied, that explicit output artifact is written by caller request.
+
+The context budget, focus, and filters bound emitted output after a full deep
+inventory; they do not reduce the scan to only changed files. Run context by
+itself for broad work, then read only the selected files. For a narrow supplied
+diff or file list, skip the context scan and inspect that bounded scope directly.
+The CLI writes a fixed sequential `Extractor plan:` diagnostic to stderr before
+context inventory work without changing the response payload.
 
 ## Stable Extract Contract
 

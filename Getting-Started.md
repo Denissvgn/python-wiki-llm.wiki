@@ -62,7 +62,7 @@ This scans supported source files, creates module and entity pages, writes an in
 ## 4. Check the Result
 
 ```bash
-llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 llm-wiki status --wiki-dir docs/llm_wiki
 ```
 
@@ -87,7 +87,7 @@ For most teams, start with an IDE agent until you trust the generated diffs:
 llm-wiki init --agent copilot
 llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 llm-wiki install-hook
 ```
 
@@ -97,8 +97,8 @@ Then review wiki diffs manually for a few commits before using the explicit
 For day-to-day manual updates, run:
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 ```
 
 ## Optional Team and CI Setup
@@ -108,7 +108,7 @@ validation:
 
 ```bash
 llm-wiki team init --wiki-dir docs/llm_wiki
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki install-hook --enable-validation
 ```
 

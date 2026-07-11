@@ -4,7 +4,7 @@
 
 ```bash
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir .
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs auto
+llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 llm-wiki lint --wiki-dir docs/llm_wiki --src-dir . --include-tests go
 ```
 
@@ -84,13 +84,35 @@ Use `--profile` when automation needs machine-readable lint output and timing
 data:
 
 ```bash
-llm-wiki lint --profile --wiki-dir docs/llm_wiki --src-dir .
+llm-wiki lint --profile --wiki-dir docs/llm_wiki --src-dir . --jobs 1
 ```
 
 With `--profile`, stdout is a single JSON object containing report fields,
 diagnostics, and phase timings, including the `dependencies` phase when the
 architecture-page checks run. This remains true when extraction fails; the
 failure is returned as an `extractor_failure` issue and the command exits `1`.
+
+Profile JSON also includes additive execution metadata:
+
+```json
+{
+  "execution": {
+    "extractor_jobs": {
+      "requested_jobs": 1,
+      "resolved_jobs": 1,
+      "eligible_parallel_plans": 2,
+      "effective_workers": 1,
+      "parallel_plan_ids": ["python", "typescript"],
+      "sequential_plan_ids": [],
+      "cache_elided_plan_ids": []
+    }
+  }
+}
+```
+
+Default report serialization and MCP lint responses omit `execution`. Every CLI
+lint scan emits one flushed `Extractor plan:` line to stderr before extractor
+work starts, so profile stdout remains one parseable JSON object.
 
 `lint` uses a persistent deep-inventory cache by default when a Git directory is
 available. Cache controls:
@@ -105,8 +127,10 @@ llm-wiki lint --include-tests go
 llm-wiki lint --src-dir /path/to/repo --wiki-dir docs/llm_wiki --allow-external-src
 ```
 
-Use `--jobs auto` or a positive integer to run fresh built-in extractor work in
-parallel. Cached entries and plugin extractors remain deterministic.
+Use `--jobs 1` for interactive or capacity-unknown validation. A positive
+integer or `auto` can opt fresh parallel-safe extraction plans into concurrency
+when the command has isolated or explicitly reserved capacity. Cached plans are
+elided, and plugin extractors without `parallel_safe` remain sequential.
 `--helper-cache-dir` points Go/Rust/Haskell extraction at prepared helpers; it is
 separate from the inventory cache controlled by `--cache-dir`.
 Use `--include-tests go` when the wiki intentionally documents Go `_test.go`
@@ -120,7 +144,7 @@ Use `ci-check` when CI needs a strict report artifact:
 
 ```bash
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs auto
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --include-tests go
 llm-wiki ci-check --format markdown --report .git/llm-wiki-ci-report.md
 llm-wiki ci-check --format markdown --report ../artifacts/llm-wiki-ci-report.md
@@ -195,6 +219,19 @@ Nix hints as optional advisory metadata, and ignores unknown import prefixes
 rather than guessing package names. GHC 9.6.x is the supported Haskell helper
 toolchain for this release; newer GHC 9.x releases are best-effort, and older
 or malformed GHC version output fails during helper preparation.
+
+### Resource capacity exhausted
+
+Resource-specific guidance is reported for `ENOSPC`, `EMFILE`, `ENFILE`,
+`ENOMEM`, `EAGAIN`, `MemoryError`, and executor-start failures. Recover host
+capacity first, then attempt at most one manual retry with `--jobs 1`. The CLI
+does not automatically repeat extraction after work may already have started.
+
+Treat `ENOSPC` as non-causal: it can mean disk or quota exhaustion, or host
+watcher capacity exhaustion. Inotify or watcher-limit messages and editor
+unresponsiveness are evidence of host or IDE resource pressure, not proof that
+`llm-wiki` leaked watchers or caused an editor restart. Preserve the original
+error and inspect host/integration behavior separately before assigning cause.
 
 ### Sync stopped on a large diff
 

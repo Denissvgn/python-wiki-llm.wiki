@@ -9,8 +9,26 @@ token-budgeted context payload from `llm-wiki context`.
 llm-wiki context --request request.json --src-dir .
 cat request.json | llm-wiki context --request - --src-dir .
 llm-wiki context --request request.json --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki context --budget 12000 --format json --focus all --read-only --output context.json
+llm-wiki context --budget 8000 --format json --focus changed --read-only --output context.json
 ```
+
+## Execution Cost and Orchestration
+
+The token budget, focus, and filters constrain the payload assembled after a
+full deep source inventory. They reduce what a caller receives, but they do not
+turn context into a partial or computationally cheap source scan.
+
+For broad repository work, run one context command by itself, then read only the
+selected source and wiki pages. For a narrow supplied diff or file list, skip the
+full context scan and use the wiki index only for navigation. In interactive or
+capacity-unknown environments, the supervising agent serializes context with
+full tests, coverage, builds, browser suites, sync, lint, and CI; subagents do
+not start those gates unless explicitly assigned.
+
+The CLI emits one flushed `Extractor plan:` diagnostic to stderr before the
+inventory work begins. Context uses a fixed sequential plan. JSON or Markdown
+stdout, explicit output files, the Python API response, and the
+`llm-wiki-context/v1` protocol shape do not include that diagnostic.
 
 ## Request Shape
 
