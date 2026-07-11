@@ -14,13 +14,19 @@ Scaffold generated wiki structure and agent rules.
 llm-wiki init --agent copilot
 llm-wiki init --agent claude --wiki-dir docs/llm_wiki
 llm-wiki init --agent copilot --no-quality-hints
+llm-wiki init --agent generic --issue-reporting
 ```
 
 Important flags:
 
-- `--agent`: one of `claude`, `cursor`, `copilot`, `aider`, `opencode`, `generic`.
+- `--agent`: one of `claude`, `cursor`, `copilot`, `aider`, `opencode`,
+  `generic`. When omitted, `init` reuses the stored agent or defaults to
+  `generic` for a new project.
 - `--wiki-dir`: wiki directory to create, default `docs/llm_wiki`.
 - `--no-quality-hints`: omit extra editing quality guidance from agent constraints.
+- `--issue-reporting` / `--no-issue-reporting`: include or omit local agent
+  instructions for recording `llm-wiki` tool failures. The instructions are
+  off by default and never submit reports automatically.
 
 `init` creates the registry-standard directories `entities/`, `modules/`,
 `workflows/`, `flows/`, and `infrastructure/`, plus `index.md` and `log.md`.
@@ -694,6 +700,8 @@ llm-wiki upgrade --agent copilot
 llm-wiki upgrade --wiki-dir .wiki
 llm-wiki upgrade --quality-hints
 llm-wiki upgrade --no-quality-hints
+llm-wiki upgrade --issue-reporting
+llm-wiki upgrade --no-issue-reporting
 llm-wiki upgrade --force
 ```
 
@@ -703,6 +711,12 @@ optional guide pages or architecture page placeholders. Existing index, log, sem
 optional architecture pages are preserved. Use `bootstrap` or `sync` when the
 wiki should generate user-flow or dependency architecture pages; `site export`
 and MCP flow resources pick up those pages after they exist.
+
+The issue-reporting flags update the generated agent block and persist the
+preference in local config. When neither flag is present, `upgrade` preserves
+the stored choice; legacy configurations without the setting default to
+disabled. Enabling it only asks agents to create local files under
+`llm-wiki-issues/` and does not upload or submit them.
 
 ## `status`
 
@@ -716,8 +730,8 @@ llm-wiki status --wiki-dir docs/llm_wiki
 Shows registry-backed wiki page counts for `Entities`, `Modules`,
 `Workflows`, `Guides`, `Flows`, `Infrastructure`, and `Architecture pages`, plus
 configured agent, hook status, quality hints, and circuit breaker state. Missing
-optional flow or architecture surfaces are counted as zero, so older wikis
-remain valid.
+optional flow or architecture surfaces are counted as zero. Status also shows
+whether issue-reporting instructions are enabled, so older wikis remain valid.
 
 ## `bump`
 

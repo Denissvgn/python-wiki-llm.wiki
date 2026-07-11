@@ -24,12 +24,23 @@ Run `init` from the root of the project you want to document:
 llm-wiki init --agent copilot
 ```
 
+If you want the generated agent rules to ask for local reports when the
+`llm-wiki` CLI itself misbehaves, opt in explicitly:
+
+```bash
+llm-wiki init --agent copilot --issue-reporting
+```
+
+This only adds local guidance; it does not submit reports or enable telemetry.
+
 Choose the agent you actually use:
 
 - `claude`, `aider`, `opencode`: CLI agents that can be invoked manually with `trigger-agent`.
 - `copilot`, `cursor`, `generic`: IDE agents that use generated prompts.
 
-`init` creates the wiki directory structure, writes agent-specific instruction files, and saves the local agent preference in `.git/.llm-wiki-agent`.
+`init` creates the wiki directory structure, writes agent-specific instruction
+files, and saves the local agent and instruction preferences in
+`.git/.llm-wiki-agent`.
 
 ## 3. Bootstrap the Wiki
 

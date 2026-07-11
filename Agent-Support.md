@@ -36,6 +36,13 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs auto
 ```
 
+Tool-issue reporting instructions are optional. Enable them during initialization
+with `llm-wiki init --issue-reporting`, or toggle an existing installation with
+`llm-wiki upgrade --issue-reporting` / `--no-issue-reporting`. When enabled,
+agents are asked to record `llm-wiki` failures as local
+`llm-wiki-issues/*.md` files. Nothing is uploaded or submitted automatically;
+review and redact a report before sharing it outside the repository.
+
 When `dependencies.md` or `load-order.md` exists, generated instructions also tell agents to inspect those regenerated architecture pages. Their `## Notes` sections are agent-owned: agents should document intentional import cycles, dynamic imports, side effects, load-order caveats, and notable dependency rationale discovered from the current change. Projects bootstrapped with `--skip-dependencies`, or older wikis without those architecture pages, are left untouched by this workflow.
 
 When `flows/` pages exist, generated instructions also tell agents to inspect the regenerated `## Data flow` sections. Agents should use boundary effects and static-analysis gaps as review inputs, then keep the human-authored `## Behavior` section aligned with observed side effects, outputs, and flow responsibilities.
@@ -127,7 +134,11 @@ Use manual `trigger-agent` only when:
 
 ## Local Agent Preference
 
-`init` saves the selected agent in `.git/.llm-wiki-agent`. This file is local to each developer's checkout and is not meant to be committed.
+`init` saves the selected agent and generated-instruction preferences in
+`.git/.llm-wiki-agent`. This includes the opt-in issue-reporting setting. The
+file is local to each developer's checkout and is not meant to be committed.
+Later `init` runs reuse this agent when `--agent` is omitted, so a preference
+toggle updates the same agent instruction file.
 
 Override the stored value when installing hooks:
 
