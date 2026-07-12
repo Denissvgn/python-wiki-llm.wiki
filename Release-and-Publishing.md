@@ -10,30 +10,30 @@ At the time this wiki source was updated, the release metadata is:
 
 ```text
 name = agent-wiki-cli
-version = 1.3.1
+version = 1.4.0
 ```
 
-The latest stamped release documented in `CHANGELOG.md` is `1.3.1` (2026-07-11).
+The latest stamped release documented in `CHANGELOG.md` is `1.4.0` (2026-07-12).
 
 ## Current Release
 
-Version `1.3.1` makes the generated instructions for reporting `llm-wiki` tool
-issues opt-in. New projects omit the guidance by default; use
-`init --issue-reporting` to include it, or
-`upgrade --issue-reporting` / `--no-issue-reporting` to change the persisted
-choice. The guidance only creates local Markdown files under
-`llm-wiki-issues/`; it never uploads reports, submits issues, or enables
-telemetry.
+Version `1.4.0` makes extractor execution visible and resource-aware. `lint`,
+`sync`, `ci-check`, and `context` emit one flushed pre-execution plan line to
+stderr with requested, resolved, eligible, effective, parallel, sequential,
+and cache-elided work. `lint --profile` and `ci-check --format json` also expose
+the additive `execution.extractor_jobs` object while default lint reports, MCP,
+CI text/Markdown, sync state, manifests, and `llm-wiki-context/v1` remain
+unchanged.
 
-Instruction refreshes now preserve the configured agent and other stored
-preferences when their flags are omitted. The effective issue-reporting choice
-is visible through both `llm-wiki status` and MCP status responses, while older
-configurations without the preference migrate to the disabled default.
+Interactive and generated workflows now use `--jobs 1` and serialize heavy
+gates under supervisor ownership. Uncapped `--jobs auto` remains available for
+isolated terminals and capacity-reserved CI without nested fan-out. Context is
+still a full deep inventory even when budget and focus reduce its output.
 
-Source discovery also matches Git's trailing-space rules for `.gitignore`:
-unescaped trailing ASCII spaces are ignored, while an escaped `\ ` remains a
-literal final space. Extract and source-snapshot paths therefore stay aligned
-with the files Git considers ignored.
+Portable resource diagnostics cover file, watcher, memory, and executor-start
+capacity failures without automatic retry. ENOSPC and watcher-limit symptoms
+remain non-causal evidence: recover capacity first, then consider one manual
+`--jobs 1` retry instead of attributing the failure to an `llm-wiki` leak.
 
 ## Manual Version Bump
 
@@ -104,7 +104,7 @@ Review:
 - GitHub Actions CI status.
 - Package metadata and README rendering.
 
-For the 1.3.x release line, run the focused release/package tests, the full
+For the 1.4.x release line, run the focused release/package tests, the full
 pytest suite, Ruff, Pyright, `compileall`, package build, artifact inspection,
 CLI smoke checks, and `git diff --check`. Record any local blockers directly in
 the release PR body instead of implying skipped commands passed.
