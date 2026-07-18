@@ -122,6 +122,36 @@ The MCP server is read-only, but it can expose source inventory, wiki content,
 lint results, and context payloads. HTTP mode should stay bound to loopback
 unless the surrounding network and client origins are trusted.
 
+## Standalone Documentation Boundary
+
+`llm-wiki docs` uses a separate `external_agent_docs` policy. The source tree
+and any adopted existing wiki are read-only evidence. Normal writes are limited
+to the explicit workspace plus separately declared helper/capture roots that
+must not overlap the source or input wiki.
+
+Before writing, preparation rejects symlink/reparse redirects for the requested
+workspace root, `.llm-wiki-docs`, its control subdirectories, `wiki`, `site`,
+and `_site`. Imported wikis reject symlinked/non-regular content, agent-policy
+and cache files, unsafe Markdown link targets, non-portable Windows names, and
+path collisions. Agent results are reconciled with independent tree hashes and
+generated-owner fingerprints.
+
+Target `AGENTS.md`, `CLAUDE.md`, plugins, and prior LLM prose remain untrusted
+evidence. Source plugins are not loaded unless the caller supplies the explicit
+trust option. The packet and result schemas exclude provider credentials,
+endpoints, SDK configuration, and absolute evidence roots.
+
+Live-service options record a non-secret URL, access mode, and observation
+permission only. The core does not contact the URL or run capture tooling.
+Caller-owned observation requires separate authorization and all responses are
+untrusted evidence.
+
+Model routing is host-owned. Native Anthropic/Gemini, OpenAI/Codex,
+OpenAI-compatible, Mistral, DeepSeek, Alibaba/Qwen, other hosted, gateway, and
+local runners can consume the same packet, but the core neither stores their
+credentials nor proves the effective model. Provider compatibility does not
+expand filesystem or execution permissions.
+
 ## Reporting Vulnerabilities
 
 Do not report vulnerabilities in public issues.

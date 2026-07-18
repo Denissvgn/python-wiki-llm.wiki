@@ -38,6 +38,23 @@ The Python import package remains `llm_wiki_cli`; only the PyPI distribution nam
 
 The package requires Python 3.10 or newer. The project CI currently tests Python 3.10 and 3.13 on Ubuntu, macOS, and Windows.
 
+## Standalone Documentation Mode
+
+No additional package extra is required for `llm-wiki docs`. Installing the
+package does not create a documentation workspace or write agent instructions;
+the caller must supply an explicit `--workspace` and baseline.
+
+The deterministic core invokes no model and needs no provider SDK or API key.
+An external host may consume the provider-neutral packets with its own native
+Anthropic/Gemini, OpenAI/Codex, OpenAI-compatible, Mistral, DeepSeek,
+Alibaba/Qwen, other hosted, gateway, or local runner. That runner, its
+credentials, and any site builder or capture tool are installed and authorized
+separately.
+
+Source projects containing optional non-Python languages still require their
+helpers to be prepared before a source-backed standalone baseline. Pass the
+prepared cache with `docs prepare --helper-cache-dir PATH`.
+
 ## Runtime Dependencies
 
 The core package depends on `PyYAML>=6` so source-contained OpenAPI 3.0/3.1

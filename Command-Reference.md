@@ -606,6 +606,65 @@ llm-wiki obsidian install-plugin --vault-dir ~/Vaults/project
 
 See [[Obsidian Integration|Obsidian-Integration]].
 
+## `docs`
+
+Prepare and supervise a standalone human-documentation workspace. These
+commands do not install target agent instructions or invoke a model.
+
+```bash
+llm-wiki docs prepare \
+  --workspace ./project-docs \
+  --baseline bootstrap-source \
+  --src-dir /path/to/project \
+  --allow-external-src \
+  --site-name "Project"
+
+llm-wiki docs prepare \
+  --workspace ./project-docs \
+  --baseline existing-wiki \
+  --input-wiki-dir /path/to/project/docs/llm_wiki \
+  --src-dir /path/to/project \
+  --wiki-freshness require-current \
+  --allow-external-src \
+  --site-name "Project"
+
+llm-wiki docs status --workspace ./project-docs --format json
+llm-wiki docs packet --workspace ./project-docs --stage wiki-enrichment --format markdown
+llm-wiki docs record-result --workspace ./project-docs --result ./result.json --format json
+llm-wiki docs verify --workspace ./project-docs --format json --no-advance
+llm-wiki docs export --workspace ./project-docs --format mkdocs --output-format json
+```
+
+Important preparation flags:
+
+- `--baseline bootstrap-source|existing-wiki`: choose exactly one explicit
+  deterministic baseline.
+- `--input-wiki-dir`: required for existing-wiki adoption; the input remains
+  read-only and prior LLM enrichments are preserved for grounding/reuse.
+- `--wiki-freshness require-current|refresh-snapshot|allow-unverified`: fail
+  closed, rebuild only the workspace copy, or accept a visibly limited
+  source-unverified snapshot.
+- `--project-brief`, `--intake-file`, `--audience`, and
+  `--audience-intent`: record trusted human intent once for resume.
+- `--observe-live-service`: record caller authorization only; requires
+  `--capture-dir` and does not make a request in the core.
+- `--semantic-budget` and `--adjustment-loop-limit`: bound semantic P1 work
+  and review adjustments.
+- `--site-format`, `--link-mode`, and `--file-friendly`: persist distribution
+  and built-link contracts.
+- `--refresh`: archive the owned run and rebuild explicitly. A later source
+  revision carries prior agent-owned semantic prose into continuation work that
+  must be grounded again.
+
+Compatible repeated preparation resumes the same run. Changing roots,
+freshness, budget, format, link mode, loop limit, or plugin trust without
+`--refresh` fails instead of silently reusing old options.
+
+`docs export --build --builder-command ...` can run explicit installed builder
+argv without a shell. It never deploys remotely. See
+[[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]]
+for the packet/result schema and trust boundary.
+
 ## `site`
 
 Export and check a static-site-friendly mirror of the canonical wiki.

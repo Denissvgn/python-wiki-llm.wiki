@@ -102,8 +102,11 @@ llm-wiki skills install
 llm-wiki skills export --dest exported-skills
 ```
 
-Fourteen bundled skills ship with the package:
+Sixteen bundled skills ship with the package:
 
+- `agent-docs`: supervisor orchestration for an isolated standalone
+  documentation run, including one-time intake, stage packets/results, resume,
+  review, and handoff-only publication.
 - `attack-surface`: defensive security-review preparation from deep read-only
   extraction and boundary/gap analysis.
 - `dep-audit`: dependency diagnostics triage for cycles, undeclared
@@ -130,8 +133,17 @@ Fourteen bundled skills ship with the package:
   follow-through and a remainder backlog.
 - `wiki-reference`: environment-aware command selection, context scan-cost
   guidance, extractor job-plan semantics, and serialized heavy-gate ownership.
+- `wiki-semantic-enhance`: a resumable semantic grounding/reuse pass over the
+  canonical workspace wiki with generated-owner protection and a versioned
+  readiness ledger.
 - `wiki-sync`: post-change deterministic sync, semantic prose pass, strict lint,
   and a separate wiki commit.
+
+Standalone runs export hashed copies of their required skills into
+`.llm-wiki-docs/skills/`. `agent-docs` is the host supervisor workflow; each
+stage packet selects only its stage-specific skills. Exporting a skill does not
+grant extra filesystem or model authority and never installs files into the
+read-only target project.
 
 ## Safety Rules
 

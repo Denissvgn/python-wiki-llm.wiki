@@ -324,6 +324,59 @@ Run commands from the repository root and use relative paths inside the project.
 `ci-check --report` is different: it is an explicit output path. It may point
 outside the repository, and parent directories are created when possible.
 
+### Standalone documentation prepare will not resume
+
+Compatible `llm-wiki docs prepare` calls resume the recorded run. A changed
+source/input hash, helper or capture root, semantic budget, adjustment-loop
+limit, output format, link mode, freshness policy, or source-plugin trust
+decision fails closed. Review `docs status`, then choose a new workspace or use
+the explicit `--refresh` option. Refresh archives only owned workspace
+artifacts; it never updates the source or adopted input wiki in place.
+
+### Existing wiki freshness cannot be verified
+
+Use `require-current` when the imported manifest must match the available
+source. Choose `refresh-snapshot` only when rebuilding the isolated workspace
+copy is intended. Use `allow-unverified` only when a visibly limited local
+artifact is acceptable; it cannot become source-verified `publish_ready`.
+
+`require-current` verifies manifest-listed source paths. If source files were
+added after that manifest was produced, refresh the workspace snapshot before
+claiming coverage.
+
+### Standalone run is blocked by semantic readiness
+
+Inspect these local evidence files:
+
+```text
+.llm-wiki-docs/evidence/semantic-worklist.json
+.llm-wiki-docs/evidence/semantic-readiness.json
+.llm-wiki-docs/evidence/lint.json
+.llm-wiki-docs/evidence/ci-check.json
+```
+
+Every required P0 and selected P1 item must be completed or validly accounted
+for. Reuse is allowed only for grounded, reuse-eligible imported prose.
+Completed/reused work cites its canonical page, and every deferral has exactly
+one rationale. A selected P1 deferral keeps the readiness gate closed.
+
+### Live-service observation produced no capture
+
+This is expected from the deterministic core. `--observe-live-service` records
+permission only and requires a disposable `--capture-dir`; it does not make an
+HTTP request or run capture tooling. The caller-owned host must separately
+authorize and execute observation, treat responses as untrusted evidence, and
+return only supported result/evidence records.
+
+### Provider/model selection is unverified
+
+Standalone packets are provider-neutral. The host may select a native
+Anthropic/Gemini, OpenAI/Codex, OpenAI-compatible, Mistral, DeepSeek,
+Alibaba/Qwen, other hosted, gateway, or local model, but core routing metadata
+is only a caller-maintained label. Keep credentials outside packets, qualify
+the exact runner/backend/model, and store an authoritative execution receipt
+separately. Do not infer actual cost or model use from the requested tier.
+
 ## Debugging Commands
 
 Check installed integration state:

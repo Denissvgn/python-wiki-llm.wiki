@@ -10,6 +10,7 @@
 - [[Command Reference|Command-Reference]]
 - [[Agent Support|Agent-Support]]
 - [[Bootstrapping a Wiki|Bootstrapping-a-Wiki]]
+- [[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]]
 - [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
 - [[Multi-Language Extraction|Multi-Language-Extraction]]
 - [[Infrastructure Documentation|Docker-and-Compose-Documentation]]

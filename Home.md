@@ -25,6 +25,9 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
   Obsidian mirror exports, and static-site mirror export/check commands from
   the canonical Markdown wiki. Static-site mirrors derive from the same
   canonical surfaces instead of becoming another editable source.
+- Prepares isolated, agent-driven human-documentation workspaces from either a
+  read-only source tree or an existing LLM-enriched wiki, without installing
+  agent instructions into the target project or invoking a model in the core.
 
 ## Start Here
 
@@ -94,6 +97,23 @@ llm-wiki bootstrap --src-dir <repo> --wiki-dir sources/code_wikis/<source_id> --
 
 Use this path when another system needs source evidence or architecture records without making LLM Wiki the maintained documentation format. The context budget and focus bound the emitted payload after a full deep source inventory; they do not make the scan computationally cheap, so serialize it with other repository-wide work.
 
+### Standalone human documentation
+
+```bash
+llm-wiki docs prepare \
+  --workspace ./project-docs \
+  --baseline existing-wiki \
+  --input-wiki-dir /path/to/project/docs/llm_wiki \
+  --src-dir /path/to/project \
+  --wiki-freshness require-current \
+  --allow-external-src \
+  --site-name "Project"
+```
+
+This path validates and snapshots the input wiki, preserves prior semantic
+enrichments, and emits provider-neutral stage packets for a caller-owned agent
+host. See [[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]].
+
 ## Project Facts
 
 - Repository: `https://github.com/Denissvgn/python-wiki-llm`
@@ -110,6 +130,7 @@ Use this path when another system needs source evidence or architecture records 
 
 - [[Agent Support|Agent-Support]]
 - [[Bootstrapping a Wiki|Bootstrapping-a-Wiki]]
+- [[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]]
 - [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
 - [[Multi-Language Extraction|Multi-Language-Extraction]]
 - [[Infrastructure Documentation|Docker-and-Compose-Documentation]]
