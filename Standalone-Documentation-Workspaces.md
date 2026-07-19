@@ -96,6 +96,13 @@ explicit `--refresh` or a new workspace. When source changed, refresh archives
 the prior run and carries prior agent-owned prose into the new worklist as
 `needs_grounding` continuation evidence.
 
+Resume first binds the portable policy labels to the current runtime paths and
+verifies the recorded initial integrity anchors. Replacing a baseline evidence
+file cannot make a changed source or input tree compatible. Run v1 readers also
+reject coercible trusted values: intake, timestamps, policy labels, source and
+schema metadata, and exported skill ids/paths must keep their canonical types
+and relationships.
+
 A same-process failure during the first `prepare` rolls back only lifecycle-owned
 artifacts. After abrupt process loss (`SIGKILL`, host crash, or power loss),
 inspect the workspace before reuse and prefer a new workspace when ownership is
@@ -140,6 +147,12 @@ wiki roots. Pre-existing symlink/reparse redirects for the workspace root,
 control directory, wiki, site, or built-site directory are rejected before a
 write. Source plugins are inert unless `--trust-source-plugins` is supplied.
 
+General source/workspace baselines are bounded to 100,000 regular files,
+128 MiB per file, and 2 GiB in aggregate, with limits enforced during streamed
+hashing. Project-brief, intake, and result file inputs are read only through
+their 1,000,000-byte limit plus one detection byte. Oversized content fails closed
+without accepting a partial baseline or allocating the whole CLI input.
+
 `--observe-live-service` records permission only. It requires an explicit
 non-secret URL, access mode, and disposable capture directory, but the core
 does not make an HTTP request, run a capture tool, or expose the absolute
@@ -151,6 +164,11 @@ separate authorized action and its response is untrusted evidence.
 `docs export` creates a derived site mirror. A builder runs only with `--build`
 and explicit argv supplied after `--builder-command`; no shell is used. The
 workflow never deploys remotely.
+
+Builder stdout and stderr are spooled under the supervisor-owned evidence
+directory. Final reports retain only the last 10,000 bytes per stream and
+record total-byte and truncation metadata, preventing noisy builder output from
+becoming unbounded supervisor memory.
 
 An authorized build safety-checks and removes only the prior derived `_site`,
 then requires the builder to recreate a safe, non-empty HTML tree. A no-op or
