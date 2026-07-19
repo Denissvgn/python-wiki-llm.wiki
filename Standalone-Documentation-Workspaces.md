@@ -108,6 +108,29 @@ artifacts. After abrupt process loss (`SIGKILL`, host crash, or power loss),
 inspect the workspace before reuse and prefer a new workspace when ownership is
 uncertain.
 
+## P0 calibration diagnostics
+
+Preparation writes two supervisor-owned calibration inputs under
+`.llm-wiki-docs/evidence/`:
+
+- `p0-calibration-census.json` is a priority-blind flow inventory with
+  detector/language provenance, routes, bounded call/data-flow evidence,
+  boundary confidence and gaps, dependency metrics, source/page hashes,
+  source citations, and explicit unknowns. Preliminary exact-normalized
+  families remain `unadjudicated` and are not claims of semantic equivalence.
+- `p0-calibration-shadow.json` records current v1 priority/reason codes beside
+  separate candidate fields. Ordinary preparation emits `evidence_only` with
+  `candidate_evaluated=false`; it has no sealed labels or qualified policy to
+  score.
+
+These artifacts are included in the control-integrity snapshot but do not
+change the semantic worklist. A legacy wiki without surface flow records is
+marked as an incomplete flow-page fallback. A host must keep the v1 heuristic
+unless a separately authorized calibration proves independent labels,
+enforceable role/holdout isolation, real-agent comparison, compatibility, and
+generalization gates. Missing authority or isolation is `BLOCKED_NO_SHIP`, not
+permission to generate labels or candidate results in-process.
+
 ## Provider-neutral host routing
 
 Packets contain no provider credential, endpoint, SDK, or provider-specific
