@@ -142,6 +142,13 @@ and unknown imports are ignored rather than guessed.
 
 `llm_wiki_cli.api` is the supported import surface for tools that need extraction, context payloads, registry page metadata, or documentation graph answers without depending on command internals. It exports `extract_source(...)`, `build_context(...)`, `list_wiki_pages(...)`, `build_documentation_query_service(...)`, DS-501 query wrappers, `EXTRACT_SCHEMA_VERSION`, `BOOTSTRAP_SUMMARY_SCHEMA_VERSION`, and typed API exceptions.
 
+The same surface exposes the protected calibration run, status, packet,
+result, dispatch-receipt, and verification-report types plus the seven
+calibration lifecycle functions. Embedding hosts that have separately
+authenticated an external broker scope those calls with
+`use_p0_calibration_host_broker_authenticator`; the core does not load a
+provider or authentication adapter.
+
 The API routes through the same inventory, context, canonical surface registry, surface-index, and documentation-query builders as the CLI, preserving source path validation and extractor failure handling while keeping command modules free to evolve internally.
 
 ## Generated Wiki Pipeline

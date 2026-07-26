@@ -152,6 +152,36 @@ local runners can consume the same packet, but the core neither stores their
 credentials nor proves the effective model. Provider compatibility does not
 expand filesystem or execution permissions.
 
+### Protected calibration boundary
+
+The calibration sibling lifecycle uses a separate controller root with
+owner-only POSIX modes or a protected current-user Windows DACL. Immutable
+artifacts, hash-linked transitions, atomic snapshots, a dedicated lock,
+generation/head comparisons, and guarded no-follow I/O detect ordinary
+tampering and fail closed on ambiguous recovery. Packet outputs must remain
+outside the controller, source, control, and implementation roots.
+
+The reference local profile runs a digest-pinned Docker or Podman image with a
+fixed argument vector, sanitized environment, non-root user, read-only root
+filesystem, dropped capabilities, no new privileges, bounded processes,
+memory, CPU, temporary storage, output, and time. The only persistent writable
+target is one pre-created private result file; its parent remains read-only and
+its hard file-size limit equals the frozen result budget. It uses
+`--network none`, does not mount an engine socket, and must pass live
+adversarial denial probes—including over-limit and sibling-output
+attempts—before admission. This evidence qualifies only the host and runtime
+installation that actually passed the probes.
+
+An external attestation cannot authenticate itself with a JSON flag or
+self-hash. External qualification requires an embedding host to establish
+broker identity outside submitted data and return structured proofs bound to
+the cohort, authority, attestation, packet, route, receipt, and result. The
+ordinary CLI has no authenticator selector and the package dynamically loads
+no authenticator or provider adapter. An embedding host scopes its
+already-authenticated implementation with
+`use_p0_calibration_host_broker_authenticator`. Without that host trust
+boundary, external admission is terminal `BLOCKED_NO_SHIP`.
+
 ## Reporting Vulnerabilities
 
 Do not report vulnerabilities in public issues.

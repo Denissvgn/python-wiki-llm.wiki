@@ -665,6 +665,51 @@ argv without a shell. It never deploys remotely. See
 [[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]]
 for the packet/result schema and trust boundary.
 
+### Protected calibration
+
+Use a fresh protected root and exactly two matching documentation controls.
+The paths below assume `/path/to/operator-calibration` is a dedicated operator
+directory outside the source and implementation checkout; its controller,
+controls, manifests, broker files, and pre-created packet directory are
+siblings. Substitute equivalent absolute paths on Windows:
+
+```bash
+llm-wiki docs calibration prepare \
+  --root /path/to/operator-calibration/controller \
+  --control-workspace /path/to/operator-calibration/control-a \
+  --control-workspace /path/to/operator-calibration/control-b \
+  --execution-manifest /path/to/operator-calibration/execution-manifest.json
+llm-wiki docs calibration admit \
+  --root /path/to/operator-calibration/controller \
+  --authority-grant /path/to/operator-calibration/authority-grant.json
+llm-wiki docs calibration status \
+  --root /path/to/operator-calibration/controller
+llm-wiki docs calibration packet \
+  --root /path/to/operator-calibration/controller \
+  --role intake-a \
+  --output /path/to/operator-calibration/packets/intake-a.json
+llm-wiki docs calibration dispatch \
+  --root /path/to/operator-calibration/controller \
+  --role intake-a
+llm-wiki docs calibration record-result \
+  --root /path/to/operator-calibration/controller \
+  --dispatch-receipt /path/to/operator-calibration/broker/dispatch-receipt.json \
+  --result /path/to/operator-calibration/broker/agent-result.json
+llm-wiki docs calibration verify \
+  --root /path/to/operator-calibration/controller \
+  --no-advance
+```
+
+`packet` requires an explicit output file. Use `dispatch` for the frozen local
+OCI backend. Local dispatch exposes only one pre-created, size-limited result
+file to the container and admission must prove that over-limit and sibling
+writes are denied. `record-result` accepts the external receipt contract only
+when an embedding host authenticates the broker outside its JSON; the ordinary
+CLI does not expose an authenticator selector. An embedding Python host can
+invoke the command or lifecycle API inside
+`use_p0_calibration_host_broker_authenticator`. Successful verification stops
+at a frozen pre-labeling intake and does not change the v1 default policy.
+
 ## `site`
 
 Export and check a static-site-friendly mirror of the canonical wiki.

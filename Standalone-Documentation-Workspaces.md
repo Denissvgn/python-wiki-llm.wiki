@@ -131,6 +131,177 @@ enforceable role/holdout isolation, real-agent comparison, compatibility, and
 generalization gates. Missing authority or isolation is `BLOCKED_NO_SHIP`, not
 permission to generate labels or candidate results in-process.
 
+## Protected calibration admission
+
+Protected calibration is a sibling lifecycle. It does not advance or alter
+either documentation control. Start it from a new controller root outside the
+source, both controls, worker outputs, packet outputs, and implementation
+worktrees:
+
+The paths below assume `/path/to/operator-calibration` is a dedicated operator
+directory outside the source and implementation checkout. Its controller, two
+controls, manifests, and pre-created packet directory are siblings. Substitute
+equivalent absolute paths on Windows.
+
+```bash
+llm-wiki docs calibration prepare \
+  --root /path/to/operator-calibration/controller \
+  --control-workspace /path/to/operator-calibration/control-a \
+  --control-workspace /path/to/operator-calibration/control-b \
+  --execution-manifest /path/to/operator-calibration/execution-manifest.json
+llm-wiki docs calibration admit \
+  --root /path/to/operator-calibration/controller \
+  --authority-grant /path/to/operator-calibration/authority-grant.json
+llm-wiki docs calibration status \
+  --root /path/to/operator-calibration/controller
+```
+
+For `local_no_egress`, the exact-field execution manifest has this shape.
+Replace the schematic executable, hashes, and image identities with canonical
+host-specific values; mutable image tags are rejected:
+
+```json
+{
+  "schema_version": "llm-wiki-p0-calibration-execution-manifest/v1",
+  "profile": "local_no_egress",
+  "roles": ["intake-a", "intake-b", "intake-c", "verifier"],
+  "budgets": {
+    "max_concurrent_workers": 3,
+    "max_attempts_per_role": 2,
+    "max_total_calls": 8,
+    "max_packet_bytes": 1048576,
+    "max_result_bytes": 1048576
+  },
+  "oci": {
+    "runtime": "docker",
+    "executable": "/absolute/path/to/docker",
+    "executable_sha256": "sha256:<64 lowercase hex characters>",
+    "worker": {
+      "image": "registry.example/worker@sha256:<64 lowercase hex characters>",
+      "entrypoint": ["/opt/calibration-worker"]
+    },
+    "probe": {
+      "image": "registry.example/probe@sha256:<64 lowercase hex characters>",
+      "entrypoint": ["/opt/calibration-probe"]
+    },
+    "user": "1000:1000",
+    "resources": {
+      "pids_limit": 32,
+      "memory_bytes": 536870912,
+      "cpu_millis": 750,
+      "tmpfs_bytes": 16777216
+    },
+    "timeout_seconds": 120,
+    "termination_grace_seconds": 5,
+    "max_packet_bytes": 1048576,
+    "output_limits": {
+      "stdout_bytes": 8192,
+      "stderr_bytes": 4096,
+      "result_bytes": 1048576
+    }
+  },
+  "external_routes": []
+}
+```
+
+After `prepare`, copy its exact `cohort_id`, `execution_manifest_hash`, and
+`evidence_bundle_hash` into the grant. Copy `budgets` and `external_routes`
+unchanged from the frozen manifest:
+
+```json
+{
+  "schema_version": "llm-wiki-p0-calibration-authority-grant/v1",
+  "grant_id": "operator-grant-001",
+  "cohort_id": "<prepare output cohort_id>",
+  "decision_scope": "p0_policy_default",
+  "profile": "local_no_egress",
+  "evidence_bundle_hash": "<prepare output evidence_bundle_hash>",
+  "execution_manifest_hash": "<prepare output execution_manifest_hash>",
+  "allowed_roles": ["intake-a", "intake-b", "intake-c", "verifier"],
+  "budgets": {
+    "max_concurrent_workers": 3,
+    "max_attempts_per_role": 2,
+    "max_total_calls": 8,
+    "max_packet_bytes": 1048576,
+    "max_result_bytes": 1048576
+  },
+  "external_routes": [],
+  "issued_at": "<current UTC RFC 3339 timestamp>",
+  "expires_at": "<later UTC RFC 3339 timestamp>",
+  "revocation": {
+    "reference": "operator-revocations/001",
+    "revoked": false
+  },
+  "authentication": {
+    "method": "host-protected-operator",
+    "principal": "<operator audit identity>",
+    "reference": "<approval reference>",
+    "verified_by_host": true
+  }
+}
+```
+
+The authentication object is audit metadata, not proof supplied by JSON. The
+controller independently binds the grant to the current owner-only protected
+root. Missing authority, invalid bindings, or unavailable enforcement is
+terminal `BLOCKED_NO_SHIP`.
+
+Preparation requires identical source identity, worklist, complete census, and
+read-only-source evidence from exactly two independently prepared controls.
+The controller also freezes the portable path, kind, size, and hash inventory
+for every selected documentation/wiki input. It freezes a deterministic
+priority-blind evidence bundle and records immutable numbered artifacts plus
+hash-linked transitions. A dedicated lock, generation/head comparisons,
+guarded no-follow I/O, atomic snapshots, and fail-closed recovery protect
+mutations. Unknown state, ambiguous dispatch, or unavailable enforcement
+blocks the cohort without erasing evidence; source/control mutation or ledger
+tampering rejects it.
+
+The qualifying `local_no_egress` profile takes its Docker or Podman executable,
+digest-pinned images, entrypoints, limits, and timeouts only from the frozen
+manifest. Admission runs live probes with no network, a read-only root
+filesystem, dropped capabilities, no new privileges, a non-root identity,
+bounded resources, no engine socket, and isolated mounts. Only one pre-created
+private result file is writable; its directory is not mounted and its hard
+file-size limit equals the frozen result budget. Controller, source,
+credential, other-role, holdout-sentinel, network, engine-socket, over-limit
+output, and sibling-output access must all be denied. Qualification is
+host-specific and cannot be inferred for another operating system or runtime
+installation.
+
+The `external_authorized` schema is credential-free but cannot authenticate
+itself. An embedding host must establish broker identity outside submitted JSON
+and return structured proofs bound to the attestation and every receipt. The
+ordinary CLI exposes no authenticator selector, and the package ships no
+provider credential, SDK, dynamic authenticator loader, or provider adapter.
+Embedding Python hosts scope already-authenticated calls with
+`use_p0_calibration_host_broker_authenticator`; the stock CLI remains
+fail-closed outside that context.
+
+After admission, issue `intake-a`, `intake-b`, and `intake-c` independently,
+then the verifier:
+
+```bash
+llm-wiki docs calibration packet \
+  --root /path/to/operator-calibration/controller \
+  --role intake-a \
+  --output /path/to/operator-calibration/packets/intake-a.json
+llm-wiki docs calibration dispatch \
+  --root /path/to/operator-calibration/controller \
+  --role intake-a
+llm-wiki docs calibration verify \
+  --root /path/to/operator-calibration/controller \
+  --no-advance
+```
+
+Packets are written only to explicit files and never printed. `dispatch` owns
+the local OCI result path; `record-result` is for a separately executed,
+host-authenticated broker. Every accepted or rejected verifier claim must
+account for proposal claims and cite frozen source evidence. A successful run
+ends at `INTAKE_FROZEN` with a task oracle and versioned field/search contracts,
+but no labels, scores, weights, candidate policy, adoption decision, release
+authority, or publication authority.
+
 ## Provider-neutral host routing
 
 Packets contain no provider credential, endpoint, SDK, or provider-specific
