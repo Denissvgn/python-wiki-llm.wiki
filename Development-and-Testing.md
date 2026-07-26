@@ -82,6 +82,7 @@ GitHub Actions runs tests and package build checks on:
 - Windows latest.
 - Python 3.10.
 - Python 3.13.
+- Python 3.14.
 
 The CI workflow installs the project with:
 
