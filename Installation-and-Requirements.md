@@ -36,7 +36,9 @@ The Python import package remains `llm_wiki_cli`; only the PyPI distribution nam
 
 ## Python Version
 
-The package requires Python 3.10 or newer. The project CI currently tests Python 3.10, 3.13, and 3.14 on Ubuntu, macOS, and Windows.
+The package requires Python 3.10 or newer. The project CI uses a paired matrix
+that tests Python 3.10 on Ubuntu, Python 3.13 on Windows, and Python 3.14 on
+macOS.
 
 ## Standalone Documentation Mode
 

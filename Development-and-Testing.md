@@ -77,12 +77,13 @@ export/check for plain, MkDocs, and Docusaurus mirrors.
 
 GitHub Actions runs tests and package build checks on:
 
-- Ubuntu latest.
-- macOS latest.
-- Windows latest.
-- Python 3.10.
-- Python 3.13.
-- Python 3.14.
+- Ubuntu latest with Python 3.10.
+- Windows latest with Python 3.13.
+- macOS latest with Python 3.14.
+
+This paired matrix covers each supported operating-system family and selected
+Python versions, including the supported boundaries, without running every
+operating-system and Python combination.
 
 The CI workflow installs the project with:
 

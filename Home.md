@@ -123,7 +123,7 @@ host. See [[Standalone Documentation Workspaces|Standalone-Documentation-Workspa
 - License: MIT
 - Current source metadata version: `1.4.0`
 - Latest documented release: `1.4.0` (2026-07-12)
-- Python support in CI: Python 3.10, 3.13, and 3.14 on Ubuntu, macOS, and Windows
+- Python support in CI: Python 3.10 on Ubuntu, 3.13 on Windows, and 3.14 on macOS
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 
 ## More Pages
