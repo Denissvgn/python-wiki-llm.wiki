@@ -28,6 +28,22 @@ rules.
 
 `lint` and `ci-check` include team issues when a team config is present.
 
+When `team check` omits `--wiki-dir`, it uses `team.json.wiki_dir`. An
+explicit path must resolve to that same directory. Lint and CI keep their
+usual wiki defaults and reject policy mismatches before extraction; pass the
+configured directory explicitly when it differs from the default.
+
+Required files and directories use canonical wiki-relative paths with forward
+slashes. Absolute paths, parent traversal, and symlinks escaping the wiki
+cannot satisfy policy. A missing `log.md` produces one obligation even when
+both `required_files` and `require_log` request it.
+
+Naming checks use deep inventory and the generator's collision-aware names.
+Supported infrastructure YAML and validated source-removal history are
+accepted alongside live generated pages. Rogue pages and obsolete moved or
+deselected names still fail. Team check supports `--jobs`, `--helper-cache-dir`,
+`--include-tests`, and `--no-plugins` for source extraction.
+
 ## Resolve Generated-Wiki Conflicts
 
 Preview first:

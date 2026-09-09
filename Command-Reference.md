@@ -226,6 +226,18 @@ llm-wiki sync --initialize-surfaces api-contracts --openapi-file openapi.yaml --
 llm-wiki sync --clear-openapi-file
 ```
 
+Use `sync --rebuild-knowledge` to force the full knowledge builder independently
+of `--no-cache`. After a successful sync establishes its input commitments,
+unchanged built-in, ungoverned runs can reuse validated knowledge without
+rebuilding graphs or rewriting artifacts. Source/configuration, Markdown,
+assets, implementation, and lifecycle changes invalidate reuse. Python cache
+entries also retain per-source import and data-effect observations.
+
+Sync, lint, and CI accept `--progress auto|always|never` and
+`--progress-format text|json`. Events are flushed to stderr; result JSON stays
+on stdout. Automatic mode emits interactive phases and long-running
+non-interactive heartbeats. A heartbeat describes process activity.
+
 `sync` requires a manifest from `bootstrap` or a pre-existing wiki that can be seeded.
 
 Important flags:
@@ -252,10 +264,10 @@ Important flags:
   flow initialization.
 - `--exclude-tests`: exclude common cross-platform test paths from requested
   flow/dependency analysis.
-- `--dry-run`: preview initialization with no wiki, manifest, surface-index,
-  log, or cache writes; requires `--initialize-surfaces`.
+- `--dry-run`: preview ordinary sync or optional-surface initialization without
+  wiki, manifest, projection, log, or cache writes.
 - `--openapi-file PATH`: enable API contracts and persist the relative
-  OpenAPI path/hash/format in manifest v4.
+  OpenAPI path/hash/format in manifest v5.
 - `--clear-openapi-file`: clear persisted OpenAPI authority and regenerate
   from static declarations; mutually exclusive with `--openapi-file`.
 - `--no-preserve-semantic`: regenerate semantic descriptions from the current
@@ -426,6 +438,21 @@ root.
 Dependency and unsupported-source diagnostics are included in text, markdown,
 and JSON output. Diagnostic-only reports still exit `0`, so coverage notices and
 dependency warnings do not fail CI by themselves.
+
+`ci-check` accepts `--cache-dir`, `--no-cache`, `--rebuild-cache`, and
+`--cache-stats`. `--no-report` disables the Markdown file and is mutually
+exclusive with `--report PATH`.
+
+```bash
+llm-wiki ci-check --format json --report-schema v2 --no-report --cache-dir .cache/llm-wiki-inventory
+```
+
+The default JSON envelope remains `llm-wiki-ci-check/v1`. Opt-in v2 adds
+`runtime.cache`, `runtime.report`, `check_exit_code`, and `command_exit_code`.
+Report status is `written`, `disabled`, or `failed`. An implicit report failure
+preserves check output and exit `0`/`1`; an unusable explicit destination or a
+late required-report failure exits `2`. Computed findings remain available
+when a report fails after validation.
 
 ## `install-hook`
 

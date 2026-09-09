@@ -78,6 +78,31 @@ symlinked media that resolves outside the wiki root are warning diagnostics:
 `media_symlink_escape`. Tune the size warning with
 `--media-size-warn-bytes`.
 
+## Runtime outputs and progress
+
+An unwritable implicit inventory cache is disabled with a stderr warning.
+Explicit `--cache-dir` and `LLM_WIKI_CACHE_DIR` destinations are checked before
+extraction. A late cache-save failure preserves the computed findings and is
+visible without `--cache-stats`. `--no-cache` cannot be combined with
+`--cache-dir` or `--rebuild-cache`.
+
+For CI without a report file, use `ci-check --no-report --format json`.
+`--report-schema v2` includes cache/report status and separates the check's
+exit code from a required report-write failure. An implicit report failure
+preserves check exit `0` or `1`; explicit destination errors and late required
+report failures exit `2`. Report replacement is atomic.
+
+Use `--progress always --progress-format json` for flushed phase events on
+stderr, or `--progress never` to suppress phase events. Automatic progress
+includes heartbeats during long non-interactive operations. Result JSON
+remains on stdout.
+
+A successful sync can record reusable generation inputs. Later unchanged runs
+still validate the committed snapshot and check live input identity before
+skipping knowledge generation. Use `--rebuild-knowledge` for a full-builder
+comparison; disabling the source cache alone does not force knowledge rebuild.
+Governed writes continue to require their ledger and governance lock.
+
 ## Profile and Cache Diagnostics
 
 Use `--profile` when automation needs machine-readable lint output and timing
