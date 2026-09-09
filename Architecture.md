@@ -36,7 +36,7 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 | `sync_cmd.py` | Incrementally update generated wiki pages. |
 | `lint_cmd.py` | Validate wiki consistency. |
 | `ci_check_cmd.py` | Run strict validation and write CI reports. |
-| `hook_cmd.py` | Install post-commit prompt hooks. |
+| `hook_cmd.py` | Reject legacy hook-installation calls; retain compatibility imports for ownership checks. |
 | `trigger_cmd.py` | Run explicit manual CLI-agent sync. |
 | `generate_prompt_cmd.py` | Build sync prompts. |
 | `context_cmd.py` | Produce token-budgeted source context. |
@@ -191,11 +191,16 @@ Small incremental syncs build relationships only for affected entities. Full
 bootstrap and migrate paths use the indexed import resolver for relationship
 generation.
 
-## Hook and Agent Pipeline
+## Explicit Maintenance and Legacy Hook Cleanup
 
-`install-hook` writes a post-commit prompt hook:
+Maintenance and prompt generation run through explicit commands. The legacy
+hook installer is removed. `services/legacy_hooks.py` recognizes historical
+script templates and shares ownership inspection and guarded deletion between
+upgrade and uninstall. Status interfaces report verified legacy residue.
 
-- all agents: runs `llm-wiki generate-prompt` and writes `.git/llm-wiki-prompt.txt`.
+`upgrade` removes unmodified library hooks from ordinary Git directories, linked
+worktree common directories, and repository-local `core.hooksPath` locations.
+Customized, unrelated, and external/global hooks remain user-managed.
 
 `trigger-agent` remains an explicit manual CLI-agent path protected by a lock,
 circuit breaker, diff size guard, prompt size guard, and timeout.

@@ -91,15 +91,16 @@ are created before writing.
 
 `--src-dir` and `--wiki-dir` still use project-root path validation.
 
-## Pre-Commit Validation
+## Explicit Validation
 
-Install an opt-in strict validation hook:
+Run strict validation directly or use the read-only GitHub Actions gate:
 
 ```bash
-llm-wiki install-hook --enable-validation
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
 
-Use this only when the team is ready for stale wiki coverage to block commits.
+Git hook installation is retired. `llm-wiki upgrade` removes unmodified legacy
+validation hooks.
 
 ## Metrics
 

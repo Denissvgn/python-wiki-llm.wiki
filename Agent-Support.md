@@ -1,14 +1,14 @@
 # Agent Support
 
-LLM Wiki CLI supports CLI agents that can be invoked manually and IDE agents that require a human to paste a prompt into the editor chat. Installed hooks use the reviewed prompt workflow for all agents.
+LLM Wiki CLI supports CLI agents that can be invoked manually and IDE agents that require a human to paste a prompt into the editor chat. All agents use explicit maintenance commands; Git hooks are not installed.
 
 ## Supported Agents
 
 | Agent | Schema file | Sync mode |
 |---|---|---|
-| `claude` | `CLAUDE.md` | Prompt hook; optional manual CLI trigger |
-| `aider` | `.aider.conf.yml` | Prompt hook; optional manual CLI trigger |
-| `opencode` | `.opencode/instructions.md` | Prompt hook; optional manual CLI trigger |
+| `claude` | `CLAUDE.md` | Explicit sync; optional manual CLI trigger |
+| `aider` | `.aider.conf.yml` | Explicit sync; optional manual CLI trigger |
+| `opencode` | `.opencode/instructions.md` | Explicit sync; optional manual CLI trigger |
 | `copilot` | `.github/copilot-instructions.md` | IDE prompt |
 | `cursor` | `.cursorrules` | IDE prompt |
 | `generic` | `AGENTS.md` | IDE prompt |
@@ -17,7 +17,7 @@ New generic-mode installs and upgrades write `AGENTS.md`. Legacy `.agents.md` fi
 
 ## CLI Agents
 
-CLI agents can be launched explicitly through `llm-wiki trigger-agent`, but installed hooks do not start them automatically.
+CLI agents can be launched explicitly through `llm-wiki trigger-agent`.
 
 The explicit trigger command:
 
@@ -88,21 +88,16 @@ llm-wiki prepare-extractors --src-dir .
 
 If Go is installed but the default executable cannot run, set `LLM_WIKI_GO=/absolute/path/to/go` before running `prepare-extractors`. If GHC needs to be selected explicitly, set `LLM_WIKI_GHC=/absolute/path/to/ghc`.
 
-## Prompt Hooks
+## Reviewed Prompts
 
-For all agents, `install-hook` writes a post-commit hook that generates a prompt file:
-
-```bash
-llm-wiki install-hook --agent copilot
-```
-
-After committing, review `.git/llm-wiki-prompt.txt` and paste it into the agent chat.
-
-You can generate the prompt manually:
+Generate a prompt explicitly and review it before sending it to the agent:
 
 ```bash
 llm-wiki generate-prompt --print
 ```
+
+Git hook installation is retired. `llm-wiki upgrade` removes unmodified legacy
+LLM Wiki hooks and preserves customized or unrelated scripts.
 
 ## Bundled Agent Skills
 
@@ -171,10 +166,10 @@ file is local to each developer's checkout and is not meant to be committed.
 Later `init` runs reuse this agent when `--agent` is omitted, so a preference
 toggle updates the same agent instruction file.
 
-Override the stored value when installing hooks:
+Switch the stored agent with:
 
 ```bash
-llm-wiki install-hook --agent aider
+llm-wiki upgrade --agent aider
 ```
 
 ## Safety Notes

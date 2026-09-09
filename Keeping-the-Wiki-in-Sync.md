@@ -1,6 +1,6 @@
 # Keeping the Wiki in Sync
 
-After the first bootstrap, keep the generated wiki aligned with code changes using `sync`, IDE prompts, or a post-commit hook.
+After the first bootstrap, keep the generated wiki aligned with code changes using explicit `sync` commands or reviewed IDE prompts.
 
 ## Manual Sync
 
@@ -212,27 +212,16 @@ names, later occurrences use stable suffixes such as `TestErrorHandling_2.md`.
 
 ## IDE Agent Prompt Workflow
 
-For Copilot, Cursor, or Generic agents:
-
-```bash
-llm-wiki install-hook --agent copilot
-```
-
-After a commit, the hook writes:
-
-```text
-.git/llm-wiki-prompt.txt
-```
-
-Paste that prompt into the IDE chat. The prompt asks the agent to inspect the last commit, update affected wiki pages, run lint, and commit the result.
-
-Generate a prompt manually:
+Generate a prompt when you want an agent to review the recent changes:
 
 ```bash
 llm-wiki generate-prompt --print
 llm-wiki generate-prompt --change-type feature
 llm-wiki generate-prompt --template compact
 ```
+
+Review the prompt before using it in the agent chat. Git commits do not trigger
+library-managed prompt generation or maintenance.
 
 ## Manual CLI Agent Trigger
 
@@ -265,25 +254,19 @@ Example:
 llm-wiki trigger-agent --agent claude --timeout 600 --max-diff-lines 2000
 ```
 
-## Strict Validation Hook
+## Explicit Validation and Legacy Hook Cleanup
 
-Teams that want stale wiki coverage to block commits can add an opt-in
-pre-commit validation hook:
-
-```bash
-llm-wiki install-hook --enable-validation
-```
-
-This runs `llm-wiki lint --strict` before commit. Use it only after the wiki is
-already healthy.
-
-## Avoiding Recursive Bot Commits
-
-The hook checks `LLM_WIKI_AUTO_COMMIT`. Bot commits created with that environment variable set do not trigger another wiki sync.
+Run validation at a maintenance checkpoint, or configure the read-only CI gate:
 
 ```bash
-LLM_WIKI_AUTO_COMMIT=1 git commit -m "docs(wiki): auto-update [bot]"
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
+
+Git hook installation is retired. After updating the package, run
+`llm-wiki upgrade` in each affected repository to remove unmodified legacy
+`post-commit`, `pre-commit`, and `pre-push` hooks. Customized and unrelated hooks
+are preserved. No bot-commit environment flag is required by current LLM Wiki
+maintenance.
 
 ## Healthy Sync Criteria
 

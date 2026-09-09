@@ -70,14 +70,16 @@ llm-wiki status --wiki-dir docs/llm_wiki
 
 ## 5. Keep It Updated
 
-For any agent:
+After relevant source changes, run:
 
 ```bash
-llm-wiki install-hook --agent copilot
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
 
-After each commit, the hook writes `.git/llm-wiki-prompt.txt`. Review it, then
-paste it into the selected agent chat.
+Review affected semantic sections and re-sync if that review changes Markdown.
+Use `llm-wiki generate-prompt --print` when a reviewed agent prompt is useful.
+Existing installations retire unmodified Git hooks with `llm-wiki upgrade`.
 
 ## Recommended First Workflow
 
@@ -88,7 +90,6 @@ llm-wiki init --agent copilot
 llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
-llm-wiki install-hook
 ```
 
 Then review wiki diffs manually for a few commits before using the explicit
@@ -109,7 +110,6 @@ validation:
 ```bash
 llm-wiki team init --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
-llm-wiki install-hook --enable-validation
 ```
 
 Use the MCP server when an agent or editor integration needs read-only wiki

@@ -302,17 +302,18 @@ exclusion, deferred-source, policy, and page counts. If creation exceeds 50
 pages or 30% of an existing wiki with at least 10 pages, rerun with `--force`
 only after confirming the scope.
 
-### Existing unrelated hook
+### Legacy Git hooks
 
-`install-hook` refuses to replace a post-commit hook that does not look like an LLM Wiki hook.
-
-Inspect the existing hook manually, then use:
+Git hook installation is retired. Remove unmodified LLM Wiki hooks with:
 
 ```bash
-llm-wiki install-hook --force
+llm-wiki upgrade
 ```
 
-Only use `--force` when replacing that hook is intentional.
+Customized and unrelated scripts remain untouched, including when an older
+script passes `upgrade --force`. If cleanup reports an unsafe or unreadable
+path, inspect that path before retrying. A hook changed during cleanup is
+preserved; upgrade reports the failed cleanup instead of overwriting it.
 
 ### Circuit breaker is open
 

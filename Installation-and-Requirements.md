@@ -129,11 +129,25 @@ If GHC is installed in a nonstandard location, set:
 LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
 ```
 
+## Updating an Existing Checkout
+
+```bash
+pip install --upgrade agent-wiki-cli
+llm-wiki upgrade
+```
+
+Run `upgrade` from each repository that used LLM Wiki. It removes unmodified
+legacy Git hooks before refreshing managed agent instructions. Cleanup does
+not require an agent preference; a later configuration error still needs the
+reported repair before the remaining upgrade can finish. Edited hooks and
+external/global hook directories remain user-managed. Package installation
+does not search for repositories, and read-only commands do not remove hooks.
+
 ## Git Requirement
 
 Several workflows assume the target project is a Git repository:
 
-- `install-hook` writes to `.git/hooks/post-commit`.
+- `upgrade` removes recognized legacy LLM Wiki hooks from repository-owned Git hook directories.
 - `trigger-agent` reads `git diff HEAD~1..HEAD` when invoked manually.
 - `generate-prompt` builds prompts around the last commit.
 - `extract --changed` uses Git to find changed files.
@@ -157,7 +171,7 @@ CLI agents must be installed separately and available on `PATH`:
 - `aider`
 - `opencode`
 
-IDE agents and prompt hooks do not require a CLI executable:
+IDE agents and explicit prompt generation do not require an agent CLI executable:
 
 - `copilot`
 - `cursor`

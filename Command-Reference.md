@@ -456,19 +456,9 @@ when a report fails after validation.
 
 ## `install-hook`
 
-Install a post-commit prompt-generation hook.
-
-```bash
-llm-wiki install-hook
-llm-wiki install-hook --agent aider
-llm-wiki install-hook --wiki-dir .wiki
-llm-wiki install-hook --force
-llm-wiki install-hook --enable-validation
-```
-
-The hook always generates `.git/llm-wiki-prompt.txt` for review. It does not
-launch CLI agents automatically. `--enable-validation` also installs the
-strict-lint pre-commit hook.
+Removed. Use explicit `sync`, `lint`, and `generate-prompt` commands.
+`llm-wiki upgrade` removes recognized, unmodified legacy hooks; it preserves
+customized and unrelated scripts.
 
 ## `trigger-agent`
 
@@ -845,7 +835,7 @@ llm-wiki migrate --chunk-size 200
 
 ## `upgrade`
 
-Refresh framework-managed artifacts in place.
+Refresh framework-managed artifacts in place and remove unmodified legacy Git hooks.
 
 ```bash
 llm-wiki upgrade
@@ -855,8 +845,13 @@ llm-wiki upgrade --quality-hints
 llm-wiki upgrade --no-quality-hints
 llm-wiki upgrade --issue-reporting
 llm-wiki upgrade --no-issue-reporting
-llm-wiki upgrade --force
 ```
+
+Hook cleanup runs before agent preference resolution and instruction refresh.
+It covers repository-owned hook directories, including linked worktrees and
+repository-local `core.hooksPath`. Edited and external/global hooks are
+preserved. Unsafe or changed candidates stop cleanup with an error. The old
+`--force` flag is accepted for compatibility and does not override ownership.
 
 `upgrade` maintains the same registry-standard directory set as `init`, adding
 missing directories such as `guides/` and `flows/` idempotently without creating

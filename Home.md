@@ -16,7 +16,7 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - Generates registry-backed entity, module, workflow, user-flow,
   infrastructure, dependency, and load-order surfaces.
 - Installs agent instruction files such as `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursorrules`, or `AGENTS.md`.
-- Supports prompt hooks for all agents and explicit manual CLI-agent triggers.
+- Supports explicit wiki maintenance, reviewed prompts, and manual CLI-agent triggers.
 - Lints the wiki for broken links, stale pages, missing modules, missing entities, and undocumented infrastructure.
 - Exposes read-only wiki context through an optional local MCP server and a
   supported Python API for source inventory and context payloads.
@@ -56,7 +56,6 @@ llm-wiki init --agent claude
 llm-wiki prepare-extractors --src-dir .
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --depth full
 llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
-llm-wiki install-hook
 ```
 
 ### IDE agent sync

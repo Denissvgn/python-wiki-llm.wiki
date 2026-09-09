@@ -30,17 +30,18 @@ LLM Wiki does not add Claude's permission-bypass flag. Permission decisions stay
 with the selected agent's normal permission model. Review your agent
 configuration and local permissions before using manual trigger-agent sync.
 
-## Prompt Hooks Are Safer
+## Reviewed Prompts
 
-For sensitive projects, prefer the installed prompt hook:
+Generate a prompt explicitly when you want to inspect it before agent execution:
 
 ```bash
-llm-wiki init --agent copilot
-llm-wiki install-hook
+llm-wiki generate-prompt --print
 ```
 
-The hook generates `.git/llm-wiki-prompt.txt`, and a human chooses when to paste
-it into the agent.
+LLM Wiki does not install Git hooks. During `upgrade`, exact historical script
+recognition and guarded deletion retire library-owned hooks. Modified and
+unrelated scripts are preserved; cleanup does not follow unsafe hook paths or
+delete a replacement from stale ownership evidence.
 
 ## Generated Local Artifacts
 
