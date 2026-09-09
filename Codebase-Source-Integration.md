@@ -198,6 +198,11 @@ service = build_documentation_query_service(".", wiki_dir="docs/llm_wiki")
 caller_graph = callers("run", service=service)
 ```
 
+`build_context(...)` returns a `ContextPayload` by default or with `format="json"`,
+and a `MarkdownContextResult` with `format="markdown"`. Type hints expose the
+corresponding fields when the format is a literal; a runtime-selected format
+retains the union of both result types.
+
 The API exports:
 
 - `EXTRACT_SCHEMA_VERSION`
