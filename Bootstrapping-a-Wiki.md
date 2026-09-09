@@ -2,6 +2,12 @@
 
 `bootstrap` generates the initial wiki for an existing codebase.
 
+With built-in extractors and complete source evidence, full bootstrap records
+validated knowledge and its reuse metadata together. An unchanged first sync
+preserves the generated artifacts, including with `--no-cache` or
+`--rebuild-knowledge`. Optional flow, dependency, and API-contract pages retain
+the scope selected during bootstrap.
+
 ## Basic Command
 
 ```bash
@@ -38,6 +44,7 @@ By default, `bootstrap` uses full extraction and writes:
 - `index.md`, rendered as a registry-backed landing page with page-kind counts,
   grouped links, guide links when guide pages exist, dependency architecture links when present, and a log link.
 - `log.md`.
+- `.llm-wiki-knowledge.json`, containing validated source knowledge.
 - `.llm-wiki-manifest.json`.
 - `.llm-wiki-surface.json`, a deterministic machine-readable index of
   canonical pages, source mappings, flow metadata, dependency-page presence,
@@ -145,21 +152,18 @@ llm-wiki bootstrap --depth shallow
 
 Use shallow mode when you need a fast initial map or want an agent to fill in prose manually.
 
-## Overwriting Existing Pages
+## Existing Wikis
 
-By default, `bootstrap` skips existing entity and module pages:
-
-```bash
-llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-```
-
-Force regeneration with:
+`bootstrap` accepts a nonexistent or empty target, or the untouched scaffold
+created by `llm-wiki init`. A maintained wiki uses `sync`:
 
 ```bash
-llm-wiki bootstrap --overwrite
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 ```
 
-Use `--overwrite` carefully because generated content can replace hand-edited page sections.
+For a legacy or partial layout, review `llm-wiki migrate --dry-run` before
+migration. The retained `bootstrap --overwrite` compatibility option is
+rejected before source extraction or wiki writes.
 
 ## Source Adapter Bootstrap
 

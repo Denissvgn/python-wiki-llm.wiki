@@ -30,6 +30,12 @@ an interactive or capacity-unknown environment.
 
 `sync` compares the live source tree with `.llm-wiki-manifest.json`.
 
+Full bootstrap initializes reuse metadata for fully evaluated built-in source
+knowledge. With unchanged source, wiki content, and generation settings, the
+first sync preserves the generated files and their modification times.
+`--no-cache` controls source-inventory caching. `--rebuild-knowledge` runs the
+full knowledge builder; its output follows the same generation policies.
+
 It can:
 
 - Regenerate pages for changed files.
