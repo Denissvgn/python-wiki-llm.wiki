@@ -72,6 +72,13 @@ Deep extraction includes:
 - Declaration-order parameter kinds, including positional-only, variadic,
   keyword-only, and variadic-keyword parameters.
 - Attributes with annotations and defaults.
+- TypedDict key presence from declared totality and resolvable
+  `Required`/`NotRequired` overrides. `total=False` applies to locally declared
+  keys; inherited keys retain their original presence rules. Entity pages show
+  a separate Presence column, independently of nullability and defaults. Deep
+  inventory marks known TypedDicts with `model_kind: "typeddict"` and retains
+  explicit totality expressions in `class_keywords.total`. Unknown totality
+  remains unknown unless the key has an explicit presence override.
 - Normalized Pydantic v1/v2 fields with independent required/nullability state,
   aliases, factories, constraints, descriptions/examples, `Annotated`
   metadata, validators/config, enums, literals, and type aliases.
@@ -156,7 +163,11 @@ Supported file extensions include:
 - `.jsx`
 
 JavaScript entries use `language: "javascript"` in inventory output while
-sharing the TypeScript helper and dependency reconciliation path.
+sharing the TypeScript helper and dependency reconciliation path. Native
+knowledge records the selected producing extractor separately from the source
+language label, including TypeScript-family plugins that emit JavaScript.
+Known JavaScript producer configuration therefore participates in freshness
+comparison just like TypeScript configuration.
 Plain `.js` files include named top-level function declarations in their
 `functions` list even when those declarations are local CommonJS helpers. Those
 functions render on module pages only; entity pages remain scoped to

@@ -27,7 +27,9 @@ By default, `bootstrap` uses full extraction and writes:
 - Module pages for source files, including TypeScript module-only setup,
   service-client, barrel, and declaration files plus generated
   `## Local dependency map` summaries when dependency analysis is enabled.
-- Workflow pages from the call graph when detected.
+- Workflow pages for functions with resolved body calls into at least three
+  other project modules. Sequences follow captured source order; annotations
+  and docstrings do not create call steps.
 - The `guides/` directory scaffold for agent-authored onboarding, operator,
   and contributor guides; bootstrap does not generate guide page bodies.
 - User-flow pages with bounded call-sequence diagrams, generated static
@@ -74,7 +76,10 @@ their parent command flow rather than becoming separate flow pages.
 
 Large generated call-sequence diagrams are capped to the first 30 interactions
 and include an omitted-interaction note so Mermaid output remains readable on
-large repositories.
+large repositories. Participant identities distinguish same-named functions
+in different modules and calls through different receivers. Delegation to
+`service.check_wiki()` stays distinct from a `check_wiki` wrapper; genuine
+self-calls retain their self-arrows.
 
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned. Agents should edit semantic prose such as page

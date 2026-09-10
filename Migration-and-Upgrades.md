@@ -109,3 +109,23 @@ Use `migrate` when:
 - `lint` reports stale pages after upgrading from an older generated wiki.
 
 Use `bootstrap --overwrite` only when you intentionally want to regenerate pages from source.
+
+## Refreshing Generated Evidence
+
+After upgrading from artifacts with unknown JavaScript producer configuration,
+record a fresh source observation and check its health:
+
+```bash
+llm-wiki sync --rebuild-knowledge
+llm-wiki doctor --strict
+```
+
+The refresh records the selected TypeScript-family executor for JavaScript
+output. Existing unknown provenance is retained until a fresh observation is
+committed; other health findings keep their usual meaning.
+
+Workflow detection uses body calls rather than references in signatures or
+docstrings. If an older generated workflow no longer qualifies, sync retires
+generated-only pages. A page containing authored `Behavior` is preserved and
+sync stops before removal so you can archive the content explicitly. Unmanaged
+workflow pages remain user-owned.
