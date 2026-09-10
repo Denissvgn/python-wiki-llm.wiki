@@ -1,121 +1,85 @@
 # Release and Publishing
 
-This page documents the release-related workflows visible in the repository.
+## Version and Release History
 
-## Version Source
-
-The current distribution package name and version are declared in `pyproject.toml`.
-
-At the time this wiki source was updated, the release metadata is:
-
-```text
-name = agent-wiki-cli
-version = 1.4.0
-```
-
-The latest stamped release documented in `CHANGELOG.md` is `1.4.0` (2026-07-12).
-
-## Current Release
-
-Version `1.4.0` makes extractor execution visible and resource-aware. `lint`,
-`sync`, `ci-check`, and `context` emit one flushed pre-execution plan line to
-stderr with requested, resolved, eligible, effective, parallel, sequential,
-and cache-elided work. `lint --profile` and `ci-check --format json` also expose
-the additive `execution.extractor_jobs` object while default lint reports, MCP,
-CI text/Markdown, sync state, manifests, and `llm-wiki-context/v1` remain
-unchanged.
-
-Interactive and generated workflows now use `--jobs 1` and serialize heavy
-gates under supervisor ownership. Uncapped `--jobs auto` remains available for
-isolated terminals and capacity-reserved CI without nested fan-out. Context is
-still a full deep inventory even when budget and focus reduce its output.
-
-Portable resource diagnostics cover file, watcher, memory, and executor-start
-capacity failures without automatic retry. ENOSPC and watcher-limit symptoms
-remain non-causal evidence: recover capacity first, then consider one manual
-`--jobs 1` retry instead of attributing the failure to an `llm-wiki` leak.
-
-## Manual Version Bump
-
-Use `llm-wiki bump` to update supported version files:
+The distribution is named `agent-wiki-cli`. Its source version is declared in
+[`pyproject.toml`](https://github.com/Denissvgn/python-wiki-llm/blob/main/pyproject.toml).
+The installed CLI reads its version from installed package metadata:
 
 ```bash
-llm-wiki bump --patch
-llm-wiki bump --minor
-llm-wiki bump --patch --stage
-```
-
-Supported version files include:
-
-- `pyproject.toml`
-- `setup.cfg`
-- `package.json`
-- `VERSION`
-
-## Changelog Release Stamping
-
-Use `llm-wiki release` to stamp the `[Unreleased]` section with the current version:
-
-```bash
-llm-wiki release
-llm-wiki release --changelog CHANGELOG.md
-llm-wiki release --stage
-```
-
-The changelog follows Keep a Changelog and Semantic Versioning. For release
-prep, verify the current `[Unreleased]` section is empty or contains only
-post-release notes, and verify the latest stamped section matches
-`pyproject.toml`.
-
-## Build Locally
-
-```bash
-.venv/bin/python -m pip install --no-cache-dir build
-.venv/bin/python -m build
-```
-
-CI also performs a package build check.
-
-## PyPI Publishing Workflow
-
-The repository includes `.github/workflows/publish.yml`.
-
-Current behavior:
-
-- Publishing is manual through `workflow_dispatch`.
-- Tag publishing is present but commented out.
-- The workflow uses PyPI trusted publishing through OIDC.
-- PyPI trusted publisher project name: `agent-wiki-cli`.
-- The publishing job builds with Python 3.12 and uses `pypa/gh-action-pypi-publish`.
-
-## Before Publishing
-
-Recommended checks:
-
-```bash
-.venv/bin/pytest tests/ -v
-.venv/bin/python -m build
-```
-
-Review:
-
-- `pyproject.toml` version.
-- `CHANGELOG.md`.
-- GitHub Actions CI status.
-- Package metadata and README rendering.
-
-For the 1.4.x release line, run the focused release/package tests, the full
-pytest suite, Ruff, Pyright, `compileall`, package build, artifact inspection,
-CLI smoke checks, and `git diff --check`. Record any local blockers directly in
-the release PR body instead of implying skipped commands passed.
-
-## After Publishing
-
-Confirm the package can be installed:
-
-```bash
-pip install agent-wiki-cli
 llm-wiki --version
 ```
 
-For release notes, summarize user-visible command, extraction, safety, and documentation changes first.
+[`CHANGELOG.md`](https://github.com/Denissvgn/python-wiki-llm/blob/main/CHANGELOG.md)
+describes versioned changes and migration notes. A stamped changelog entry is
+release preparation; the [GitHub releases](https://github.com/Denissvgn/python-wiki-llm/releases)
+and [PyPI project](https://pypi.org/project/agent-wiki-cli/) show published versions.
+
+## Version Bump and Changelog
+
+From a clean release branch, update the version and summarize user-visible
+changes under `[Unreleased]`:
+
+```bash
+llm-wiki bump --patch
+llm-wiki release
+```
+
+Use `--minor` for a minor version bump. `bump` recognizes `pyproject.toml`,
+`setup.cfg`, `package.json`, and `VERSION` in that order. `release` stamps the
+nonempty `[Unreleased]` section with the source version and date, then refreshes
+changelog comparison links. Both commands support `--stage` for explicitly
+staging their changed file.
+
+These commands do not create a Git tag, a GitHub release, or a PyPI upload.
+
+## Prepare Immutable Artifacts
+
+The repository's **Release qualification** workflow runs through manual
+`workflow_dispatch`. Select a pushed branch and supply its exact full tip SHA
+as `candidate-sha`. The workflow definition and candidate must identify the
+same commit. Leave `discovery-mode` disabled when preparing a release.
+
+The candidate version must be newer than the existing release tags and unused
+on PyPI. The workflow produces a `qualified-release` bundle containing the
+wheel, source distribution, and their recorded identity and hashes. Preserve
+that bundle for publication; changes to the candidate require a new bundle.
+
+Keep main-repository changes and companion-wiki documentation commits separate.
+Release descriptions should explain user-visible behavior and required
+migration steps.
+
+## Manual Publication
+
+The **Promote qualified artifacts to PyPI** workflow is also manually
+dispatched and defaults to a dry run. It accepts:
+
+- `qualification-run-id`: the run that produced the bundle.
+- `candidate-sha`: the exact commit qualified by that run.
+- `qualification-ref`: the full branch ref used for that run.
+- `wheel-sha256` and `sdist-sha256`: hashes of the qualified distributions.
+- `publish`: leave false to verify without uploading; enable for publication.
+
+Create the intended `vX.Y.Z` tag at the qualified commit before publication.
+The publishing workflow verifies that tag and the bundle identity, then uploads
+the already-qualified distributions through PyPI trusted publishing with OIDC
+and the `pypi` environment. It does not rebuild the distributions. Creating or
+pushing a tag alone does not trigger a package upload.
+
+Create the GitHub release separately with the intended tag and version-specific
+upgrade notes. Confirm both the GitHub release and PyPI version before calling
+the release published.
+
+## Refresh Existing Wikis
+
+After installing a newer package in each project environment, use `llm-wiki
+upgrade` for managed workspace instructions and explicit `sync` for generated
+documentation. Review broad changes with `sync --dry-run --jobs 1` before
+applying them.
+
+For historical knowledge records with unknown JavaScript producer configuration,
+use `sync --rebuild-knowledge --jobs 1`. Corrected workflow detection can retire
+obsolete generated pages. Sync stops with exit code 2 when an obsolete page
+contains authored `Behavior`; archive that content before allowing removal.
+The `--force` flag also authorizes removal of those authored pages, so use it
+only after reviewing the scope and preserving the content you need.
