@@ -61,7 +61,9 @@ Use `--api-contracts` to opt into syntax-only FastAPI contracts. Use
 `--openapi-file PATH` when an exported OpenAPI 3.0/3.1 JSON/YAML document should
 own the operation and wire contract; it implies full extraction and API-page
 generation. The path is resolved inside `--src-dir`, and the application is
-never imported or executed.
+never imported or executed. Dynamic route expressions remain explicit unknowns
+in API-contract evidence. Only concrete routes enter flow metadata; unresolved
+paths do not prevent generation or become invented URLs.
 Use `--dependency-graph-detail module|package|auto` to choose full module
 graphs, top-level package graphs, or automatic large-graph collapse. The
 default is `auto`.

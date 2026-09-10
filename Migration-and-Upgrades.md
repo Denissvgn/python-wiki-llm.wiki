@@ -108,7 +108,10 @@ Use `migrate` when:
 - Older generated pages collide with current naming rules.
 - `lint` reports stale pages after upgrading from an older generated wiki.
 
-Use `bootstrap --overwrite` only when you intentionally want to regenerate pages from source.
+Bootstrap is first-use only. Use `sync --rebuild-knowledge` to refresh or
+recover generated artifacts, including partial output from an interrupted
+bootstrap. Sync preserves authored prose and reports ownership or retirement
+conflicts instead of treating replacement as implicit authorization.
 
 ## Refreshing Generated Evidence
 

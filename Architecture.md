@@ -83,7 +83,15 @@ Each major behavior lives under `src/llm_wiki_cli/commands/`:
 - `lockfile.py`: cross-platform sync lock.
 - `circuit_breaker.py`: manual trigger-agent failure breaker.
 - `paths.py`: source path normalization and shell quoting.
-- `packages.py`: Python package discovery and inventory stamping.
+- `packages.py`: Python package discovery, literal packaging source roots, and
+  inventory scope stamping.
+- `python_imports.py`: source-relative Python module indexing shared by import
+  consumers; ambiguous candidates remain separate from asserted graph edges.
+- `python_calls.py`: shared binding-aware resolution for legacy and detailed
+  Python call observations.
+- `python_stdlib.py`: version-compatible standard-library module knowledge.
+  The extractor companion `extractors/python_bindings.py` records lexical
+  bindings without importing inspected application code.
 - `plugins.py`: local plugin validation, installation, discovery, and template rendering.
 - `team.py`: shared team policy, convention checks, and generated-wiki conflict resolution.
 - `metrics.py`: local metrics events and summaries.

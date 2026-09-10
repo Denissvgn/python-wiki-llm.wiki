@@ -90,6 +90,22 @@ Deep extraction includes:
 - Optional function/method `calls` records with compact `args` and `kwargs`
   expression summaries for Python call sites.
 
+Python call targets follow lexical binding evidence. Builtins remain file-less
+calls; local/imported aliases are resolved when justified. Parameters, uncertain
+assignments, and closures cannot borrow unrelated same-named definitions.
+Optional callable `call_bindings` entries parallel `calls`; per-file
+`python_bindings` and `main_block_call_bindings` retain module and guarded-entry
+binding evidence without executing source.
+
+Python import candidates are scoped to selected source and packaging roots,
+including conventional `src` layouts. `python_import_scope` records known
+project/search roots. Setuptools literal `package-dir` or `find.where`, and
+Poetry package `from`, support custom source layouts. Nested basenames are not
+global aliases; ambiguous candidates do not become unconditional import edges.
+Explicit relative imports, shared declared packages, and legitimate local
+stdlib shadowing remain supported. Runtime import hooks and `sys.path` changes
+are not executed.
+
 ### FastAPI and OpenAPI contracts
 
 Deep extraction records syntax-only FastAPI applications, routers,
