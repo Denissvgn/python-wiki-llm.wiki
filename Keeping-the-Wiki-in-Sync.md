@@ -75,6 +75,11 @@ internal import dependencies separate from the call-only modules touched list.
 The human-authored `## Behavior` section remains the semantic preservation
 boundary.
 
+Ordinary sync also refreshes older verbose receiver labels into compact labels
+such as `ReportBuilder(…).build` in both diagrams. Full captured calls remain in
+the evidence tables. An unchanged repeat sync preserves the refreshed pages and
+their modification times.
+
 When `api-contracts.md` exists, sync refreshes its generated operation,
 parameter, response, source-link, and diagnostic content while preserving
 `## Notes`. Matching HTTP flows receive refreshed contract summaries without

@@ -83,6 +83,13 @@ in different modules and calls through different receivers. Delegation to
 `service.check_wiki()` stays distinct from a `check_wiki` wrapper; genuine
 self-calls retain their self-arrows.
 
+Sequence and data-flow diagrams shorten arguments in call-result receivers:
+`ReportBuilder(options).build()` appears as `ReportBuilder(…).build`. Matching
+compact labels receive context or a number to distinguish their targets.
+Complete captured expressions remain in `Call data` and `Static analysis gaps`.
+Dashed arrows mark external or unresolved calls, including methods whose
+receiver type is unknown.
+
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned. Agents should edit semantic prose such as page
 descriptions, workflow notes, user-flow `## Behavior`, architecture-page
