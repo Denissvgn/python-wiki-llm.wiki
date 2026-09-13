@@ -32,6 +32,7 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 ## Start Here
 
 - [[Getting Started|Getting-Started]]
+- [[Examples|Examples]]
 - [[Installation and Requirements|Installation-and-Requirements]]
 - [[Core Concepts|Core-Concepts]]
 - [[Command Reference|Command-Reference]]

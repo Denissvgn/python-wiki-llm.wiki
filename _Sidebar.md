@@ -5,6 +5,7 @@
 ## User Guide
 
 - [[Getting Started|Getting-Started]]
+- [[Examples|Examples]]
 - [[Installation and Requirements|Installation-and-Requirements]]
 - [[Core Concepts|Core-Concepts]]
 - [[Command Reference|Command-Reference]]

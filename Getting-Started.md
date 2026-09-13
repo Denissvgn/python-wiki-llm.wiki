@@ -1,5 +1,7 @@
 # Getting Started
 
+For complete Python, FastAPI, Go HTTP, and plugin projects with commands and expected output, see [[Examples|Examples]].
+
 This guide gets a project from no wiki to a generated, linted LLM Wiki.
 
 ## 1. Install the CLI

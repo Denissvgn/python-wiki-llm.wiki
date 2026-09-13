@@ -1,5 +1,7 @@
 # Command Reference
 
+For complete Python, FastAPI, Go HTTP, and plugin projects with commands and expected output, see [[Examples|Examples]].
+
 The package installs the `llm-wiki` command.
 
 ```bash
