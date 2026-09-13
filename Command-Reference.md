@@ -34,11 +34,10 @@ It does not create optional `dependencies.md` or `load-order.md` placeholders.
 
 ## `bootstrap`
 
-Generate the first wiki for an existing codebase.
+Generate the first wiki for an existing codebase. Bootstrap accepts a new wiki or an untouched `init` scaffold. Use `sync` for an existing managed wiki, and `migrate --dry-run` to inspect a legacy wiki. The compatibility `--overwrite` option is rejected before changing files.
 
 ```bash
 llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
-llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki --overwrite
 llm-wiki bootstrap --depth shallow
 llm-wiki bootstrap --skip-workflows
 llm-wiki bootstrap --skip-flows
@@ -57,7 +56,6 @@ Important flags:
 
 - `--src-dir`: source directory to scan.
 - `--wiki-dir`: wiki output directory.
-- `--overwrite`: regenerate existing pages instead of skipping them.
 - `--depth shallow|full`: `full` is default.
 - `--skip-workflows`: skip call-graph workflow pages.
 - `--skip-flows`: skip user-flow pages.
@@ -75,6 +73,8 @@ Important flags:
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
+
+Bootstrap diagnostics use stderr in text and JSON modes. Contract rejections exit with code 2, and extraction failures exit with code 1.
 
 Full-depth bootstrap generates user-flow pages with `## Call sequence`,
 generated static `## Data flow`, a boundary-effects table, static-analysis gaps,
@@ -96,7 +96,7 @@ dependency analysis is enabled.
 Generated Mermaid diagrams, generated tables, links, headings, and canonical
 filenames are CLI-owned structure; edit semantic sections such as descriptions,
 `## Behavior`, `api-contracts.md` `## Notes`, custom `index.md` notes, and
-`log.md` summaries. Static analysis never imports the FastAPI application.
+`log.md` summaries. Static analysis never imports the FastAPI application. The production API graph excludes test-origin applications, routers, aliases, and mounts, including mounts added by a test to an imported production app. Raw test declarations remain available in the extraction inventory; legitimate production apps and mount contexts are preserved.
 
 For repositories with TypeScript/JavaScript, Go, Rust, or Haskell sources,
 prepare helper extractors before bootstrapping so extraction does not fail on a
@@ -914,3 +914,14 @@ llm-wiki uninstall --remove-wiki
 ```
 
 By default, generated wiki documentation is preserved.
+
+
+## Go entrypoints and calls
+
+Executable `main` functions are retained in shallow and full extraction. Full extraction also retains private functions and receiver methods, with export visibility recorded separately. Only a receiver-free `main` with no parameters or results in `package main` becomes a process entry; `init` does not.
+
+HTTP handler detection uses AST evidence for global `net/http.HandleFunc`, a mux bound by `http.NewServeMux()` and registered with `mux.HandleFunc`, and supported named handlers passed to `ListenAndServe` or `ListenAndServeTLS`. Constructed `http.Server` literals remain explicit server entries. Import aliases, `http.HandlerFunc` wrappers, and same-package handlers in another selected source file are supported. Dynamic receiver bindings and function values remain unresolved. A registration does not prove runtime reachability.
+
+Full extraction captures direct body calls with package and receiver binding evidence. Selected Go module markers define import scopes. Nested function-literal bodies have separate callable records; function values and interface dispatch remain unresolved. Source order and `go`/`defer` markers are not a runtime execution trace. Workflow pages require resolved direct calls into three other selected project modules.
+
+`bump` and `release` send validation and staging errors to stderr and exit with code 1. Successful summaries remain on stdout; rejected validation requests preserve version and changelog files.
