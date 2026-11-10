@@ -6,7 +6,7 @@ LLM Wiki CLI uses language-specific extractors behind a shared inventory format.
 
 | Language | Extractor | Requirements |
 |---|---|---|
-| Python | stdlib `ast` | Python 3.10+ |
+| Python | stdlib `ast` | Python 3.11+ |
 | TypeScript/JavaScript/TSX/JSX | `ts-morph` through bundled Node script | Prepared helper dependencies |
 | Go | Go stdlib AST through bundled Go helper | Prepared helper binary |
 | Rust | `syn` through bundled Rust helper | Prepared helper binary |
@@ -54,9 +54,10 @@ Generated JavaScript static bundles use the same advisory channel with the
 omitted without polluting module or entity navigation.
 
 Haskell `.hs` and `.lhs` files are registered as built-in source files, so they
-no longer appear under `unsupported_sources`. The prepared Haskell helper can
-emit syntax-only inventory during normal CLI extraction when the helper has
-been prepared explicitly. Haskell internal dependency edges resolve through
+no longer appear under `unsupported_sources`. Its bundled helper emits
+syntax-only inventory. Ordinary analysis can prepare it automatically when GHC
+is available; offline or strict read-only work requires a prewarmed helper.
+Haskell internal dependency edges resolve through
 declared module names from inventory entries, which keeps nested package roots
 linked correctly.
 
@@ -125,8 +126,10 @@ explicit `operation_id`, with mismatches retained as diagnostics.
 
 ## Prepared Helper Extractors
 
-TypeScript/JavaScript, Go, Rust, and Haskell extraction use helper assets that
-must be prepared explicitly:
+TypeScript/JavaScript, Go, Rust, and Haskell extraction use bundled helper
+assets. Ordinary source analysis prepares a missing or stale helper when the
+selected files need it. Install the language toolchain first. Prewarm helpers
+explicitly for offline or strictly read-only work:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -143,11 +146,17 @@ Helper cache location is resolved in this order:
 2. `LLM_WIKI_CACHE_DIR`.
 3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
 
-Normal extraction commands use prepared helpers only. They do not install npm
-dependencies, compile Go helpers, build Rust helpers, or run GHC during lint,
-CI, sync, bootstrap, migrate, or extract runs. If matching source files exist and a
-helper is missing, extraction fails with guidance to run
-`llm-wiki prepare-extractors`.
+This is the explicit preparation command's search order. Ordinary automatic
+setup uses a shared managed user cache and can reuse valid project helpers.
+Keep an explicit `LLM_WIKI_CACHE_DIR` consistent across preparation and reads,
+or pass the prepared path to source commands with `--helper-cache-dir`.
+
+`--helper-preparation auto` may download locked dependencies or compile the
+bundled helper in its managed cache. It does not install language toolchains
+or project dependencies. `--helper-preparation never` reuses validated helpers
+without setup. Explicit `--read-only`, previews and dry runs never prepare
+helpers. Snapshot-only reads do not trigger preparation, and setup failures do
+not become empty successful inventories.
 
 When inventory cache and helper cache should live separately, prepare helpers
 in one directory and pass that directory to consuming commands:
@@ -160,15 +169,20 @@ llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/ll
 ## TypeScript, JavaScript, TSX, and JSX
 
 TypeScript/JavaScript preparation requires Node.js and npm. The package
-includes the extractor script and package metadata, and `prepare-extractors`
-installs the bundled dependencies in the packaged TypeScript script directory.
+includes the extractor script and package metadata. Helper preparation copies
+those bundled inputs into the managed helper-cache build directory and installs
+the locked dependencies there, preserving the installed package's files.
 
 Deep TypeScript/JavaScript extraction includes module pages for first-party
 entrypoint, service-client, barrel-export, declaration, and setup files even
 when they do not define classes or exported functions. These module-only entries
 can include imports, exports, top-level constants, and module-call signals.
-Empty or comment-only TypeScript/JavaScript files are skipped with an explicit
-diagnostic instead of disappearing silently.
+Otherwise-undocumented empty or comment-only TypeScript/JavaScript files can be
+skipped with an explicit diagnostic. A previously documented source can instead
+receive a narrow valid-empty-module qualification, retaining its module page
+and source commitment while removed members remain history. Missing parser
+coverage or parse failures do not establish an empty module, and this route
+does not add every otherwise-undocumented empty file to the wiki.
 
 Supported file extensions include:
 

@@ -1,7 +1,7 @@
 # Examples
 
 The repository contains small projects you can copy, document, change, and sync.
-Use Python 3.10+ with `agent-wiki-cli` 2.1.0 or newer. The documentation commands
+Use Python 3.11+ with the current `agent-wiki-cli` package. The documentation commands
 run locally without a model, application server, or task worker.
 
 | Example | What it demonstrates | Additional preparation |

@@ -4,13 +4,16 @@ LLM Wiki CLI helps coding agents maintain a structured, repo-local architecture 
 
 The package is published as `agent-wiki-cli`, and the console command is `llm-wiki`.
 
+These pages follow the repository's default branch. Match a tagged source
+revision to an installed release when checking version-specific behavior.
+
 > Warning: manual `trigger-agent` can invoke external coding-agent CLIs. Use it
 > only in repositories and execution environments you trust.
 
 ## What It Does
 
 - Creates a local project wiki, usually at `docs/llm_wiki/`.
-- Extracts structure from Python, TypeScript/JavaScript/TSX/JSX, Go, Rust,
+- Extracts structure from Python, TypeScript/JavaScript/TSX/JSX, Go, Rust, Haskell,
   Dockerfiles, Compose files, GitHub Actions workflows, Kubernetes manifests,
   and targeted runtime/config YAML.
 - Generates registry-backed entity, module, workflow, user-flow,
@@ -28,6 +31,9 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - Prepares isolated, agent-driven human-documentation workspaces from either a
   read-only source tree or an existing LLM-enriched wiki, without installing
   agent instructions into the target project or invoking a model in the core.
+- Maps public wiki topics to source evidence and installed CLI/behavior
+  declarations, prepares exact wiki candidates, and supports separately enabled
+  reviewed delivery with source and target checks.
 
 ## Start Here
 
@@ -36,7 +42,9 @@ The package is published as `agent-wiki-cli`, and the console command is `llm-wi
 - [[Installation and Requirements|Installation-and-Requirements]]
 - [[Core Concepts|Core-Concepts]]
 - [[Command Reference|Command-Reference]]
+- [[Public Behavior Reference|Public-Behavior-Reference]]
 - [[Security Model|Security-Model]]
+- [[Maintaining a Sibling Wiki|Maintaining-a-Sibling-Wiki]]
 
 ## Common Workflows
 
@@ -121,9 +129,10 @@ host. See [[Standalone Documentation Workspaces|Standalone-Documentation-Workspa
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `1.4.0`
-- Latest documented release: `1.4.0` (2026-07-12)
-- Python support in CI: Python 3.10 on Ubuntu, 3.13 on Windows, and 3.14 on macOS
+- Current source metadata version: `4.0.1`
+- Latest published release: [v4.0.1](https://github.com/Denissvgn/python-wiki-llm/releases/tag/v4.0.1)
+- Python requirement: 3.11 or newer
+- Current setup storage: `packed-v4-deflate` knowledge and `indexed-v8` manifest
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic
 
 ## More Pages
@@ -132,6 +141,7 @@ host. See [[Standalone Documentation Workspaces|Standalone-Documentation-Workspa
 - [[Bootstrapping a Wiki|Bootstrapping-a-Wiki]]
 - [[Standalone Documentation Workspaces|Standalone-Documentation-Workspaces]]
 - [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]]
+- [[Maintaining a Sibling Wiki|Maintaining-a-Sibling-Wiki]]
 - [[Multi-Language Extraction|Multi-Language-Extraction]]
 - [[Infrastructure Documentation|Docker-and-Compose-Documentation]]
 - [[MCP Server|MCP-Server]]

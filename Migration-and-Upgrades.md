@@ -4,21 +4,35 @@ LLM Wiki CLI includes commands for refreshing framework-managed artifacts and re
 
 ## Upgrade Framework Artifacts
 
-Use `upgrade` to refresh managed files without regenerating the wiki content:
+Use `upgrade` to refresh the current managed contracts:
 
 ```bash
 llm-wiki upgrade
 ```
 
-It updates:
+It refreshes agent instruction blocks, the managed reference skill, plugin
+skill blocks, registry-standard directories and persisted local preferences.
+Unmodified legacy Git hooks are removed; customized and unrelated hooks remain
+under their owner's control.
 
-- Agent constraint blocks.
-- Missing registry-standard wiki directories, including `flows/`.
-- Missing `.gitkeep` files for registry-standard wiki directories.
-- Git hooks, if they were previously installed.
-- Stored local agent config.
+For an older native wiki, current-contract upgrade also brings knowledge to
+`packed-v4-deflate`, the manifest to `indexed-v8`, and adopts ordinary review
+tracking when needed. Authored Markdown is preserved. Retain the reported
+recovery snapshots outside the wiki, including after a failure, and use the
+matching recovery route before retrying an interrupted operation.
 
-For `--agent generic`, upgrade now writes the managed block to `AGENTS.md`. Existing `.agents.md` files are left untouched rather than migrated, though uninstall and plugin removal can still clean managed blocks from them. Upgrade preserves existing `index.md`, `log.md`, semantic pages, and optional architecture pages. It does not create `dependencies.md`, `load-order.md`, or user-flow pages for older wikis; run `bootstrap` or `sync` to generate those pages.
+Setup and upgrade record task-request v2, compact-view v2,
+`required-facets-v1` storage selection and a `compact-v1` storage receipt.
+Canonical CLI task delivery remains the default. Explicit legacy request and
+storage formats are compatibility choices; inspect the actual existing wiki
+before planning its migration.
+
+For `--agent generic`, the managed instruction block uses `AGENTS.md`.
+Existing `.agents.md` files are not silently migrated. Upgrade adds missing
+registry-standard directories and `.gitkeep` files, preserving existing
+index, log and semantic page text. It does not invent optional guide,
+dependency or user-flow pages. Use `sync` for an existing wiki, or bootstrap
+for a new untouched scaffold, when those surfaces need generation.
 
 After upgrading an older wiki, `llm-wiki site export` can mirror any pages that exist in the canonical surface registry. The MCP server also exposes `flows/*.md` resources automatically once flow pages have been generated or added.
 
@@ -97,10 +111,10 @@ Run the chunked command repeatedly, reviewing or committing between chunks. The 
 
 Use `upgrade` when:
 
-- The CLI has new managed schema or hook content.
+- The installed provider has updated managed instructions or native contracts.
 - You changed agents.
 - A wiki directory is missing expected subdirectories.
-- An older wiki needs the `flows/` scaffold before adopting M4 site export or MCP flow resources.
+- An older wiki needs current native contracts, recovery or registry scaffolding.
 
 Use `migrate` when:
 

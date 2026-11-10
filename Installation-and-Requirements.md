@@ -36,9 +36,8 @@ The Python import package remains `llm_wiki_cli`; only the PyPI distribution nam
 
 ## Python Version
 
-The package requires Python 3.10 or newer. The project CI uses a paired matrix
-that tests Python 3.10 on Ubuntu, Python 3.13 on Windows, and Python 3.14 on
-macOS.
+The package requires Python 3.11 or newer. This requirement also applies to the
+optional MCP server and tokenizer backend.
 
 ## Standalone Documentation Mode
 
@@ -60,16 +59,16 @@ prepared cache with `docs prepare --helper-cache-dir PATH`.
 ## Runtime Dependencies
 
 The core package depends on `PyYAML>=6` so source-contained OpenAPI 3.0/3.1
-JSON or YAML exports can be loaded with `yaml.safe_load`. For Python versions
-older than 3.11, `tomli` is also used for TOML parsing.
+JSON or YAML exports can be loaded with `yaml.safe_load`. Supported Python
+versions provide TOML parsing through the standard library's `tomllib`.
 
 Python extraction itself still uses the standard-library `ast` module. FastAPI,
 Pydantic, and the target application are not runtime dependencies: their
 declarations are inspected as syntax and target modules are never imported or
 executed.
 
-The optional MCP server uses the official Python MCP SDK and requires Python
-3.10 or newer:
+The optional MCP server uses the official Python MCP SDK on the same Python
+3.11-or-newer baseline:
 
 ```bash
 pip install "agent-wiki-cli[mcp]"
@@ -81,7 +80,7 @@ Optional package extras are declared for language groups, but non-Python extract
 
 | Language | Required toolchain | Notes |
 |---|---|---|
-| Python | Python 3.10+ | Included through stdlib `ast`; FastAPI/Pydantic metadata is syntax-only. |
+| Python | Python 3.11+ | Included through stdlib `ast`; FastAPI/Pydantic metadata is syntax-only. |
 | OpenAPI input | `PyYAML>=6` | OpenAPI 3.0/3.1 JSON or safely loaded YAML; external `$ref` targets are never fetched. |
 | TypeScript/JavaScript/TSX/JSX | Node.js and npm | Required by `prepare-extractors` for the TypeScript helper. |
 | Go | Go toolchain | Required by `prepare-extractors` for the Go helper; `LLM_WIKI_GO` can select the binary. |
@@ -89,19 +88,22 @@ Optional package extras are declared for language groups, but non-Python extract
 | Haskell | GHC 9.6.x | Required by `prepare-extractors` for the Haskell helper; `LLM_WIKI_GHC` can select the binary. Newer GHC 9.x releases are best-effort. |
 | MCP server | Python MCP SDK | Installed with `agent-wiki-cli[mcp]`. |
 
-If a target repository contains TypeScript/JavaScript, Go, Rust, or Haskell
-files, prepare helper extractors before running full wiki generation or
-validation:
+Ordinary source analysis prepares a missing or stale bundled helper when the
+selected files need it. Install the language toolchain first; automatic helper
+preparation does not install Node.js, npm, Go, Cargo or GHC. Prepare helpers
+explicitly before offline or strictly read-only work:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
 llm-wiki prepare-extractors --language haskell
 ```
 
-Normal extraction commands use prepared helpers only. They do not run package
-installs or helper builds during `lint`, `ci-check`, `sync`, `bootstrap`,
-`migrate`, or `extract`. If a required helper is missing, extraction fails with
-an actionable message. The Haskell helper emits syntax-only inventory without
+`--helper-preparation auto` is the ordinary source-analysis default and may
+download locked helper dependencies or compile a bundled helper in its managed
+cache. Use `--helper-preparation never` to reuse existing validated helpers
+without setup. Strict `--read-only`, previews and dry runs never prepare helpers.
+Missing prerequisites produce an actionable error rather than an empty source
+inventory. The Haskell helper emits syntax-only inventory without
 typechecking the target project and does not start Haskell Language Server.
 Haskell dependency reconciliation parses Cabal metadata statically, treats Stack
 `extra-deps` and Nix hints as optional advisory metadata, and ignores unknown
@@ -116,6 +118,16 @@ Helper cache location is resolved in this order:
 2. `LLM_WIKI_CACHE_DIR`.
 3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
 
+That list applies to explicit `prepare-extractors`. Ordinary automatic setup
+uses a managed user cache shared across projects and may reuse an existing valid
+project helper. To prewarm a specific offline location, pass `--cache-dir PATH`
+to preparation and `--helper-cache-dir PATH` to the consuming source command,
+or set the same `LLM_WIKI_CACHE_DIR` for both.
+
+Inventory caches remain project-scoped. For source commands that distinguish
+the two caches, use `--helper-cache-dir` for helper assets and `--cache-dir` for
+inventory data. Snapshot-only native reads do not require language helpers.
+
 If the default Go executable is a wrapper or cannot run in the current
 environment, set:
 
@@ -128,6 +140,30 @@ If GHC is installed in a nonstandard location, set:
 ```bash
 LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
 ```
+
+## Public Documentation and Behavior References
+
+The published v4.0.1 package predates the sibling-wiki commands. For this
+workflow, use a current source checkout containing `docs wiki` and the behavior
+reference API, and install its Markdown renderer in an isolated environment:
+
+```bash
+.venv/bin/python -m pip install -e ".[publication]"
+```
+
+The checkout at `16ad57ad784e13636829acee3d1ebf5e749762d6` contains these
+commands. A matching package version alone does not establish that an older
+installation has them. Export the installed declarations before relying on
+version-specific defaults:
+
+```bash
+llm-wiki reference cli --format json
+llm-wiki reference behavior --format json
+```
+
+The behavior contract reports Python/package requirements, setup choices,
+storage and task defaults, and the installed skill inventory. See
+[[Maintaining a Sibling Wiki|Maintaining-a-Sibling-Wiki]].
 
 ## Updating an Existing Checkout
 

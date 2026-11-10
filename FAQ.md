@@ -4,9 +4,16 @@
 
 No.
 
-`wiki/` is the GitHub Wiki source for this project.
+The public GitHub wiki is a separate Git repository at
+`https://github.com/Denissvgn/python-wiki-llm.wiki.git`. There is no tracked
+`wiki/` directory in this source repository. Its manual topics are edited in
+the sibling wiki; explicitly repository-owned topics use the source documents
+declared in `.llm-wiki/publication.json`.
 
-`docs/llm_wiki/` is the generated product output that `llm-wiki` creates inside projects that use the CLI.
+`docs/llm_wiki/` is this repository's native architecture wiki. The same CLI
+creates that kind of repo-local wiki in adopting projects. It includes native
+knowledge and manifest artifacts that are separate from the public pages.
+See [[Maintaining a Sibling Wiki|Maintaining-a-Sibling-Wiki]].
 
 ## Which agent should I choose first?
 
@@ -39,7 +46,15 @@ For normal use, run from the root of a Git repository.
 
 ## Why did `sync` say the wiki is up to date?
 
-`sync` compares source file hashes against `.llm-wiki-manifest.json`. If no tracked source file changed, there is nothing to regenerate.
+`sync` compares the selected source and existing wiki evidence with the
+manifest. A no-change result means its deterministic update found no required
+change; it does not establish that authored semantic prose or public sibling
+topics have been reviewed. Changes to wiki text, generated artifacts or source
+selection can still require a refresh even when source file hashes match.
+
+Use `queue` and `maintenance status` for native review work, and `docs impact`
+for mapped public topics. `knowledge storage-check --require-referenced`
+checks storage reachability separately.
 
 ## Why did `sync` stop on a large diff?
 
@@ -64,8 +79,20 @@ llm-wiki prepare-extractors --src-dir .
 ```
 
 This prepares TypeScript/JavaScript, Go, Rust, and Haskell helpers needed by the
-current source tree. Normal lint, CI, sync, bootstrap, migrate, and extract runs
-do not install dependencies or build helpers.
+current source tree. Ordinary source analysis can also prepare a missing or
+stale bundled helper automatically. Install its language toolchain first.
+Use `--helper-preparation never` after prewarming for offline work; strict
+read-only and dry-run modes never perform helper setup. Follow the reported
+tool, download or cache error rather than treating missing evidence as empty.
+
+## Why does my v4.0.1 installation lack the sibling-wiki commands?
+
+These pages follow the source default branch. The published v4.0.1 package was
+created before the sibling-wiki workflow landed, and main still has the same
+package metadata version. Use a source checkout containing the new commands,
+install its `publication` extra, and inspect `llm-wiki docs wiki --help` and
+`llm-wiki reference behavior --format json`. See
+[[Installation and Requirements|Installation-and-Requirements]].
 
 ## Go is installed. Why does helper preparation still fail?
 

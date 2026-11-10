@@ -75,27 +75,12 @@ export/check for plain, MkDocs, and Docusaurus mirrors.
 
 ## CI Matrix
 
-GitHub Actions runs tests and package build checks on:
-
-- Ubuntu latest with Python 3.10.
-- Windows latest with Python 3.13.
-- macOS latest with Python 3.14.
-
-This paired matrix covers each supported operating-system family and selected
-Python versions, including the supported boundaries, without running every
-operating-system and Python combination.
-
-The CI workflow installs the project with:
-
-```bash
-.venv/bin/python -m pip install --no-cache-dir -e ".[dev]"
-```
-
-Then runs:
-
-```bash
-.venv/bin/pytest tests/ -v --cov=llm_wiki_cli --cov-report=term-missing
-```
+Python 3.11 is the supported package baseline. The
+[current CI workflow](https://github.com/Denissvgn/python-wiki-llm/blob/main/.github/workflows/ci.yml)
+selects applicable jobs and profiles from the proposed change and its affected
+consumers. Ubuntu, Windows and macOS provide their respective platform evidence.
+Use the selected job's actual dependency profile, runtime and installation mode
+when reproducing its commands locally.
 
 ## Test Coverage Areas
 

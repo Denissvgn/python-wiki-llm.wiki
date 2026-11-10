@@ -8,7 +8,11 @@ The product output is a local Markdown wiki, usually:
 docs/llm_wiki/
 ```
 
-That generated wiki belongs to the project being documented. It is different from this repository's GitHub Wiki source in `wiki/`.
+That generated wiki belongs to the project being documented. This repository's
+public GitHub wiki lives in the separate
+`https://github.com/Denissvgn/python-wiki-llm.wiki.git` repository. Manual public
+topics are edited there; repository-owned topics use the source documents
+declared by the sibling-wiki mapping. There is no tracked `wiki/` source folder.
 
 ## Canonical Wiki Surfaces
 
@@ -69,9 +73,10 @@ an exact explicit path can opt into one file when needed. `lint`, `sync`, and
 is available. The cache reuses unchanged built-in extractor results, while
 changed files are still hashed and extracted.
 
-TypeScript/JavaScript, Go, Rust, and Haskell extraction uses prepared helper
-assets. Prepare them explicitly before full validation or generation in
-projects that use those languages:
+TypeScript/JavaScript, Go, Rust, and Haskell use bundled helper assets.
+Ordinary source analysis prepares a needed missing or stale helper when its
+language toolchain is available. Prewarm explicitly for offline or strictly
+read-only work, then select `--helper-preparation never`:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -89,6 +94,12 @@ llm-wiki context --src-dir <repo> --budget 8000 --format json --focus changed --
 `extract` emits `schema_version: "llm-wiki-extract/v1"` with relative source paths. `--output` writes JSON or Markdown directly, and `--allow-external-src` opts into trusted source roots outside the current working directory. Exact `--paths` entries can select a file under an otherwise excluded generated agent worktree. A context token budget and focus constrain output only after a full deep inventory scan, so run context as a serialized heavy gate.
 
 ## Bootstrap
+
+Current project setup uses `packed-v4-deflate` knowledge, an `indexed-v8`
+manifest and task-request v2 defaults. These are setup and upgrade choices;
+explicit legacy formats remain compatibility options, and an existing wiki's
+formats must be inspected rather than inferred. See
+[[Public Behavior Reference|Public-Behavior-Reference]].
 
 `bootstrap` creates the first generated wiki from an existing codebase:
 

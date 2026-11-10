@@ -131,11 +131,16 @@ Check what extraction sees:
 llm-wiki extract --src-dir . --summary
 ```
 
-`bootstrap` does not install npm dependencies or build Go/Rust/Haskell helpers
-itself. If matching TypeScript/JavaScript, Go, Rust, or Haskell files exist and
-the helper is missing, extraction fails with guidance to run `prepare-extractors`.
+Ordinary `bootstrap` uses `--helper-preparation auto` and prepares a needed
+missing or stale bundled helper before extraction. The required language
+toolchain must already be installed. Use `--helper-preparation never` after
+prewarming when the run must stay offline or avoid helper setup.
 When helpers were prepared with `llm-wiki prepare-extractors --cache-dir PATH`,
 pass the same base directory to bootstrap with `--helper-cache-dir PATH`.
+
+Current setup defaults to `packed-v4-deflate` knowledge and an `indexed-v8`
+manifest. Explicit storage-format options are compatibility choices; they are
+separate from the formats observed in an existing wiki.
 
 ## Full vs Shallow
 

@@ -103,8 +103,8 @@ test-exclusion choices persist in manifest v4, including a zero-candidate
 policy, so later source additions follow the same scope. Existing pages outside
 the filter are never deleted.
 
-`--dry-run` requires initialization and performs no writes, including cache
-writes. More than 50 planned pages, or more than 30% of a canonical wiki with
+`--dry-run` previews both ordinary sync and explicit surface initialization
+without writes, including cache or helper setup. More than 50 planned pages, or more than 30% of a canonical wiki with
 at least 10 pages, requires `--force` after reviewing the preview.
 
 An explicit `--openapi-file` enables the API-contract surface and persists its
@@ -141,6 +141,29 @@ persistent deep-inventory cache as `lint` when a Git directory is available.
 Use `--cache-stats` to print cache diagnostics after the normal sync summary.
 
 ## Cache and Parallel Extraction
+
+### Verified Storage Cleanup
+
+Successful updates can leave immutable storage objects from earlier
+generations. To remove only verified, unreferenced objects after sync succeeds:
+
+```bash
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --prune-storage
+llm-wiki knowledge storage-check --wiki-dir docs/llm_wiki --require-referenced
+```
+
+Cleanup checks a stable generation, obtains a bounded prune plan, saves and
+verifies recovery copies outside the wiki, applies that exact plan, and audits
+the result. Unknown objects, incomplete inspection and changed inputs stop the
+cleanup. `--storage-recovery-dir PATH` selects an explicit recovery directory
+outside the wiki. Failed syncs never invoke cleanup, and dry runs do not prune.
+Retain the reported recovery manifest for restoration if needed.
+
+`storage-check --require-referenced` performs a complete read-only audit and
+fails for unreferenced or unrecognized storage. Ordinary Git-delivery checks
+cover the referenced snapshot and do not replace this reachability check.
+
+### Inventory Reuse
 
 Warm `sync` runs reuse unchanged built-in extractor results from
 `.git/llm-wiki-inventory-cache.json`. Current source files are still hashed, and
@@ -184,11 +207,18 @@ source-adapter wiki points at an external source root. Wiki writes remain
 constrained by `--wiki-dir`.
 Sync also reports known unsupported sources when a visible source extension has
 no active extractor, even when the supported-language wiki is up to date.
-Haskell `.hs` and `.lhs` files are now registered as built-in source files and
-the prepared helper emits syntax-only inventory during normal sync when it has
-been prepared explicitly.
+Haskell `.hs` and `.lhs` files are registered as built-in source files. Its
+bundled helper emits syntax-only inventory; ordinary source analysis can
+prepare it automatically when GHC is available. Offline and strict read-only
+runs require an already prepared helper.
 
 ## Sync Safety
+
+Review `sync --dry-run` before broad generator refreshes. Repeating with
+`--force` can authorize stale generated-surface retirement, including authored
+`Behavior` on the retired surfaces. The force run recomputes the plan from
+current inputs, so repeat preview and review if those inputs change. Ownership
+and integrity checks remain enforced.
 
 `sync` has several safeguards for large repositories:
 

@@ -137,10 +137,12 @@ Plugin extractors keep the older `extract(src_dir, only_files=None, deep=False)`
 API for compatibility. Persistent inventory caching applies to built-in
 extractor output only; plugin extractors run fresh.
 
-TypeScript/JavaScript, Go, Rust, and Haskell helpers are prepared by
-`prepare-extractors`. Normal lint, CI, sync, bootstrap, migrate, and extract
-paths use prepared helper assets only and do not run package installs, helper
-builds, `ghc`, or Haskell Language Server. The Haskell helper emits syntax-only
+TypeScript/JavaScript, Go, Rust, and Haskell use bundled helpers. Ordinary source
+analysis can prepare a needed missing or stale helper in a managed cache;
+language toolchains must already be installed. Explicit `prepare-extractors`
+prewarms that cache. `--helper-preparation never` reuses validated assets without
+setup; strict read-only, previews and dry runs never prepare helpers.
+The Haskell helper emits syntax-only
 inventory without typechecking the target project. Haskell dependency
 reconciliation is a static advisory pass: Cabal manifests are parsed without
 running Cabal, Stack `extra-deps` and Nix package hints are optional metadata,

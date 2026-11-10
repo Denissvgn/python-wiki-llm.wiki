@@ -58,9 +58,9 @@ treated as transitive dependencies rather than unused direct imports.
 Known but unsupported source files are diagnostics with info severity. These
 notices mean the wiki is complete for active extractors only; they do not fail
 `lint`, `lint --strict`, or `ci-check`. Haskell `.hs` and `.lhs` files are now
-registered as built-in source files, and the prepared helper can emit
-syntax-only inventory during normal lint and CI runs when it has been prepared
-explicitly.
+registered as built-in source files. Its bundled helper emits syntax-only
+inventory, with automatic preparation during ordinary source analysis when
+GHC is available. Offline and strict read-only runs need a prewarmed helper.
 
 Archived legacy pages under `legacy/` are ignored by lint.
 
@@ -91,6 +91,10 @@ For CI without a report file, use `ci-check --no-report --format json`.
 exit code from a required report-write failure. An implicit report failure
 preserves check exit `0` or `1`; explicit destination errors and late required
 report failures exit `2`. Report replacement is atomic.
+
+Automatic CI JSON uses v1 for legacy knowledge and v4 for migrated knowledge
+with analysis compatibility metadata. Select `--comparison-policy exact-v1`
+when requesting explicit v2 or v3 output for a migrated wiki.
 
 Use `--progress always --progress-format json` for flushed phase events on
 stderr, or `--progress never` to suppress phase events. Automatic progress
@@ -233,12 +237,14 @@ to the intended binary:
 LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskell
 ```
 
-Normal lint, CI, sync, bootstrap, migrate, and extract commands do not install
-npm dependencies or build Go/Rust/Haskell helpers. They require prepared helpers
-when matching TypeScript/JavaScript, Go, Rust, or Haskell files exist. The
-prepared Haskell helper emits syntax-only inventory without typechecking the
-target project and does not start Haskell Language Server; if it is missing,
-commands report the Haskell preparation command. Haskell dependency
+Ordinary source analysis can prepare a needed missing or stale bundled helper.
+That may download locked dependencies or compile the helper in its managed
+cache. Install the language toolchain first; helper setup does not install
+toolchains or project dependencies. Prewarm explicitly before offline work and
+use `--helper-preparation never` to avoid setup. Strict read-only, previews and
+dry runs require existing helpers. The Haskell helper emits syntax-only
+inventory without typechecking the target project or starting Haskell Language
+Server. Haskell dependency
 reconciliation parses Cabal metadata statically, treats Stack `extra-deps` and
 Nix hints as optional advisory metadata, and ignores unknown import prefixes
 rather than guessing package names. GHC 9.6.x is the supported Haskell helper
@@ -268,8 +274,11 @@ counts, then rerun only if the broad update is intentional:
 llm-wiki sync --force
 ```
 
-`--force` bypasses only the large-diff stop. It does not bypass extractor
-failures, path validation, or manifest load errors.
+`--force` can authorize broad updates and stale generated-surface retirement,
+including authored `Behavior` on retired surfaces. Inspect `sync --dry-run`
+first and repeat the preview if inputs change. Force does not waive ownership,
+integrity, extractor, path or manifest checks; the force run recomputes its plan
+from current inputs.
 
 ### Manifest repaired without page updates
 
@@ -297,8 +306,8 @@ the production operation inventory while raw declarations remain extractable.
 
 ### Surface initialization requires preview or force
 
-`--dry-run` is available only with `--initialize-surfaces`. Review its category,
-exclusion, deferred-source, policy, and page counts. If creation exceeds 50
+`--dry-run` also previews ordinary sync. For explicit surface initialization,
+review its category, exclusion, deferred-source, policy, and page counts. If creation exceeds 50
 pages or 30% of an existing wiki with at least 10 pages, rerun with `--force`
 only after confirming the scope.
 

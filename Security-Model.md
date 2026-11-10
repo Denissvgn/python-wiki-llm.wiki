@@ -1,6 +1,7 @@
 # Security Model
 
-LLM Wiki CLI runs locally in developer repositories and intentionally integrates with source files, Git hooks, generated prompts, and external coding-agent CLIs.
+LLM Wiki CLI runs locally in developer repositories and integrates with source
+files, reviewed prompts, and explicitly invoked external coding-agent CLIs.
 
 Do not run agent automation in untrusted repositories.
 
@@ -18,7 +19,7 @@ The security policy identifies these high-risk areas:
 
 ## Manual CLI-Agent Execution
 
-Installed hooks generate prompt files for review and do not start CLI agents.
+Git hook installation is retired. Generate prompts explicitly for review.
 The explicit `trigger-agent` command can run a CLI agent manually. For example,
 the Claude path uses a command shape like:
 
@@ -83,10 +84,12 @@ TypeScript/JavaScript, Go, Rust, and Haskell support uses bundled subprocess ext
 
 Install those toolchains from trusted sources. Do not run extraction against untrusted repositories without understanding the toolchain behavior.
 
-Helper installation and compilation happen only during explicit
-`llm-wiki prepare-extractors` runs. Normal lint, CI, sync, bootstrap, migrate,
-and extract commands use already-prepared helper assets and do not run
-`npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language Server.
+Ordinary source analysis can prepare a missing or stale bundled helper
+automatically. That setup may download locked dependencies or compile the
+helper in a managed cache; it does not install language toolchains or project
+dependencies. Prewarm with `llm-wiki prepare-extractors`, then select
+`--helper-preparation never` for offline runs or runs that must avoid setup.
+Explicit `--read-only`, previews and dry runs never prepare helpers.
 The Haskell helper emits syntax-only inventory without typechecking the target
 project. Haskell dependency reconciliation parses local metadata only: Cabal
 manifests are read statically, Stack `extra-deps` and Nix hints are optional
@@ -122,6 +125,23 @@ contract, but they are still trusted Python code, not a sandbox.
 The MCP server is read-only, but it can expose source inventory, wiki content,
 lint results, and context payloads. HTTP mode should stay bound to loopback
 unless the surrounding network and client origins are trusted.
+
+Source-backed MCP operations can prepare needed bundled helpers. Select
+`--helper-preparation never` after prewarming to avoid helper-cache writes and
+setup downloads. Read-only wiki access does not by itself establish that source
+analysis has no cache activity.
+
+## Public Wiki Updates
+
+The sibling-wiki impact workflow reads evidence and reports topics for review.
+Manual topics stay at their declared wiki edit location. Candidate checks bind
+exact inputs, output bytes, ownership and review decisions; a local check does
+not establish remote publication.
+
+The optional automatic publisher requires an explicitly enabled v2 policy and
+protected, accepted review records. Its source and target checks, verified
+readback and forward rollback are separate from manual wiki editing. Preserve
+manual edits and prepare a fresh reviewed proposal whenever either base moves.
 
 ## Standalone Documentation Boundary
 

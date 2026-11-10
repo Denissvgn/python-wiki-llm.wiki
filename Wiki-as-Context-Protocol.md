@@ -1,7 +1,50 @@
 # Wiki as Context Protocol
 
-The `llm-wiki-context/v1` protocol lets external tools request a stable,
-token-budgeted context payload from `llm-wiki context`.
+External tools can choose legacy source context, qualified context packets, or
+task-scoped evidence. The explicit `llm-wiki-context/v1` request below remains a
+supported compatibility contract.
+
+## Choose an Interface
+
+- Ordinary `context` calls without `--knowledge-mode` retain the legacy
+  response. Set `--knowledge-mode auto`, `off` or `required` to choose native
+  knowledge behavior explicitly.
+- `context --format packet` and requests without a protocol use the current
+  v2 packet contract with automatic native-knowledge selection. Explicit v1
+  packet requests remain available. Context v3 requests declare their outer
+  delivery format; it must agree with an explicit CLI format flag.
+- `task-context` accepts explicit task requirements and source-relative
+  selectors. Omitted task schema uses `llm-wiki-task-request/v2`, with
+  `required-facets-v1` storage selection and a `compact-v1` storage receipt.
+  Canonical delivery remains the CLI default; the compact view is opt-in.
+
+```bash
+llm-wiki context --src-dir . --wiki-dir docs/llm_wiki --format packet --read-only
+llm-wiki task-context --request task.json --src-dir src --wiki-dir docs/llm_wiki
+llm-wiki reference behavior --format json
+```
+
+Task request `task.json` can select an exact source contract:
+
+```json
+{
+  "kind": "contract-change",
+  "requirements": [
+    {"id": "contract", "facet": "source-contract", "selector": "app.py:limit"}
+  ],
+  "options": {"knowledge_mode": "off", "budget_tokens": 32000}
+}
+```
+
+`knowledge_mode: off` is for work that needs no native evidence. Keep native
+requirements and required mode when that evidence is needed; a failed read does
+not authorize rebuilding or migrating the wiki.
+
+For a readable compact view, select `--view compact`, an explicit
+`--view-budget-tokens` and a `--canonical-output` receipt outside source and wiki
+roots. The presentation budget is separate from the canonical context budget.
+Preserve coverage gaps, citations, limits and validation scope. A compact view
+does not prove source behavior or a fixed reduction in host token usage.
 
 ## Basic Usage
 
@@ -30,7 +73,7 @@ inventory work begins. Context uses a fixed sequential plan. JSON or Markdown
 stdout, explicit output files, the Python API response, and the
 `llm-wiki-context/v1` protocol shape do not include that diagnostic.
 
-## Request Shape
+## Legacy v1 Request Shape
 
 ```json
 {
@@ -50,7 +93,7 @@ stdout, explicit output files, the Python API response, and the
 
 Fields:
 
-- `protocol`: must be `llm-wiki-context/v1`.
+- `protocol`: `llm-wiki-context/v1` selects this explicit compatibility shape.
 - `budget_tokens`: positive integer token budget.
 - `focus`: `["all"]`, `["changed"]`, or `["changed", "neighbors"]`.
 - `format`: `json` or `markdown`.
@@ -99,3 +142,4 @@ The supported Python API in `llm_wiki_cli.api.build_context()` returns the curre
 - [[MCP Server|MCP-Server]]
 - [[Command Reference|Command-Reference]]
 - [[Codebase Source Integration|Codebase-Source-Integration]]
+- [[Public Behavior Reference|Public-Behavior-Reference]]

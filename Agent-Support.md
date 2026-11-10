@@ -137,12 +137,23 @@ The package ships reusable agent skills — `SKILL.md` workflow directories
 
 ```bash
 llm-wiki skills list
-llm-wiki skills install                        # into ./.claude/skills/
+llm-wiki skills install
+llm-wiki skills install --skill native-coding
 llm-wiki skills export --dest ~/.claude/skills # personal skills directory
 ```
 
-Locally edited skill files are never overwritten without `--force`. See
-[[Command Reference|Command-Reference]] for details.
+`skills install` uses `.claude/skills/` for a configured Claude project and
+`.llm-wiki/skills/` for other configured agents; an unconfigured project keeps
+the Claude default. A new-project `init` provisions only the managed
+`wiki-reference` tree by default. Other bundled workflows, including
+`native-coding`, remain explicit install/export choices and include their
+bundled dependencies.
+
+Ordinary skill installation and export preserve locally edited files unless
+`--force` is requested. `upgrade` is the deliberate refresh path for expected
+managed reference files. Unexpected or unsafe entries stay preserved and block
+the refresh until inspected. See [[Command Reference|Command-Reference]] and
+[[Public Behavior Reference|Public-Behavior-Reference]] for current choices.
 
 ## Choosing an Agent
 

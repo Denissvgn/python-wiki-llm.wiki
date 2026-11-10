@@ -44,10 +44,16 @@ Choose the agent you actually use:
 files, and saves the local agent and instruction preferences in
 `.git/.llm-wiki-agent`.
 
+New setup installs the `wiki-reference` skill by default, enables quality hints,
+and leaves local issue reporting disabled unless requested. `init` does not
+prepare extractor helpers unless `--prepare-extractors` is supplied.
+
 ## 3. Bootstrap the Wiki
 
 If the project contains TypeScript/JavaScript, Go, Rust, or Haskell sources,
-prepare helper extractors first:
+install the corresponding toolchain. Ordinary bootstrap prepares needed bundled
+helpers automatically. Prewarm them explicitly for offline or strictly read-only
+work:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -60,6 +66,10 @@ llm-wiki bootstrap --src-dir . --wiki-dir docs/llm_wiki
 ```
 
 This scans supported source files, creates module and entity pages, writes an index and log, and stores a sync manifest for future incremental updates.
+
+Current setup uses `packed-v4-deflate` knowledge and an `indexed-v8` manifest.
+Existing wiki formats remain an observed property of that wiki; inspect them
+before choosing a migration or compatibility option.
 
 ## 4. Check the Result
 
@@ -82,6 +92,11 @@ llm-wiki lint --strict --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 Review affected semantic sections and re-sync if that review changes Markdown.
 Use `llm-wiki generate-prompt --print` when a reviewed agent prompt is useful.
 Existing installations retire unmodified Git hooks with `llm-wiki upgrade`.
+
+For verified cleanup of superseded storage after a successful update, opt in
+with `llm-wiki sync --prune-storage`. Recovery copies are retained outside the
+wiki before deletion. `llm-wiki knowledge storage-check --require-referenced`
+checks for leftovers without changing the wiki.
 
 ## Recommended First Workflow
 

@@ -2,7 +2,22 @@
 
 For complete Python, FastAPI, Go HTTP, and plugin projects with commands and expected output, see [[Examples|Examples]].
 
-The package installs the `llm-wiki` command.
+The package installs the `llm-wiki` command. These pages follow the current
+source checkout. The published v4.0.1 package predates the sibling-wiki
+commands; use a source checkout containing them and its `publication` extra.
+See [[Installation and Requirements|Installation-and-Requirements]].
+
+For the complete command hierarchy, choices and declared defaults from the
+provider you installed, export its versioned reference data:
+
+```bash
+llm-wiki reference cli --format json --output reports/cli-contract.json
+llm-wiki reference behavior --format markdown --output reports/behavior.md
+```
+
+Parser defaults and effective setup defaults have separate meanings. See
+[[Public Behavior Reference|Public-Behavior-Reference]] for the owning setup,
+storage, task and installed-skill declarations.
 
 ```bash
 llm-wiki --version
@@ -31,7 +46,8 @@ Important flags:
   off by default and never submit reports automatically.
 
 `init` creates the registry-standard directories `entities/`, `modules/`,
-`workflows/`, `flows/`, and `infrastructure/`, plus `index.md` and `log.md`.
+`workflows/`, `flows/`, `guides/`, and `infrastructure/`, plus `index.md` and `log.md`.
+New setup installs the managed `wiki-reference` skill by default.
 It does not create optional `dependencies.md` or `load-order.md` placeholders.
 
 ## `bootstrap`
@@ -101,8 +117,9 @@ filenames are CLI-owned structure; edit semantic sections such as descriptions,
 `log.md` summaries. Static analysis never imports the FastAPI application. The production API graph excludes test-origin applications, routers, aliases, and mounts, including mounts added by a test to an imported production app. Raw test declarations remain available in the extraction inventory; legitimate production apps and mount contexts are preserved.
 
 For repositories with TypeScript/JavaScript, Go, Rust, or Haskell sources,
-prepare helper extractors before bootstrapping so extraction does not fail on a
-cold helper cache:
+install the language toolchain. Ordinary bootstrap can prepare a needed missing
+or stale bundled helper automatically. Prewarm explicitly before offline or
+strictly read-only work:
 
 ```bash
 llm-wiki prepare-extractors --src-dir .
@@ -133,10 +150,17 @@ current source tree. The helper cache root is resolved in this order:
 2. `LLM_WIKI_CACHE_DIR`.
 3. The nearest Git directory, under `.git/llm-wiki-extractors/`.
 
-If no cache location can be found, preparation fails with a clear message.
-Lint, CI, extract, bootstrap, migrate, and sync use prepared helpers only; they
-do not run `npm install`, `go build`, `cargo build`, `ghc`, or Haskell Language
-Server. The Haskell helper emits syntax-only inventory without typechecking the
+This list describes explicit `prepare-extractors`. Ordinary automatic setup
+uses a shared managed user cache and can reuse an existing valid project helper.
+For a fixed offline location, keep `LLM_WIKI_CACHE_DIR` consistent or pass the
+preparation output path explicitly as `--helper-cache-dir` to source commands.
+
+Ordinary source analysis uses `--helper-preparation auto` and can prepare a
+needed missing or stale bundled helper. It may download locked dependencies
+or compile the helper; language toolchains must already be installed and
+project dependencies are not changed. Use `--helper-preparation never` after
+prewarming for offline work. Strict read-only, preview and dry-run modes
+never prepare helpers. The Haskell helper emits syntax-only inventory without typechecking the
 target project. Haskell dependency reconciliation is static: Cabal
 `build-depends` are parsed without running Cabal, Stack `extra-deps` and Nix
 hints are optional advisory metadata, and unknown imports are ignored rather
@@ -258,7 +282,10 @@ Important flags:
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree
   outside the current working directory; `--wiki-dir` still uses the
   project-root write guard.
-- `--force`: bypass only the large-diff safety stop.
+- `--force`: authorize broad updates and stale generated-surface retirement,
+  including authored `Behavior` on retired surfaces. Inspect the matching
+  `--dry-run` proposal first. This flag does not waive ownership or integrity
+  checks, and a preview is not a saved approval token.
 - `--initialize-surfaces flows,dependencies,api-contracts`: selectively create
   missing optional surfaces and persist their policy; comma-separated values
   and repeated uses are accepted.
@@ -446,11 +473,16 @@ dependency warnings do not fail CI by themselves.
 exclusive with `--report PATH`.
 
 ```bash
-llm-wiki ci-check --format json --report-schema v2 --no-report --cache-dir .cache/llm-wiki-inventory
+llm-wiki ci-check --format json --report-schema v2 --comparison-policy exact-v1 --no-report --cache-dir .cache/llm-wiki-inventory
 ```
 
-The default JSON envelope remains `llm-wiki-ci-check/v1`. Opt-in v2 adds
-`runtime.cache`, `runtime.report`, `check_exit_code`, and `command_exit_code`.
+Automatic JSON output uses `llm-wiki-ci-check/v1` for legacy knowledge and
+`llm-wiki-ci-check/v4` for migrated knowledge carrying analysis compatibility
+metadata. Opt-in v2 adds `runtime.cache`, `runtime.report`, `check_exit_code`,
+and `command_exit_code`. Explicit v2 and v3 formats require
+`--comparison-policy exact-v1` for migrated knowledge. The top-level integrity
+result and process exit remain the blocking result; health and drift fields
+retain their separate diagnostic meaning.
 Report status is `written`, `disabled`, or `failed`. An implicit report failure
 preserves check output and exit `0`/`1`; an unusable explicit destination or a
 late required-report failure exits `2`. Computed findings remain available
@@ -507,8 +539,14 @@ llm-wiki context --budget 12000 --format json --focus all --read-only --output c
 llm-wiki context --src-dir /path/to/repo --allow-external-src --budget 12000 --focus all
 ```
 
-Protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
+Explicit legacy protocol requests use `llm-wiki-context/v1` with `budget_tokens`, `focus`,
 `format`, and optional `filters`. `filters.language` and `filters.module` scope the budgeted `files` payload; `filters.symbol`, `filters.entrypoint`, and `filters.surface` add bounded `graphs` or `surface` sections. `--wiki-dir PATH` selects the canonical wiki surface metadata for those graph and surface filters. `--output PATH` writes JSON or Markdown directly. `--read-only` guarantees no wiki, hook, manifest, local config, helper-preparation, or cache writes except an explicit `--output` artifact.
+
+Current packet requests without a protocol use v2; v3 requests declare the
+outer delivery format. Ordinary context calls without `--knowledge-mode`
+preserve the legacy response. See
+[[Wiki as Context Protocol|Wiki-as-Context-Protocol]] for the current packet,
+task and compatibility interfaces.
 
 Budget, focus, and filters bound the payload after a full deep source inventory;
 they do not make context a partial or computationally cheap scan. Broad work
@@ -577,7 +615,7 @@ llm-wiki install ./vendor/my-plugin --dry-run
 llm-wiki plugins list
 llm-wiki plugins validate ./vendor/my-plugin
 llm-wiki plugins samples list
-llm-wiki plugins samples export m4-documentation-hooks --dest vendor/m4-documentation-hooks
+llm-wiki plugins samples export documentation-hooks --dest vendor/documentation-hooks
 llm-wiki plugins remove my-plugin
 ```
 
@@ -780,24 +818,81 @@ See [[Static Site Distribution|Static-Site-Distribution]].
 
 List, export, and install bundled agent skills — `SKILL.md` workflow
 directories (Claude Code-compatible) shipped inside the package under
-`llm_wiki_cli/skills/`. Fourteen bundled skills are available:
-`attack-surface`, `dep-audit`, `dep-vuln-triage`, `doc-hub`, `doc-review`,
-`impact-analysis`, `infra-review`, `onboarding-guide`, `publish-docs`,
-`usage-examples`, `user-docs-author`, `wiki-bootstrap`, `wiki-reference`, and
-`wiki-sync`.
+`llm_wiki_cli/skills/`. The current installed inventory has 17 skills:
+`agent-docs`, `attack-surface`, `dep-audit`, `dep-vuln-triage`, `doc-hub`, `doc-review`, `impact-analysis`, `infra-review`, `native-coding`, `onboarding-guide`, `publish-docs`, `usage-examples`, `user-docs-author`, `wiki-bootstrap`, `wiki-reference`, `wiki-semantic-enhance`, `wiki-sync`.
+
+Read `llm-wiki reference behavior --format json` or `llm-wiki skills list`
+for the inventory belonging to the provider you installed.
 
 ```bash
 llm-wiki skills list
-llm-wiki skills install                          # into ./.claude/skills/
+llm-wiki skills install
+llm-wiki skills install --skill native-coding
 llm-wiki skills install --skill wiki-sync --force
 llm-wiki skills export --dest ~/.claude/skills
 llm-wiki skills export --dest exported --format json
 ```
 
-`install` targets the current project (default `.claude/skills/`, must stay
-inside the project root); `export` accepts any destination. Both keep
+`install` targets the current project's configured agent directory:
+`.claude/skills/` for Claude and `.llm-wiki/skills/` for other configured
+agents. An unconfigured project keeps the Claude default. The destination must
+stay inside the project root; `export` accepts an explicit destination. Both keep
 identical existing files and refuse to overwrite locally edited skill files
 without `--force` (reported as `existing_file_differs`, non-zero exit).
+
+Each requested workflow includes its bundled skill dependencies in dependency
+order. New-project `init` provisions only the managed `wiki-reference` tree by
+default. `init --no-skills` opts out and keeps expanded inline instructions.
+`upgrade` deliberately refreshes the managed reference tree; inspect and move
+aside unexpected or unsafe entries before retrying a blocked refresh.
+
+## `task-context`
+
+Gather explicit requirements using source-root-relative selectors in a request
+file. Omitted schema uses `llm-wiki-task-request/v2`,
+`required-facets-v1` storage selection and a `compact-v1` storage receipt.
+
+```bash
+llm-wiki task-context --request task.json --src-dir src --wiki-dir docs/llm_wiki
+llm-wiki task-context --request task.json --src-dir src --wiki-dir docs/llm_wiki --view compact --view-budget-tokens 32000 --canonical-output receipts/task-context.json
+```
+
+Canonical CLI delivery remains the default. The compact view requires its own
+budget and a canonical receipt outside the source and wiki roots. Explicit
+v1 requests remain supported. See [[Wiki as Context Protocol|Wiki-as-Context-Protocol]].
+
+## Native Knowledge and Review Maintenance
+
+```bash
+llm-wiki queue --src-dir . --wiki-dir docs/llm_wiki --format json
+llm-wiki maintenance status --src-dir . --wiki-dir docs/llm_wiki --format json
+llm-wiki knowledge storage-check --wiki-dir docs/llm_wiki --require-referenced
+llm-wiki knowledge git-check --wiki-dir docs/llm_wiki --staged
+```
+
+Queue and maintenance status report scoped ordinary review work; a clean
+deterministic sync is not semantic approval. Storage reachability and staged
+Git completeness are separate read-only checks. For verified post-sync cleanup,
+use `sync --prune-storage` and retain the reported recovery manifest outside the
+wiki. See [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]].
+
+## Public Sibling Wiki Maintenance
+
+Use the source checkout installation described above for these commands:
+
+```bash
+llm-wiki docs impact --target-dir sibling-wiki --output reports/wiki-impact.json
+llm-wiki docs wiki export --target-dir sibling-wiki --output-dir reports/wiki-candidate --receipt reports/wiki-candidate.json
+llm-wiki docs wiki check --target-dir sibling-wiki --candidate-dir reports/wiki-candidate --receipt reports/wiki-candidate.json
+```
+
+The mapping declares each topic's edit location and owning evidence. Edit manual
+topics in their wiki and repository-authored topics in their source document.
+Resolve findings against the proposed text, obtain an exact-candidate review,
+and check the same artifact with accepted review records. `--require-ready`
+fails while review obligations remain. Automatic publication is a separate v2
+opt-in; candidate generation does not write a remote wiki.
+See [[Maintaining a Sibling Wiki|Maintaining-a-Sibling-Wiki]].
 
 ## `metrics`
 
