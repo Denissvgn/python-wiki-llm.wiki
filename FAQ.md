@@ -46,22 +46,35 @@ For normal use, run from the root of a Git repository.
 
 ## Why did `sync` say the wiki is up to date?
 
-`sync` compares the selected source and existing wiki evidence with the
-manifest. A no-change result means its deterministic update found no required
-change; it does not establish that authored semantic prose or public sibling
-topics have been reviewed. Changes to wiki text, generated artifacts or source
-selection can still require a refresh even when source file hashes match.
+An up-to-date result means that sync found no work to apply for the selected
+inputs. If a page still looks wrong, check the source and wiki directories,
+the source selection and any optional inputs such as a saved OpenAPI export.
 
-Use `queue` and `maintenance status` for native review work, and `docs impact`
-for mapped public topics. `knowledge storage-check --require-referenced`
-checks storage reachability separately.
+1. Preview the same inputs with `--dry-run`. Leave `--verify` off the
+   preview command. Omit `--force` and `--prune-storage` for a simple preview.
+   Check the affected pages and any warnings about incomplete analysis.
+2. Compare the rendered headings, signatures, links and retired rows with
+   the source. Editing a description or refreshing the manifest alone cannot
+   repair an obsolete signature. Preserve any authored explanation that still
+   belongs with the current code.
+3. After the appropriate refresh, run `ci-check --require-fresh` with the same
+   roots. Use `queue` and `maintenance status` to inspect native review work.
+
+A passing local check leaves the editorial decision to the maintainers.
+Use `docs impact` to find mapped public topics that need a review. For a
+separate storage audit, use `knowledge storage-check --require-referenced`.
 
 ## Why did `sync` stop on a large diff?
 
-`sync` stops before writing pages when the affected source set is larger than
-`50` files or more than `30%` of the existing manifest. Review the changed file
-list and rerun with `llm-wiki sync --force` only when the broad update is
-intentional.
+A writing sync stops when it would affect more than 50 source files. With at
+least 10 sources in the previous manifest, it also stops above 30% of that
+count. For example, 31 affected files out of 100 trigger the percentage guard.
+Infrastructure changes and optional page creation have separate counts.
+
+Run the preview command printed with the refusal. Check the proposed
+creations and removals, including authored content on retiring pages. Use
+`--force` only for an explicitly approved broad update. If the inputs change,
+repeat the preview. See [[Sync safety|Keeping-the-Wiki-in-Sync#sync-safety]].
 
 ## Why did `sync` repair the manifest but not update pages?
 
@@ -87,12 +100,12 @@ tool, download or cache error rather than treating missing evidence as empty.
 
 ## Why does my v4.0.1 installation lack the sibling-wiki commands?
 
-These pages follow the source default branch. The published v4.0.1 package was
-created before the sibling-wiki workflow landed, and main still has the same
-package metadata version. Use a source checkout containing the new commands,
-install its `publication` extra, and inspect `llm-wiki docs wiki --help` and
-`llm-wiki reference behavior --format json`. See
-[[Installation and Requirements|Installation-and-Requirements]].
+These pages follow the source default branch. The v4.0.1 package predates
+the sibling-wiki commands. Run `llm-wiki --version` and `llm-wiki docs wiki
+--help` in the environment you actually use. If the command is missing,
+choose a version that includes it or follow the
+[[source checkout instructions|Installation-and-Requirements#python-package]].
+The current project includes its Markdown renderer as a runtime dependency.
 
 ## Go is installed. Why does helper preparation still fail?
 

@@ -113,23 +113,28 @@ that surface plus full depth.
 
 ## Sync
 
-`sync` updates generated pages for files that changed since the previous bootstrap or sync:
+Run `sync` to bring the local wiki in line with the selected source tree.
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --dry-run
 ```
 
-It uses `.llm-wiki-manifest.json` to compare source file hashes.
+The manifest records source hashes, generation inputs and the policies for
+optional pages. A change to an OpenAPI export, a Dockerfile or a dependency
+can affect the index and related pages even when a particular module has
+the same hash. Review the preview before repeating the command without
+`--dry-run`.
 
-Manifest v4 also persists optional surface policy and generation inputs. This
-allows previewable, category-filtered surface initialization and lets an
-OpenAPI-only change refresh contracts without pretending source files changed.
+A generated table can contain two kinds of content. If a function changes
+its parameters, sync can refresh its signature while preserving the
+description attached to that function. Check that the description still
+explains the new behavior. If a function disappears, inspect the old row and
+links to it. Moving a row under another heading leaves the old signature in
+front of readers.
 
-`sync` preserves user-authored semantic descriptions by default, using manifest
-semantic hashes and generated semantic snapshots to distinguish metadata-only
-changes from source behavior changes. It repairs invalid manifest hashes without
-touching pages, stops unusually large source diffs unless `--force` is used, and
-avoids rewriting generated pages when content is unchanged.
+Local integrity checks and review of public documentation answer separate
+questions. See [[Manual sync|Keeping-the-Wiki-in-Sync#manual-sync]] and
+[[Maintaining a sibling wiki|Maintaining-a-Sibling-Wiki#inspect-impact]].
 
 ## Agent Constraint Files
 

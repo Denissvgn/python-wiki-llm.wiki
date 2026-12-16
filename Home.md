@@ -129,8 +129,8 @@ host. See [[Standalone Documentation Workspaces|Standalone-Documentation-Workspa
 - Import package: `llm_wiki_cli`
 - Console command: `llm-wiki`
 - License: MIT
-- Current source metadata version: `4.0.1`
-- Latest published release: [v4.0.1](https://github.com/Denissvgn/python-wiki-llm/releases/tag/v4.0.1)
+- Run `llm-wiki --version` to identify the installed CLI.
+- See [published releases](https://github.com/Denissvgn/python-wiki-llm/releases) for version-specific changes.
 - Python requirement: 3.11 or newer
 - Current setup storage: `packed-v4-deflate` knowledge and `indexed-v8` manifest
 - Supported agents: Claude Code, Aider, OpenCode, Copilot, Cursor, Generic

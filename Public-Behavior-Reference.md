@@ -1,19 +1,16 @@
 # llm-wiki behavior reference
 
-This reference is rendered from the installed provider's owning declarations
-with `llm-wiki reference behavior --format markdown`. It describes the source
-checkout at `16ad57ad784e13636829acee3d1ebf5e749762d6`. The published v4.0.1
-package predates this reference command and the sibling-wiki workflow.
-See [[Installation and Requirements|Installation-and-Requirements]] for the
-source-checkout installation route. Setup defaults, explicit compatibility
-choices and observed existing-wiki formats are separate facts.
+This snapshot comes from `llm-wiki reference behavior --format markdown`.
+Run the command in your own environment to compare package requirements,
+setup defaults, compatibility choices and bundled skills. For local setup,
+see [[Installation and Requirements|Installation-and-Requirements]].
 
 ## Installed package
 
 | Setting | Value |
 | --- | --- |
 | Distribution | ` agent-wiki-cli ` |
-| Version | ` 4.0.1 ` |
+| Version | ` 6.4.0 ` |
 | Requires Python | ` >=3.11 ` |
 
 ## Setup defaults
@@ -45,7 +42,7 @@ choices and observed existing-wiki formats are separate facts.
 | --- | --- |
 | Setup and upgrade knowledge format | ` packed-v4-deflate ` |
 | Setup and upgrade manifest format | ` indexed-v8 ` |
-| Explicit bootstrap knowledge formats | ` packed-v3 `, ` packed-v3-deflate `, ` packed-v4 `, ` packed-v4-deflate `, ` sharded-v2 `, ` v1 ` |
+| Explicit bootstrap knowledge formats | ` packed-v3 `, ` packed-v3-deflate `, ` packed-v4 `, ` packed-v4-deflate `, ` packed-v4-fine `, ` packed-v4-fine-deflate `, ` sharded-v2 `, ` v1 ` |
 | Explicit migration targets | ` indexed-v6 `, ` indexed-v8 `, ` packed-v3 `, ` packed-v3-deflate `, ` packed-v4 `, ` packed-v4-deflate `, ` sharded-v2 ` |
 | Compatibility export formats | ` v1 ` |
 
@@ -96,7 +93,7 @@ Use `llm-wiki knowledge storage-check` to inspect an existing wiki's storage.
 
 Name ` agent-docs `
 
-Orchestrate provider-neutral documentation in an explicit external workspace from a read-only source project or existing LLM Wiki. Use for packetized semantic and user-doc stages, isolated reconciliation, and locally verified handoff without target installation or commits.
+Document a project from an external workspace without modifying or committing to it. Use to run the full supervised documentation pipeline over a read-only source repository or existing LLM Wiki, with packetized stages, reconciliation, and a locally verified handoff.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -112,7 +109,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` dep-audit `
 
-Triage LLM Wiki dependency diagnostics for cycles, undeclared or unused dependencies, visibility mismatches, and documentation drift. Use when lint, CI, review output, or a user report needs an evidence-backed source, manifest, documentation, or deferral decision.
+Triage LLM Wiki dependency diagnostics such as import cycles, undeclared or unused dependencies, visibility mismatches, and documentation drift. Use when lint, CI, or a review reports a dependency warning that needs an evidence-backed source, manifest, documentation, or deferral decision.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -120,7 +117,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` dep-vuln-triage `
 
-Triage vulnerable dependency exposure from supported manifests, lockfiles, deep extraction, and explicitly selected advisory data. Use for bounded repository dependency-risk review; preserve unresolved versions, scopes, coverage, and advisory limits instead of claiming safety.
+Check a repository for vulnerable dependencies and rank hits by whether the code actually imports them. Use for a bounded dependency-risk review from manifests, lockfiles, and explicitly selected advisory data; unresolved versions stay unknown, never safe.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -144,7 +141,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` impact-analysis `
 
-Trace a proposed change's blast radius through exact native concepts, bounded typed relationships, and authorized source topology. Use to identify affected code, wiki pages, and semantic sections and produce a qualified documentation-update checklist.
+Trace a change's blast radius, finding what else is affected when a symbol, file, entrypoint, or concept changes. Use for what-breaks-if-I-change-this and which-docs-need-updating questions; reports affected code, wiki pages, and a documentation-update checklist without editing anything.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -160,7 +157,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` native-coding `
 
-Gather qualified source or committed wiki evidence for an explicitly chosen coding workflow, support an authorized source change, and preserve a validated handoff for resume.
+Gather qualified source and committed-wiki evidence before and during a code change. Use when the caller has explicitly chosen the native coding workflow for an authorized edit and needs task context, bounded follow-up queries, and a validated handoff for resume.
 
 Files ` SKILL.md `, ` profile.json `
 
@@ -200,7 +197,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` wiki-bootstrap `
 
-Bootstrap a first LLM Wiki for an existing codebase, complete a bounded semantic pass, record deferred pages, validate, and hand off safely. Use only for first-time wiki creation; route existing wikis to wiki-sync or migration.
+Bootstrap the first LLM Wiki for an existing codebase. Use only for first-time wiki creation, covering generation, a bounded semantic pass on central pages, a deferred-page backlog, validation, and handoff; route existing wikis to wiki-sync or migration.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -208,7 +205,7 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` wiki-reference `
 
-Route an LLM Wiki task to one bounded managed contract. Use for substantive development, maintenance, canonical surfaces, repository handoff, qualified knowledge, context queries, governance, extraction, publishing, or resource-aware execution without loading unrelated policy.
+Reference policy for working in a repository that has an LLM Wiki. Use before editing wiki pages, interpreting wiki or knowledge query results, choosing a context query, handing wiki changes to Git, or running extraction, governance, publishing, or heavy validation.
 
 Files ` SKILL.md `, ` reference.md `, ` references/context-query.md `, ` references/development-workflow.md `, ` references/extractors-dependencies.md `, ` references/governance.md `, ` references/knowledge-consumption.md `, ` references/maintenance.md `, ` references/publishing.md `, ` references/repository-handoff.md `, ` references/resources-context.md `, ` references/surfaces-naming.md `
 
@@ -216,7 +213,7 @@ Files ` SKILL.md `, ` reference.md `, ` references/context-query.md `, ` referen
 
 Name ` wiki-semantic-enhance `
 
-Run the resumable semantic-enrichment pass for a documentation-workspace wiki after source bootstrap or validated wiki adoption. Use for packetized P0/P1 prose work, imported-content grounding, readiness-ledger updates, and supervisor handoff without writing or committing the source or input wiki.
+Run the semantic-enrichment pass that fills in the prose of a generated wiki inside a documentation workspace. Use after agent-docs prepares a baseline, for resumable packetized P0/P1 work and readiness-ledger updates; never writes or commits the source or input wiki.
 
 Files ` SKILL.md `, ` reference.md `
 
@@ -224,6 +221,6 @@ Files ` SKILL.md `, ` reference.md `
 
 Name ` wiki-sync `
 
-Synchronize an existing LLM Wiki after source changes, preserve semantic prose, re-anchor generated artifacts, validate strictly, and hand off safely. Use after code changes or before review; route absent wikis to wiki-bootstrap and legacy layouts to migration.
+Sync an existing LLM Wiki after code changes. Use after editing source or before review to regenerate pages, refresh affected prose, re-anchor, validate strictly, and hand off; route a missing wiki to wiki-bootstrap and legacy layouts to migration.
 
-Files ` SKILL.md `, ` reference.md `
+Files ` SKILL.md `

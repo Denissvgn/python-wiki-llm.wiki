@@ -266,9 +266,14 @@ error and inspect host/integration behavior separately before assigning cause.
 
 ### Sync stopped on a large diff
 
-`sync` stops before writing pages when the affected source set is larger than
-`50` files or more than `30%` of the existing manifest. Review the reported
-counts, then rerun only if the broad update is intentional:
+Check the affected count in the refusal. More than 50 source files triggers
+the count guard. With at least 10 sources in the previous manifest, more than
+30% also triggers the percentage guard. Infrastructure sources and optional
+page creation are measured separately.
+
+Run the preview command from the refusal and check the proposed changes.
+For the default setup, use the following override only after reviewing and
+approving the broad update and any removals.
 
 ```bash
 llm-wiki sync --force

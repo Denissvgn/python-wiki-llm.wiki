@@ -4,14 +4,32 @@ After the first bootstrap, keep the generated wiki aligned with code changes usi
 
 ## Manual Sync
 
-Run incremental sync directly:
+Start with a preview. Run the writing command only after reviewing the
+proposed changes, on a branch authorized to refresh this wiki.
 
 ```bash
-llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1
-llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir /path/to/repo --allow-external-src
-llm-wiki sync --initialize-surfaces flows --flow-category http --exclude-tests --dry-run
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --dry-run
 ```
+
+With the same roots, source selection and prepared helpers, apply the
+refresh and check the written wiki.
+
+```bash
+llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --verify
+git diff -- docs/llm_wiki
+git status --short -- docs/llm_wiki
+```
+
+`--verify` runs strict checks with freshness required after the write.
+If a check reports an issue, the files remain available for inspection.
+Run the preview and the verified write separately.
+
+When reviewing the diff, follow a changed signature to its module and any
+related entry points. Check removed rows as well as additions. Keep useful
+human descriptions with the right rows and distinguish examples from live
+API listings. Follow links from `index.md`, including the first infrastructure
+page added to a project. Two entry points with similar names may need
+separate review to establish which source each page describes.
 
 For an agent-driven incremental update, keep discovery narrow before the two
 heavy validation commands:
@@ -76,9 +94,10 @@ The human-authored `## Behavior` section remains the semantic preservation
 boundary.
 
 Ordinary sync also refreshes older verbose receiver labels into compact labels
-such as `ReportBuilder(…).build` in both diagrams. Full captured calls remain in
-the evidence tables. An unchanged repeat sync preserves the refreshed pages and
-their modification times.
+such as `ReportBuilder(…).build` in both diagrams. The diagram is an overview. Check the evidence tables for the calls
+shown in more detail and read the reported gaps and truncation notices before
+drawing conclusions about a longer path. An unchanged repeat sync preserves
+the refreshed pages and their modification times.
 
 When `api-contracts.md` exists, sync refreshes its generated operation,
 parameter, response, source-link, and diagnostic content while preserving
@@ -99,7 +118,7 @@ llm-wiki sync --initialize-surfaces api-contracts --openapi-file openapi.yaml --
 This is a surface-only mode: ordinary entity/module source changes are reported
 and deferred. Only missing requested pages and the necessary index, log,
 `.llm-wiki-surface.json`, and manifest policy are written. Flow category and
-test-exclusion choices persist in manifest v4, including a zero-candidate
+test-exclusion choices persist in the manifest, including a zero-candidate
 policy, so later source additions follow the same scope. Existing pages outside
 the filter are never deleted.
 
@@ -152,12 +171,16 @@ llm-wiki sync --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --prune-storage
 llm-wiki knowledge storage-check --wiki-dir docs/llm_wiki --require-referenced
 ```
 
-Cleanup checks a stable generation, obtains a bounded prune plan, saves and
-verifies recovery copies outside the wiki, applies that exact plan, and audits
-the result. Unknown objects, incomplete inspection and changed inputs stop the
-cleanup. `--storage-recovery-dir PATH` selects an explicit recovery directory
-outside the wiki. Failed syncs never invoke cleanup, and dry runs do not prune.
-Retain the reported recovery manifest for restoration if needed.
+Cleanup checks a stable generation, prepares a bounded plan, verifies
+recovery, applies that plan and audits the result. Unknown objects,
+incomplete inspection and changed inputs stop cleanup. Dry runs do not
+prune.
+
+When all removed objects match Git HEAD and no recovery directory was
+specified, the commit provides recovery. In that case the command reports
+the Git backup and writes no separate copy. To request copies outside the
+wiki, use `--storage-recovery-dir PATH`. Retain any reported recovery
+manifest with the copies.
 
 `storage-check --require-referenced` performs a complete read-only audit and
 fails for unreferenced or unrecognized storage. Ordinary Git-delivery checks
@@ -188,7 +211,7 @@ llm-wiki sync --jobs auto --cache-stats
 ```
 
 `--cache-dir` controls only `llm-wiki-inventory-cache.json`. Use
-`--helper-cache-dir` when Go/Rust/Haskell helpers were prepared in a separate
+`--helper-cache-dir` when language helpers were prepared in a separate
 cache with `llm-wiki prepare-extractors --cache-dir`.
 `--include-tests go` opts Go `_test.go` files into the inventory, generated
 module pages, and sync manifest. Omit it to keep the default production-source
@@ -225,11 +248,12 @@ and integrity checks remain enforced.
 - If an existing manifest contains missing or malformed source hashes, `sync`
   repairs the manifest from the current inventory, prints that wiki pages were
   not modified, and exits successfully.
-- If the source diff affects more than `50` files or more than `30%` of the
-  tracked manifest sources, `sync` stops before changing pages. Rerun with
-  `--force` only when the broad update is intentional.
-- Explicit surface creation has its own 50-page/30% guard and a no-write
-  `--dry-run` preview.
+- The count guard triggers above 50 affected sources. The percentage guard
+  triggers above 30% when the previous manifest contains at least 10 sources.
+  A change affecting exactly 50 files can still trigger the percentage guard.
+- Infrastructure sources and pages created by explicit initialization have
+  separate counts. Read each reason and the proposed retirements before
+  deciding whether to authorize a broad update.
 - Generated entity pages, module pages, `index.md`, and deprecation updates are
   content-aware. If regenerated Markdown is identical, the file is not rewritten
   or counted as updated.
@@ -311,10 +335,11 @@ maintenance.
 
 ## Healthy Sync Criteria
 
-A sync is complete when:
+Check the result against the intended change.
 
-- `llm-wiki lint --strict --wiki-dir docs/llm_wiki --src-dir . --jobs 1` exits `0`.
-- `llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1` exits `0` when strict validation is required.
-- Only pages affected by the code change are modified.
-- `log.md` has a concise entry.
-- Generated prompt files and logs remain uncommitted.
+- Run the applicable strict checks with the same source and wiki roots.
+- Confirm that affected pages, generated links and any new log entries
+  describe the change. An unchanged run can leave the log untouched.
+- Review authored text for accuracy and re-anchor semantic edits before
+  committing. Assess mapped public topics separately with `docs impact`.
+- Keep temporary prompt files and local automation logs out of the commit.

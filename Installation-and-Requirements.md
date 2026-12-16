@@ -8,10 +8,11 @@ Install from PyPI:
 pip install agent-wiki-cli
 ```
 
-Install from a local checkout:
+For a local checkout, install the engine and CLI together from the repository
+root in a virtual environment.
 
 ```bash
-pip install -e ".[dev]"
+.venv/bin/python -m pip install -e ./src -e ".[dev]"
 ```
 
 Install with MCP server support:
@@ -58,9 +59,9 @@ prepared cache with `docs prepare --helper-cache-dir PATH`.
 
 ## Runtime Dependencies
 
-The core package depends on `PyYAML>=6` so source-contained OpenAPI 3.0/3.1
-JSON or YAML exports can be loaded with `yaml.safe_load`. Supported Python
-versions provide TOML parsing through the standard library's `tomllib`.
+The CLI pins the matching `llm-wiki-engine` version. It requires `PyYAML>=6`
+for YAML inputs and `markdown-it-py>=4.0,<5` for Markdown processing.
+Supported Python versions include `tomllib` for TOML parsing.
 
 Python extraction itself still uses the standard-library `ast` module. FastAPI,
 Pydantic, and the target application are not runtime dependencies: their
@@ -143,18 +144,10 @@ LLM_WIKI_GHC=/absolute/path/to/ghc llm-wiki prepare-extractors --language haskel
 
 ## Public Documentation and Behavior References
 
-The published v4.0.1 package predates the sibling-wiki commands. For this
-workflow, use a current source checkout containing `docs wiki` and the behavior
-reference API, and install its Markdown renderer in an isolated environment:
-
-```bash
-.venv/bin/python -m pip install -e ".[publication]"
-```
-
-The checkout at `16ad57ad784e13636829acee3d1ebf5e749762d6` contains these
-commands. A matching package version alone does not establish that an older
-installation has them. Export the installed declarations before relying on
-version-specific defaults:
+Run `llm-wiki docs wiki --help` to check that the installed CLI supports
+sibling wikis. The current CLI includes the Markdown renderer in its runtime
+dependencies. For version-specific choices and defaults, export the
+declarations from the installed provider.
 
 ```bash
 llm-wiki reference cli --format json

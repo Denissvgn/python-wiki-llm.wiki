@@ -104,8 +104,8 @@ LLM Wiki hooks and preserves customized or unrelated scripts.
 The package ships reusable agent skills — `SKILL.md` workflow directories
 (Claude Code-compatible) — under `llm_wiki_cli/skills/`. Bundled skills include:
 
-- `wiki-sync`: post-change documentation sync with deterministic updates,
-  semantic-only prose edits, strict lint, and a separate wiki commit.
+- `wiki-sync` refreshes generated content and guides edits to authored prose.
+  Review the result locally. Make a separate wiki commit only when authorized.
 - `wiki-bootstrap`: first-time wiki creation with deterministic bootstrap,
   centrality-ranked semantic follow-through, and a resumable remainder backlog.
 - `attack-surface`: deep read-only extraction, security-model discovery,

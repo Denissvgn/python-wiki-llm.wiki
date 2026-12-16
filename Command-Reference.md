@@ -3,9 +3,9 @@
 For complete Python, FastAPI, Go HTTP, and plugin projects with commands and expected output, see [[Examples|Examples]].
 
 The package installs the `llm-wiki` command. These pages follow the current
-source checkout. The published v4.0.1 package predates the sibling-wiki
-commands; use a source checkout containing them and its `publication` extra.
-See [[Installation and Requirements|Installation-and-Requirements]].
+source checkout. Run `llm-wiki --version` and check the relevant command's
+`--help` for the installed version. For a local checkout, see
+[[Installation and Requirements|Installation-and-Requirements]].
 
 For the complete command hierarchy, choices and declared defaults from the
 provider you installed, export its versioned reference data:
@@ -87,7 +87,7 @@ Important flags:
   top-level package graphs, or automatic large-graph collapse; default is
   `auto`.
 - `--include-tests go`: include Go `_test.go` files in extraction and generated module pages.
-- `--helper-cache-dir PATH`: use prepared Go/Rust/Haskell extractor helpers from `PATH`.
+- `--helper-cache-dir PATH`: use prepared TypeScript/JavaScript, Go, Rust and Haskell extractor helpers from `PATH`.
 - `--format text|json`: use normal text progress output or print one machine-readable bootstrap summary to stdout.
 - `--source-adapter`: skip agent constraint updates so bootstrap writes only under `--wiki-dir`.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree outside the current working directory.
@@ -101,9 +101,9 @@ call sequence and editable behavior notes without data-flow heuristics. Python
 process-flow pages expand statically visible `__main__` wrappers such as
 `asyncio.run(main_entry())` into the wrapped entrypoint and list related
 internal import dependencies separately from modules reached by calls. Large
-generated call-sequence diagrams are capped to the first 30 interactions and
-include an omitted-interaction note so Mermaid output stays readable on large
-repositories.
+call-sequence diagrams select up to 30 representative interactions. Rendering
+limits can shorten the overview further. Read the omission notes and the
+evidence tables alongside the diagram.
 It also generates dependency architecture pages unless `--skip-dependencies` is
 used. It renders `index.md` as a registry-backed landing page with a surface
 overview table, page-kind counts, grouped user-flow links, dependency
@@ -175,7 +175,7 @@ llm-wiki sync --cache-dir .cache/llm-wiki-inventory --helper-cache-dir .cache/ll
 
 For inventory-producing commands, `--cache-dir` controls only
 `llm-wiki-inventory-cache.json`; `--helper-cache-dir` controls prepared
-Go/Rust/Haskell helper lookup.
+TypeScript/JavaScript, Go, Rust and Haskell helper lookup.
 
 ## `extract`
 
@@ -276,7 +276,7 @@ Important flags:
 - `--cache-stats`: print human-readable cache diagnostics after sync output.
 - `--cache-dir PATH`: read and write `llm-wiki-inventory-cache.json` under
   `PATH`.
-- `--helper-cache-dir PATH`: use prepared Go/Rust/Haskell extractor helpers from
+- `--helper-cache-dir PATH`: use prepared TypeScript/JavaScript, Go, Rust and Haskell extractor helpers from
   `PATH` instead of deriving helper lookup from the inventory cache location.
 - `--include-tests go`: include Go `_test.go` files in the synced inventory.
 - `--allow-external-src`: allow `--src-dir` to point at a trusted source tree
@@ -295,8 +295,11 @@ Important flags:
   flow/dependency analysis.
 - `--dry-run`: preview ordinary sync or optional-surface initialization without
   wiki, manifest, projection, log, or cache writes.
+- `--verify` runs strict checks with `--require-fresh` after writing the wiki.
+  It cannot be combined with `--dry-run`. If validation reports an issue,
+  sync exits with status 1 and leaves the written wiki available for review.
 - `--openapi-file PATH`: enable API contracts and persist the relative
-  OpenAPI path/hash/format in manifest v5.
+  OpenAPI path, hash and format in the manifest.
 - `--clear-openapi-file`: clear persisted OpenAPI authority and regenerate
   from static declarations; mutually exclusive with `--openapi-file`.
 - `--no-preserve-semantic`: regenerate semantic descriptions from the current
@@ -385,7 +388,7 @@ Important flags:
   `cache` object when combined with `--profile`.
 - `--no-cache`, `--rebuild-cache`, `--cache-dir PATH`: control the persistent
   inventory cache.
-- `--helper-cache-dir PATH`: use prepared Go/Rust/Haskell extractor helpers from a
+- `--helper-cache-dir PATH`: use prepared TypeScript/JavaScript, Go, Rust and Haskell extractor helpers from a
   separate cache directory.
 - `--include-tests go`: lint against an inventory that includes Go `_test.go`
   files.
@@ -439,9 +442,22 @@ unresolved calls that static analysis cannot classify, as warning diagnostics.
 
 ## `ci-check`
 
-Run strict validation and write a CI report.
+Run strict local wiki validation and write a CI report. Check the command's
+exit status. In JSON output, inspect the top-level `ok` and `issue_count`
+fields, then review the individual issues.
+
+| Goal | Option | How to read the result |
+| --- | --- | --- |
+| Check the wiki after a refresh | `--require-fresh` | A stale manifest fails validation even when trunk ownership would otherwise allow a pending refresh. |
+| Inspect native knowledge freshness | `--knowledge-drift-report` | Includes diagnostic findings. Those findings alone do not fail the job. |
+| Review public documentation | Run `docs impact` separately | Follow each mapped topic to its public page and review the wording. |
+
+A local integrity result does not certify every generated row against two Git
+revisions or establish editorial readiness. If an entry point is ambiguous or
+a trace is incomplete, inspect the source and the affected destinations.
 
 ```bash
+llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1 --require-fresh --knowledge-drift-report --format json
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --jobs 1
 llm-wiki ci-check --src-dir . --wiki-dir docs/llm_wiki --helper-cache-dir .cache/llm-wiki-helpers
@@ -873,8 +889,9 @@ llm-wiki knowledge git-check --wiki-dir docs/llm_wiki --staged
 Queue and maintenance status report scoped ordinary review work; a clean
 deterministic sync is not semantic approval. Storage reachability and staged
 Git completeness are separate read-only checks. For verified post-sync cleanup,
-use `sync --prune-storage` and retain the reported recovery manifest outside the
-wiki. See [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]].
+use `sync --prune-storage`. Check whether the command reports recovery from
+Git HEAD or from external copies. Retain any reported recovery manifest
+with the copies. See [[Keeping the Wiki in Sync|Keeping-the-Wiki-in-Sync]].
 
 ## Public Sibling Wiki Maintenance
 

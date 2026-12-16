@@ -76,9 +76,10 @@ the CLI dispatch table, such as `cli-bootstrap`, `cli-sync`, and `cli-site`.
 Nested action subcommands such as `site export` or `plugins list` stay inside
 their parent command flow rather than becoming separate flow pages.
 
-Large generated call-sequence diagrams are capped to the first 30 interactions
-and include an omitted-interaction note so Mermaid output remains readable on
-large repositories. Participant identities distinguish same-named functions
+A large call-sequence diagram selects up to 30 representative interactions.
+Rendering limits can reduce that number further. Check the omission notes
+before relying on the diagram to trace a path.
+Participant identities distinguish same-named functions
 in different modules and calls through different receivers. Delegation to
 `service.check_wiki()` stays distinct from a `check_wiki` wrapper; genuine
 self-calls retain their self-arrows.

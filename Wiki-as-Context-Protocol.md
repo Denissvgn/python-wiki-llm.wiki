@@ -13,6 +13,11 @@ supported compatibility contract.
   v2 packet contract with automatic native-knowledge selection. Explicit v1
   packet requests remain available. Context v3 requests declare their outer
   delivery format; it must agree with an explicit CLI format flag.
+- For compact source metadata, select `--format packet`, an explicit
+  `--budget-mode estimated` or `--budget-mode exact`, and
+  `--source-metadata compact` together. This opts into context v4 and
+  qualified packet v3. Inspect the omitted counts before drawing conclusions
+  about paths outside the packet.
 - `task-context` accepts explicit task requirements and source-relative
   selectors. Omitted task schema uses `llm-wiki-task-request/v2`, with
   `required-facets-v1` storage selection and a `compact-v1` storage receipt.
@@ -47,6 +52,11 @@ Preserve coverage gaps, citations, limits and validation scope. A compact view
 does not prove source behavior or a fixed reduction in host token usage.
 
 ## Basic Usage
+
+To recover omitted source metadata from a compact response, use
+`llm-wiki context-metadata --input ENVELOPE --output DETAILS` with the same
+source, wiki and comparison settings. The details are verified against the
+saved bindings and written separately from the original packet budget.
 
 ```bash
 llm-wiki context --request request.json --src-dir .
